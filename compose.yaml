@@ -1,0 +1,40 @@
+# docker compose up --build   starts the two services below.
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://desk:desk@db:5432/desk
+      APP_PORT: ${APP_PORT:-8080}
+      DEV: "1"            # reload the server when a file changes
+    ports:
+      # 127.0.0.1 keeps the service on your laptop only; without it, anyone on the same
+      # network could call it and spend the class key.
+      - "127.0.0.1:${APP_PORT:-8080}:${APP_PORT:-8080}"
+    volumes:
+      - .:/srv            # your folder, seen inside the container: edits apply at once
+    depends_on:
+      db:
+        condition: service_healthy   # wait until Postgres answers, not only until it starts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request as u; u.urlopen(f'http://localhost:{os.environ[\"APP_PORT\"]}/ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_PASSWORD: desk       # a local database on your laptop; not a secret
+      POSTGRES_DB: desk
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # the data survives `docker compose down`
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U desk -d desk"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

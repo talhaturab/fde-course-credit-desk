@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Credit desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1d2430; --soft:#5b6676; --line:#d9dee6; --paper:#f6f4ef; --card:#fff; --go:#1f7a4d; --back:#b26a00; --esc:#7a3fb0; --no:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; color:var(--ink); background:var(--paper); }
+  header { padding:12px 20px; background:var(--ink); color:#fff; display:flex; gap:16px; align-items:baseline; }
+  header h1 { font-size:18px; margin:0; } header span { color:#b9c2cf; font-size:13px; }
+  main { display:grid; grid-template-columns:230px minmax(0,1.3fr) minmax(0,1fr); gap:14px; padding:14px; height:calc(100vh - 48px); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:auto; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); margin:0; padding:10px 12px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--card); }
+  .q button { display:flex; justify-content:space-between; width:100%; padding:8px 12px; border:0; border-bottom:1px solid var(--line); background:none; font:inherit; cursor:pointer; text-align:left; }
+  .q button[aria-current=true] { background:#eaf0fa; font-weight:600; }
+  .pill { font-size:12px; padding:1px 7px; border-radius:10px; color:#fff; background:var(--soft); }
+  .proceed { background:var(--go); } .send_back { background:var(--back); } .escalate { background:var(--esc); } .refuse { background:var(--no); }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px; border-bottom:1px solid var(--line); }
+  .tabs button { font:inherit; font-size:13px; padding:4px 9px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  .tabs button[aria-pressed=true] { background:var(--ink); color:#fff; }
+  pre { margin:0; padding:14px; white-space:pre-wrap; font:13px/1.5 ui-monospace, Menlo, monospace; }
+  .step { padding:9px 12px; border-bottom:1px solid var(--line); font-size:13px; }
+  .step b { font-weight:600; } .step small { color:var(--soft); } .step code { display:block; margin-top:4px; white-space:pre-wrap; word-break:break-word; color:#333; font-size:12px; }
+  .kind { display:inline-block; min-width:48px; font-size:11px; text-transform:uppercase; color:var(--soft); }
+  .empty { padding:14px; color:var(--soft); }
+  .actions { padding:10px 12px; display:flex; gap:8px; border-top:1px solid var(--line); }
+  .actions button { font:inherit; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:#f1f1f1; color:#999; }
+  .sum { padding:10px 12px; border-bottom:1px solid var(--line); }
+</style>
+<header><h1>Credit desk</h1><span>Reviewer's screen. Read only on Monday.</span></header>
+<main>
+  <section class="q"><h2>Queue</h2><div id="queue"></div></section>
+  <section><h2 id="doc-title">Documents</h2><div class="tabs" id="tabs"></div><pre id="doc"></pre></section>
+  <section><h2>What the system did</h2><div class="tabs" id="designs"></div><div id="steps"><p class="empty">Choose an application.</p></div>
+    <div class="actions"><button disabled>Approve</button><button disabled>Send back</button><button disabled>Reject</button><small style="color:#999;align-self:center">from Wednesday</small></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, text) => { const e = document.createElement(tag); Object.assign(e, props); if (text != null) e.textContent = text; return e; };
+let current = null, design = null;
+async function loadQueue() {
+  const apps = await (await fetch("/desk/api/applications")).json();
+  $("queue").replaceChildren(...apps.map((a) => {
+    const b = el("button", { onclick: () => open(a.id) });
+    b.setAttribute("aria-current", a.id === current);
+    b.append(el("span", {}, a.id));
+    b.append(a.latest && a.latest.outcome ? el("span", { className: "pill " + a.latest.outcome }, a.latest.outcome) : el("span", { className: "pill" }, a.documents + " docs"));
+    return b;
+  }));
+}
+async function open(id) {
+  current = id;
+  const app = await (await fetch("/desk/api/applications/" + id)).json();
+  $("doc-title").textContent = id + ": " + app.documents.length + " documents";
+  const show = (d) => { $("doc").textContent = d.text; [...$("tabs").children].forEach((b) => b.setAttribute("aria-pressed", b.textContent === d.name)); };
+  $("tabs").replaceChildren(...app.documents.map((d) => el("button", { onclick: () => show(d) }, d.name)));
+  show(app.documents[0]);
+  if (!app.runs.some((r) => r.design === design)) design = app.runs.length ? app.runs[0].design : null;
+  const draw = () => {
+    $("designs").replaceChildren(...app.runs.map((r) => { const b = el("button", { onclick: () => { design = r.design; draw(); } }, r.design); b.setAttribute("aria-pressed", r.design === design); return b; }));
+    const run = app.runs.find((r) => r.design === design);
+    if (!run) { $("steps").replaceChildren(el("p", { className: "empty" }, "No run yet for this application. Nothing has looked at these documents.")); return; }
+    const sum = el("div", { className: "sum" });
+    sum.append(el("span", { className: "pill " + (run.result.outcome || "") }, run.result.outcome || "no outcome"), " ", el("b", {}, run.result.reason || ""), el("br"),
+      el("small", {}, `${run.model_calls} model calls (${run.fallback_calls} by the fallback), $${run.cost_usd.toFixed(4)}, ${run.seconds} s` + (run.error ? " · " + run.error : "")));
+    $("steps").replaceChildren(sum, ...run.steps.map((s) => {
+      const d = el("div", { className: "step" });
+      d.append(el("span", { className: "kind" }, s.kind), el("b", {}, s.name), " ", el("small", {}, s.target + (s.model ? ` · ${s.model}${s.fell_back ? " (fallback)" : ""} · ${s.seconds} s` : "")), el("code", {}, s.output));
+      return d;
+    }));
+  };
+  draw(); loadQueue();
+}
+loadQueue(); setInterval(() => { loadQueue(); }, 5000);
+</script>
+</html>
