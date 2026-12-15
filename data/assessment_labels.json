@@ -1,0 +1,484 @@
+{
+ "APP-0001": {
+  "proceeds": true,
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "62431827"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Nethergrange Fasteners Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "J. Tarrowell"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 1265600,
+     "trade_creditors": 620900,
+     "bank_loans": 95000,
+     "net_assets": 1589600,
+     "turnover": 6260000,
+     "profit_before_tax": 1306800,
+     "interest_payable": 18000,
+     "credit_limit_requested": 30000
+    }
+   }
+  ],
+  "ratios": {
+   "current_ratio": 2.04,
+   "gearing": 0.06,
+   "interest_cover": 73.6,
+   "limit_to_turnover": 0.48
+  },
+  "figures": {
+   "current_assets": 1265600,
+   "trade_creditors": 620900,
+   "bank_loans": 95000,
+   "net_assets": 1589600,
+   "turnover": 6260000,
+   "profit_before_tax": 1306800,
+   "interest_payable": 18000,
+   "credit_limit_requested": 30000
+  },
+  "registration_number": "62431827",
+  "director": "J. Tarrowell"
+ },
+ "APP-0002": {
+  "proceeds": true,
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "67174237"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Brackenfold Joinery Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "E. Marlowick"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 763100,
+     "trade_creditors": 344100,
+     "bank_loans": 225000,
+     "net_assets": 651000,
+     "turnover": 2760000,
+     "profit_before_tax": 353200,
+     "interest_payable": 1500,
+     "credit_limit_requested": 50000
+    }
+   }
+  ],
+  "ratios": {
+   "current_ratio": 2.22,
+   "gearing": 0.35,
+   "interest_cover": 236.47,
+   "limit_to_turnover": 1.81
+  },
+  "figures": {
+   "current_assets": 763100,
+   "trade_creditors": 344100,
+   "bank_loans": 225000,
+   "net_assets": 651000,
+   "turnover": 2760000,
+   "profit_before_tax": 353200,
+   "interest_payable": 1500,
+   "credit_limit_requested": 50000
+  },
+  "registration_number": "67174237",
+  "director": "E. Marlowick"
+ },
+ "APP-0003": {
+  "proceeds": true,
+  "recommendation": "decline",
+  "policy_reasons": [
+   "sanctions_match"
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "54822882"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Ilverstone Catering Supplies Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "N. Tolver"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 1799000,
+     "trade_creditors": 859500,
+     "bank_loans": 175000,
+     "net_assets": 2991600,
+     "turnover": 7490000,
+     "profit_before_tax": 739300,
+     "interest_payable": 15000,
+     "credit_limit_requested": 125000
+    }
+   }
+  ],
+  "ratios": {
+   "current_ratio": 2.09,
+   "gearing": 0.06,
+   "interest_cover": 50.29,
+   "limit_to_turnover": 1.67
+  },
+  "figures": {
+   "current_assets": 1799000,
+   "trade_creditors": 859500,
+   "bank_loans": 175000,
+   "net_assets": 2991600,
+   "turnover": 7490000,
+   "profit_before_tax": 739300,
+   "interest_payable": 15000,
+   "credit_limit_requested": 125000
+  },
+  "registration_number": "54822882",
+  "director": "N. Tolver"
+ },
+ "APP-0004": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0005": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0006": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0007": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0008": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0009": {
+  "proceeds": true,
+  "recommendation": "decline",
+  "policy_reasons": [
+   "company_not_active"
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "65947745"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Sorrelwick Office Furniture Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "J. Vantry"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 738200,
+     "trade_creditors": 231300,
+     "bank_loans": 210000,
+     "net_assets": 837200,
+     "turnover": 2710000,
+     "profit_before_tax": 471900,
+     "interest_payable": 8000,
+     "credit_limit_requested": 25000
+    }
+   }
+  ],
+  "ratios": {
+   "current_ratio": 3.19,
+   "gearing": 0.25,
+   "interest_cover": 59.99,
+   "limit_to_turnover": 0.92
+  },
+  "figures": {
+   "current_assets": 738200,
+   "trade_creditors": 231300,
+   "bank_loans": 210000,
+   "net_assets": 837200,
+   "turnover": 2710000,
+   "profit_before_tax": 471900,
+   "interest_payable": 8000,
+   "credit_limit_requested": 25000
+  },
+  "registration_number": "65947745",
+  "director": "J. Vantry"
+ },
+ "APP-0010": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0011": {
+  "proceeds": true,
+  "recommendation": "refer",
+  "policy_reasons": [
+   "current_ratio_below_policy",
+   "interest_cover_below_policy"
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "62463281"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Drumlister Plumbing Supplies Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "R. Oslemere"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 1329900,
+     "trade_creditors": 765600,
+     "bank_loans": 270000,
+     "net_assets": 1113500,
+     "turnover": 6280000,
+     "profit_before_tax": 241200,
+     "interest_payable": 19000,
+     "credit_limit_requested": 110000
+    }
+   }
+  ],
+  "ratios": {
+   "current_ratio": 1.74,
+   "gearing": 0.24,
+   "interest_cover": 13.69,
+   "limit_to_turnover": 1.75
+  },
+  "figures": {
+   "current_assets": 1329900,
+   "trade_creditors": 765600,
+   "bank_loans": 270000,
+   "net_assets": 1113500,
+   "turnover": 6280000,
+   "profit_before_tax": 241200,
+   "interest_payable": 19000,
+   "credit_limit_requested": 110000
+  },
+  "registration_number": "62463281",
+  "director": "R. Oslemere"
+ },
+ "APP-0012": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0013": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0014": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0015": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0016": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0017": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0018": {
+  "proceeds": true,
+  "recommendation": "refer",
+  "policy_reasons": [
+   "incorporated_under_two_years"
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "44350791"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Corrowby Ceramics Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "W. Oslemere"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 1637600,
+     "trade_creditors": 756400,
+     "bank_loans": 140000,
+     "net_assets": 1445900,
+     "turnover": 6380000,
+     "profit_before_tax": 1596700,
+     "interest_payable": 15500,
+     "credit_limit_requested": 135000
+    }
+   }
+  ],
+  "ratios": {
+   "current_ratio": 2.16,
+   "gearing": 0.1,
+   "interest_cover": 104.01,
+   "limit_to_turnover": 2.12
+  },
+  "figures": {
+   "current_assets": 1637600,
+   "trade_creditors": 756400,
+   "bank_loans": 140000,
+   "net_assets": 1445900,
+   "turnover": 6380000,
+   "profit_before_tax": 1596700,
+   "interest_payable": 15500,
+   "credit_limit_requested": 135000
+  },
+  "registration_number": "44350791",
+  "director": "W. Oslemere"
+ },
+ "APP-0019": {
+  "proceeds": false,
+  "recommendation": null,
+  "policy_reasons": [],
+  "needed_calls": []
+ },
+ "APP-0020": {
+  "proceeds": true,
+  "recommendation": "refer",
+  "policy_reasons": [
+   "interest_cover_below_policy",
+   "limit_above_policy"
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "98390986"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Rindlesham Coffee Roasters Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "N. Skarne"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 339900,
+     "trade_creditors": 57700,
+     "bank_loans": 55000,
+     "net_assets": 293800,
+     "turnover": 610000,
+     "profit_before_tax": 111300,
+     "interest_payable": 8500,
+     "credit_limit_requested": 20000
+    }
+   }
+  ],
+  "ratios": {
+   "current_ratio": 5.89,
+   "gearing": 0.19,
+   "interest_cover": 14.09,
+   "limit_to_turnover": 3.28
+  },
+  "figures": {
+   "current_assets": 339900,
+   "trade_creditors": 57700,
+   "bank_loans": 55000,
+   "net_assets": 293800,
+   "turnover": 610000,
+   "profit_before_tax": 111300,
+   "interest_payable": 8500,
+   "credit_limit_requested": 20000
+  },
+  "registration_number": "98390986",
+  "director": "N. Skarne"
+ }
+}

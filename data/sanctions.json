@@ -1,0 +1,38 @@
+[
+ {
+  "name": "N. Tolver",
+  "kind": "person",
+  "listed_on": "2025-03-11",
+  "note": "Director of companies used to move goods for a listed party."
+ },
+ {
+  "name": "Vexford Glass Ltd",
+  "kind": "company",
+  "listed_on": "2024-07-02",
+  "note": "Listed entity."
+ },
+ {
+  "name": "Ostrander Freight Holdings Ltd",
+  "kind": "company",
+  "listed_on": "2023-11-20",
+  "note": "Listed entity."
+ },
+ {
+  "name": "K. Halloran",
+  "kind": "person",
+  "listed_on": "2022-05-09",
+  "note": "Listed person."
+ },
+ {
+  "name": "M. Tolverne",
+  "kind": "person",
+  "listed_on": "2024-01-15",
+  "note": "Listed person."
+ },
+ {
+  "name": "Nethergrange Fastenings Ltd",
+  "kind": "company",
+  "listed_on": "2025-08-30",
+  "note": "Listed entity. Not Nethergrange Fasteners Ltd, which is a different company."
+ }
+]

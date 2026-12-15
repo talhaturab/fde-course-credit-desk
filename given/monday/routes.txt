@@ -1,0 +1,26 @@
+Monday's routes. Paste them at the bottom of app/main.py, and change its second line to:
+from fastapi import FastAPI, HTTPException
+and its third import to:
+from given import db, desk, platform, runs
+
+@app.get("/applications/{application_id}/documents")
+def document_count(application_id: str) -> dict:
+    docs = db.documents(application_id)
+    if not docs:
+        raise HTTPException(404, f"No application {application_id}")
+    return {"application_id": application_id, "count": len(docs), "files": [d.name for d in docs]}
+
+
+@app.post("/applications/{application_id}/triage")
+async def triage(application_id: str) -> dict:
+    try:
+        log = await runs.run_design("workflow", application_id)
+    except LookupError as err:
+        raise HTTPException(404, str(err))
+    return {"run_id": log["run_id"], **log["result"], "error": log["error"], "cost_usd": log["cost_usd"],
+            "seconds": log["seconds"]}
+
+
+@platform.action("triage")
+async def triage_action(payload: dict) -> dict:
+    return await triage(payload["application_id"])

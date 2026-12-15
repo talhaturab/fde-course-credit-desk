@@ -42,14 +42,18 @@ def connect() -> psycopg.Connection:
 def init() -> None:
     """Creates the tables and loads every application folder. Safe to run again."""
     with connect() as conn:
-        conn.execute(SCHEMA)
         folders = [(p, "data") for p in sorted((ROOT / "data" / "applications").iterdir()) if p.is_dir()]
         folders += [(p, "cases") for p in sorted((ROOT / "evals" / "cases").iterdir()) if p.is_dir()]
-        conn.execute("delete from applications")
-        for folder, source in folders:
-            conn.execute("insert into applications values (%s, %s)", (folder.name, source))
-            for doc in sorted(folder.glob("*.md")):
-                conn.execute("insert into documents values (%s, %s, %s)", (folder.name, doc.name, doc.read_text()))
+        # One transaction, one loader at a time: a second command started while this one
+        # reloads never sees the tables empty, and two reloads cannot collide.
+        with conn.transaction():
+            conn.execute("select pg_advisory_xact_lock(6001)")
+            conn.execute(SCHEMA)
+            conn.execute("delete from applications")
+            for folder, source in folders:
+                conn.execute("insert into applications values (%s, %s)", (folder.name, source))
+                for doc in sorted(folder.glob("*.md")):
+                    conn.execute("insert into documents values (%s, %s, %s)", (folder.name, doc.name, doc.read_text()))
 
 
 def ready() -> bool:

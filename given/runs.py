@@ -22,13 +22,23 @@ DESIGNS = {
     "one_call": "given.designs.one_call",
     "agent_loop": "given.designs.agent_loop",
     "workflow": "app.triage.workflow",
+    # Tuesday
+    "agent": "app.agent.loop",                       # yours: async def assess(application_id)
+    "workflow_given": "given.monday.triage.workflow",  # Monday's finished triage, for a student whose own is not working
 }
+ENTRY = {"agent": "assess"}  # the function a design must define; triage for the others
 _current: ContextVar[dict | None] = ContextVar("run", default=None)
 
 
 def _clip(value, limit: int = 600) -> str:
     text = value if isinstance(value, str) else json.dumps(value, default=str)
     return text if len(text) <= limit else text[:limit] + " ..."
+
+
+def current_id() -> str:
+    """The open run's id, or "" when no run is open."""
+    run = _current.get()
+    return run["run_id"] if run else ""
 
 
 def add_step(kind: str, name: str, *, target: str = "", input="", output="", **extra) -> None:
@@ -49,29 +59,51 @@ def note(name: str, output, *, target: str = "", kind: str = "check") -> None:
     add_step(kind, name, target=target, output=output)
 
 
+def _plain(value):
+    """A number that is not finite (NaN, Infinity) is not JSON, and the database refuses it."""
+    if isinstance(value, float) and value != value or value in (float("inf"), float("-inf")):
+        return None
+    if isinstance(value, dict):
+        return {k: _plain(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_plain(v) for v in value]
+    return value
+
+
 async def run_design(design: str, application_id: str) -> dict:
     """Runs one design on one application, records every step, saves the log and returns it."""
     if design not in DESIGNS:
         raise ValueError(f"Unknown design {design!r}. Known: {', '.join(DESIGNS)}")
     if not db.documents(application_id):
         raise LookupError(f"No application {application_id!r}")
+    entry = ENTRY.get(design, "triage")
     try:
         module = importlib.import_module(DESIGNS[design])
     except ModuleNotFoundError as err:
         if design == "workflow":
             raise RuntimeError("app/triage/workflow.py does not exist yet. You write it in the step "
-                               "\"Triage 2\"; it must define: async def triage(application_id)") from err
+                               "\"Triage 2\"; it must define: async def triage(application_id). "
+                               "Monday's finished one is the design workflow_given.") from err
+        if design == "agent" and err.name in ("app", "app.agent", "app.agent.loop"):
+            raise RuntimeError("app/agent/loop.py does not exist yet. You write it on Tuesday; "
+                               "it must define: async def assess(application_id)") from err
+        if design == "agent" and (err.name or "").startswith("app."):
+            raise RuntimeError(f"app/agent/loop.py imports {err.name}, and that file does not exist yet.") from err
         raise
-    if not hasattr(module, "triage"):
-        raise RuntimeError(f"{DESIGNS[design].replace('.', '/')}.py must define: async def triage(application_id)")
+    if not hasattr(module, entry):
+        raise RuntimeError(f"{DESIGNS[design].replace('.', '/')}.py must define: async def {entry}(application_id)")
 
     run = {"run_id": "r_" + uuid.uuid4().hex[:10], "design": design, "application_id": application_id,
            "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "steps": [],
            "_t0": time.perf_counter()}
     token = _current.set(run)
     try:
-        result = await module.triage(application_id)
+        result = await getattr(module, entry)(application_id)
         error = None
+        if hasattr(result, "model_dump"):  # a Pydantic model is taken as its fields
+            result = result.model_dump(mode="json")
+        if not isinstance(result, dict):
+            result, error = {}, f"{entry} returned {type(result).__name__}, not a dict"
     except Exception as err:  # the run is still saved, so a failure can be read afterwards
         result, error = {}, f"{type(err).__name__}: {err}"
     finally:
@@ -90,10 +122,13 @@ async def run_design(design: str, application_id: str) -> dict:
         "fallback_calls": sum(1 for s in run["steps"] if s.get("fell_back")),
         "models": models,
         "result": {"outcome": result.get("outcome"), "reason": result.get("reason"),
-                   "documents": result.get("documents", [])},
+                   "documents": result.get("documents") or [],
+                   # Tuesday's agent adds these; they are absent from Monday's designs
+                   **{k: result[k] for k in ("recommendation", "policy_reasons", "ratios", "stopped") if k in result}},
         "error": error,
         "steps": run["steps"],
     }
+    log = _plain(json.loads(json.dumps(log, default=str)))  # plain JSON, whatever a tool was handed
     db.save_run(log)
     folder = Path(db.ROOT / "runs")
     folder.mkdir(exist_ok=True)

@@ -13,6 +13,7 @@ services:
       - "127.0.0.1:${APP_PORT:-8080}:${APP_PORT:-8080}"
     volumes:
       - .:/srv            # your folder, seen inside the container: edits apply at once
+      - sandbox_jobs:/jobs  # the one folder shared with the sandbox: code goes in, printed output comes back
     depends_on:
       db:
         condition: service_healthy   # wait until Postgres answers, not only until it starts
@@ -36,5 +37,30 @@ services:
       timeout: 3s
       retries: 20
 
+  # Where code written by the model runs (Tuesday). Read every line: each one closes a door.
+  sandbox:
+    image: python:3.12-slim       # the same Python the app is built on, with nothing of ours inside
+    command: ["python", "-I", "/runner.py"]
+    network_mode: none            # no network card at all: no internet, no database, no app
+    read_only: true               # the container's own disk cannot be written
+    tmpfs:
+      - /scratch:size=16m,mode=0755   # 16 MB held in memory, gone on restart. The runner makes one folder per
+                                      # job in it; that folder is the only place the code can write
+    shm_size: 1m                  # /dev/shm is writable by default; keep it tiny
+    mem_limit: 256m               # all processes together
+    memswap_limit: 256m           # and no swap on top
+    pids_limit: 64                # a fork loop stops here
+    cpus: 1.0
+    cap_drop: [ALL]               # root in here can do nothing special, except the three things below
+    cap_add: [SETUID, SETGID, KILL]   # become the unprivileged user that runs the code, and stop its processes
+    security_opt: ["no-new-privileges:true"]
+    init: true                    # reaps processes the code leaves behind
+    restart: unless-stopped
+    volumes:
+      - ./given/sandbox/runner.py:/runner.py:ro   # one file, read-only. No .env, no project folder.
+      - sandbox_jobs:/jobs
+    # No env_file and no environment: the class key never enters this container.
+
 volumes:
   pgdata:
+  sandbox_jobs:

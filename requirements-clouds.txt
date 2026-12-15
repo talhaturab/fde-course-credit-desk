@@ -1,0 +1,5 @@
+# Only for the step "One call on each cloud". Install on your laptop, not in the image:
+#   pip install -r requirements-clouds.txt
+boto3>=1.40
+azure-ai-projects>=2.3.0
+azure-identity>=1.19
