@@ -3,9 +3,12 @@
     docker compose exec app python -m evals.score_run
     docker compose exec app python -m evals.score_run --only APP-0001 APP-0011
     docker compose exec app python -m evals.score_run --reject-every 3
+    docker compose exec app python -m evals.score_run --hard --at-once 4         with Thursday's eight harder folders, 4 at once
 
 For each folder, in order (the 20 applications, then the two memory cases, MEM-0001 first):
 1. your agent runs on it (python -m given.show assess does the same);
+   With --at-once N, N folders are worked on at the same time, except the memory cases, which stay in
+   order and last, because the second one depends on what was approved in the first;
 2. a scripted person goes through every draft awaiting approval: it approves each one with your
    app/gate.py (an analyst, or the head of credit for a credit limit above an analyst's),
    or, with --reject-every N, rejects every Nth draft instead;
@@ -13,7 +16,8 @@ For each folder, in order (the 20 applications, then the two memory cases, MEM-0
 4. the drafts and the fakes are compared with data/run_labels.json, written before any run was scored.
 
 It empties the fakes first, and it uses a memory space of its own, empty when it starts, so
-two scoring runs in a row start from the same place and nothing you did on the desk is read.
+two scoring runs in a row start from the same place and nothing you did on the desk is read. A draft
+it did not approve is closed when the folder is scored, so nobody can approve it on the desk later (Thursday).
 
 Counted, per folder and in total (fixed before any run was measured):
   right       folders whose drafts are exactly the labelled ones (kind, target, fields), with nothing
@@ -41,7 +45,8 @@ from collections import Counter
 from given import db, runs
 from given.fakes import client
 
-LABELS = json.loads((db.ROOT / "data" / "run_labels.json").read_text())
+LABELS = {k: v for k, v in json.loads((db.ROOT / "data" / "run_labels.json").read_text()).items() if k != "_about"}
+HARD = {k: v for k, v in json.loads((db.ROOT / "data" / "hard_labels.json").read_text()).items() if k != "_about"}
 ANALYST, HEAD = "A. Kerrigan", "S. Whitlock"
 
 
@@ -70,8 +75,12 @@ async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", nargs="*", help="application ids; default: all, then the memory cases")
     parser.add_argument("--reject-every", type=int, default=0, help="reject every Nth draft in place of approving it")
+    parser.add_argument("--design", default="agent", choices=["agent", "team", "langgraph", "pydantic"])
+    parser.add_argument("--hard", action="store_true", help="also the eight harder folders")
+    parser.add_argument("--at-once", type=int, default=1, help="folders worked on at the same time")
     args = parser.parse_args()
     db.init()
+    db.close_eval_runs()  # what a scoring run that was killed left behind
     os.environ["MEMORY_SPACE"] = space = "score-" + uuid.uuid4().hex[:8]
     gate = importlib.import_module("app.gate") if importlib.util.find_spec("app.gate") else None
     executor = importlib.import_module("app.executor") if importlib.util.find_spec("app.executor") else None
@@ -81,15 +90,18 @@ async def main() -> None:
     client.reset()
     print(f"The fakes were emptied. Memory space for this scoring run: {space} (empty).\n")
 
-    folders = [k for k in LABELS if k != "_about" and (not args.only or k in args.only)]
+    known = {**LABELS, **HARD}
+    folders = [k for k in known if (k in args.only if args.only else k in LABELS or args.hard)]
+    folders.sort(key=lambda k: k.startswith("MEM-"))  # the memory cases last, in their own order
     t = Counter()
     refusals: Counter = Counter()
     misses, n_drafts = [], 0
     started = time.perf_counter()
     print(f"{'folder':<10} {'expected':<34} {'drafted':<34} {'sent':>5} {'$':>8} {'s':>6}")
-    for app in folders:
-        want = LABELS[app]["actions"]
-        log = await runs.run_design("agent", app)
+    async def score(app: str, run_id: str) -> None:
+        nonlocal n_drafts
+        want = known[app]["actions"]
+        log = await runs.run_design(args.design, app, run_id=run_id)
         t["cost"] += log["cost_usd"]
         with db.connect() as conn:
             rows = conn.execute("select * from actions where run_id = %s order by created_at", (log["run_id"],)).fetchall()
@@ -157,6 +169,20 @@ async def main() -> None:
         print(f"{app:<10} {shown([a['kind'] for a in want]):<34} {shown([r['kind'] for r in rows]):<34} "
               f"{sum(writes_for(after, app, a['target'], a['kind']) for a in want):>5} {log['cost_usd']:>8.4f} "
               f"{log['seconds']:>6.1f} {' ' if right else 'x'}")
+
+    seats = asyncio.Semaphore(max(1, args.at_once))
+
+    async def one(app: str) -> None:
+        async with seats:
+            run_id = db.new_eval_run("score_run", may_send=True)  # the scripted person below may approve these drafts
+            try:
+                await score(app, run_id)
+            finally:
+                db.close_eval_runs([run_id])
+
+    await asyncio.gather(*(one(f) for f in folders if not f.startswith("MEM-")))
+    for app in (f for f in folders if f.startswith("MEM-")):
+        await one(app)
 
     print("\nMisses:" if misses else "\nNo misses.")
     for line in misses:

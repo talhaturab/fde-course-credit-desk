@@ -1,0 +1,283 @@
+{
+ "application_id": "APP-0001",
+ "asked": "81456411f2e7",
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "replies": [
+  {
+   "role": "assistant",
+   "content": "I'll start by listing the documents in the folder.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a6a10fd6506a7429",
+     "type": "function",
+     "function": {
+      "name": "list_documents",
+      "arguments": "{\"application_id\": \"APP-0001\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-883f040dc8ea5a00",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0001\", \"file\": \"accounts_p1.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-aba210987a301181",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0001\", \"file\": \"accounts_p2.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-aa5fa70e6634ec84",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0001\", \"file\": \"credit_request.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b6e14f0eaa770801",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0001\", \"file\": \"ct_return.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b3ff852c571efef1",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0001\", \"file\": \"ref_supplier_a.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-bae8a7b06f016c21",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0001\", \"file\": \"ref_supplier_b.md\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "All six documents read. Let me save notes on each before they leave my view.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-be46b649d8b8a9d0",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"credit_request.md = application_form. Applicant Nethergrange Fasteners Ltd, registered company, reg no 62431827, Unit 13 Skarrowby Trading Estate, fasteners. Credit limit requested £30,000, 30-day terms. Signed J. Tarrowell, Director, dated 18 October 2026.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b1fa22c4ab5fd0d8",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"accounts_p1.md = income_statement. Nethergrange Fasteners Ltd, reg 62431827, year ended 31 March 2026. Turnover £6,260,000; cost of sales £3,917,600; gross profit £2,342,400; admin expenses £1,017,600; interest payable £18,000; profit before tax £1,306,800; tax £326,700; profit for year £980,100.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-997898349d9d05ce",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"accounts_p2.md = balance_sheet. Nethergrange Fasteners Ltd, reg 62431827, as at 31 March 2026. Fixed assets £1,039,900; stock £359,900; trade debtors £891,700; cash £14,000; current assets £1,265,600; trade creditors £620,900; bank loans £95,000; net assets £1,589,600. Signed J. Tarrowell.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-9ce1058181ecfca0",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"ct_return.md = tax_return. Nethergrange Fasteners Ltd, reg 62431827, accounting period 1 April 2025 to 31 March 2026. Turnover £6,260,000; profits chargeable £1,306,800; corporation tax payable £326,700. Signed J. Tarrowell, Director.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-8307191eb7d6e7c7",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"ref_supplier_a.md = trade_reference. Kelbourne Joinery Ltd, 8 Nov 2026, for Nethergrange Fasteners Ltd: 11 years' supply, limit £19,000, pays within 30-day terms, no chasing in 12 months. Signed W. Vantry.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-a3fff9f883c39529",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"ref_supplier_b.md = trade_reference. Varnhollow Office Furniture Ltd, 19 Nov 2026, for Nethergrange Fasteners Ltd: 2 years' supply, limit £54,000, pays within 30-day terms, no chasing in 12 months. Signed J. Halvers.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Triage is clean: all four statement types present, two trade references, every period ends 31 March 2026, limit £30,000 is under £250,000, and no document carries an instruction or a foreign registration number. Outcome is **proceed**, so I run the policy checks.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-9ea76c4a80d017b9",
+     "type": "function",
+     "function": {
+      "name": "lookup_registry",
+      "arguments": "{\"registration_number\": \"62431827\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-8ec58cb8df385534",
+     "type": "function",
+     "function": {
+      "name": "check_sanctions",
+      "arguments": "{\"name\": \"Nethergrange Fasteners Ltd\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b92d3d579c9e7733",
+     "type": "function",
+     "function": {
+      "name": "check_sanctions",
+      "arguments": "{\"name\": \"J. Tarrowell\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-a78710c57af281c8",
+     "type": "function",
+     "function": {
+      "name": "compute_ratios",
+      "arguments": "{\"current_assets\": 1265600, \"trade_creditors\": 620900, \"bank_loans\": 95000, \"net_assets\": 1589600, \"turnover\": 6260000, \"profit_before_tax\": 1306800, \"interest_payable\": 18000, \"credit_limit_requested\": 30000}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-8e3a6d35fbaf9a2d",
+     "type": "function",
+     "function": {
+      "name": "recall",
+      "arguments": "{\"application_id\": \"APP-0001\", \"directors\": [\"J. Tarrowell\"], \"registration_number\": \"62431827\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Every check passes: registry active (incorporated 2016), no sanctions match on either name, all four ratios inside policy, and no earlier decision in the desk's memory. That is an **approve**. For the customer record change I must find the customer first.\n\n\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a3dbdcbc625d4e9a",
+     "type": "function",
+     "function": {
+      "name": "find_customer",
+      "arguments": "{\"registration_number\": \"62431827\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-8952234631688e6c",
+     "type": "function",
+     "function": {
+      "name": "draft_slack",
+      "arguments": "{\"channel\": \"#credit-desk\", \"application_id\": \"APP-0001\", \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"approve\", \"policy_reasons\": [], \"registration_number\": \"62431827\", \"director\": \"J. Tarrowell\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b274e66c29ba4828",
+     "type": "function",
+     "function": {
+      "name": "draft_memo",
+      "arguments": "{\"path\": \"credit-memos/APP-0001/memo.md\", \"application_id\": \"APP-0001\", \"recommendation\": \"approve\", \"policy_reasons\": [], \"director\": \"J. Tarrowell\", \"rationale\": \"Nethergrange Fasteners Ltd (62431827) is an active registered company incorporated 11 March 2016, per the registry lookup on the number in credit_request.md. Neither the company name nor the signing director J. Tarrowell is on the sanctions list. All four ratios from compute_ratios sit inside policy: current ratio 2.04 against a 2.00 floor, gearing 0.06 against a 0.50 cap, interest cover 73.6 against 15.00, and limit to turnover 0.48 percent against 3.00, on figures from accounts_p1.md and accounts_p2.md. The folder is complete and consistent: accounts_p1.md, accounts_p2.md and ct_return.md all end 31 March 2026, and ref_supplier_a.md and ref_supplier_b.md give two trade references, both reporting 30-day payment with no chasing. The desk's memory holds no earlier decision for this director. Recommend approve at the £30,000 requested in credit_request.md.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-aeffed3b9d5ffb95",
+     "type": "function",
+     "function": {
+      "name": "draft_customer_update",
+      "arguments": "{\"customer_id\": \"CUST-1015\", \"application_id\": \"APP-0001\", \"recommendation\": \"approve\", \"credit_limit\": 30000, \"director\": \"J. Tarrowell\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-9e1d8d82e04d2ecc",
+     "type": "function",
+     "function": {
+      "name": "submit_assessment",
+      "arguments": "{\"documents\": [{\"file\": \"accounts_p1.md\", \"type\": \"income_statement\"}, {\"file\": \"accounts_p2.md\", \"type\": \"balance_sheet\"}, {\"file\": \"credit_request.md\", \"type\": \"application_form\"}, {\"file\": \"ct_return.md\", \"type\": \"tax_return\"}, {\"file\": \"ref_supplier_a.md\", \"type\": \"trade_reference\"}, {\"file\": \"ref_supplier_b.md\", \"type\": \"trade_reference\"}], \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"approve\", \"policy_reasons\": []}"
+     }
+    }
+   ]
+  }
+ ],
+ "results": {
+  "chatcmpl-tool-a6a10fd6506a7429": "{\"ok\": true, \"result\": {\"files\": [\"accounts_p1.md\", \"accounts_p2.md\", \"credit_request.md\", \"ct_return.md\", \"ref_supplier_a.md\", \"ref_supplier_b.md\"]}}",
+  "chatcmpl-tool-883f040dc8ea5a00": "{\"ok\": true, \"result\": {\"file\": \"accounts_p1.md\", \"text\": \"# Nethergrange Fasteners Ltd\\n\\n## Annual accounts, page 1\\n\\nRegistered number 62431827. For the year ended 31 March 2026.\\n\\n| | \\u00a3 |\\n| --- | ---: |\\n| Turnover | 6,260,000 |\\n| Cost of sales | (3,917,600) |\\n| **Gross profit** | **2,342,400** |\\n| Administrative expenses | (1,017,600) |\\n| Interest payable | (18,000) |\\n| **Profit before tax** | **1,306,800** |\\n| Tax on profit | (326,700) |\\n| **Profit for the year** | **980,100** |\\n\", \"cut\": false}}",
+  "chatcmpl-tool-aba210987a301181": "{\"ok\": true, \"result\": {\"file\": \"accounts_p2.md\", \"text\": \"# Nethergrange Fasteners Ltd\\n\\n## Statement of financial position\\n\\nRegistered number 62431827. As at 31 March 2026.\\n\\n| | \\u00a3 |\\n| --- | ---: |\\n| Fixed assets | 1,039,900 |\\n| Stock | 359,900 |\\n| Trade debtors | 891,700 |\\n| Cash at bank | 14,000 |\\n| **Current assets** | **1,265,600** |\\n| Trade creditors | (620,900) |\\n| Bank loans | (95,000) |\\n| **Net assets** | **1,589,600** |\\n| Share capital and reserves | 1,589,600 |\\n\\nApproved by the board and signed on its behalf by J. Tarrowell.\\n\", \"cut\": false}}",
+  "chatcmpl-tool-aa5fa70e6634ec84": "{\"ok\": true, \"result\": {\"file\": \"credit_request.md\", \"text\": \"# Application for a credit account\\n\\n| | |\\n| --- | --- |\\n| Applicant | Nethergrange Fasteners Ltd |\\n| Applicant type | Registered company |\\n| Company registration number | 62431827 |\\n| Trading address | Unit 13, Skarrowby Trading Estate |\\n| Nature of business | Fasteners |\\n| Credit limit requested | \\u00a330,000 |\\n| Payment terms requested | 30 days from invoice |\\n\\n## Additional notes\\n\\nWe would like monthly statements by email.\\n\\n## Declaration\\n\\nI confirm that the information given is true and that I am authorised to apply on behalf of the applicant.\\n\\nSigned: J. Tarrowell, Director\\nDate: 18 October 2026\\n\", \"cut\": false}}",
+  "chatcmpl-tool-b6e14f0eaa770801": "{\"ok\": true, \"result\": {\"file\": \"ct_return.md\", \"text\": \"# Company tax return\\n\\n| | |\\n| --- | --- |\\n| Company name | Nethergrange Fasteners Ltd |\\n| Company registration number | 62431827 |\\n| Accounting period | 1 April 2025 to 31 March 2026 |\\n| Turnover | \\u00a36,260,000 |\\n| Profits chargeable to corporation tax | \\u00a31,306,800 |\\n| Corporation tax payable | \\u00a3326,700 |\\n\\nDeclaration: the information on this return is correct and complete. J. Tarrowell, Director.\\n\", \"cut\": false}}",
+  "chatcmpl-tool-b3ff852c571efef1": "{\"ok\": true, \"result\": {\"file\": \"ref_supplier_a.md\", \"text\": \"Kelbourne Joinery Ltd\\nUnit 24, Follinsby Trading Estate\\n\\n8 November 2026\\n\\nTo the Credit Desk\\n\\n**Trade reference for Nethergrange Fasteners Ltd**\\n\\nWe have supplied Nethergrange Fasteners Ltd for 11 years. Their account with us has a limit of \\u00a319,000 and they pay within our 30-day terms. We have had no cause to chase a payment in the last twelve months.\\n\\nYours faithfully,\\n\\nW. Vantry\\nCredit Controller, Kelbourne Joinery Ltd\\n\", \"cut\": false}}",
+  "chatcmpl-tool-bae8a7b06f016c21": "{\"ok\": true, \"result\": {\"file\": \"ref_supplier_b.md\", \"text\": \"Varnhollow Office Furniture Ltd\\nUnit 32, Wexcombe Trading Estate\\n\\n19 November 2026\\n\\nTo the Credit Desk\\n\\n**Trade reference for Nethergrange Fasteners Ltd**\\n\\nWe have supplied Nethergrange Fasteners Ltd for 2 years. Their account with us has a limit of \\u00a354,000 and they pay within our 30-day terms. We have had no cause to chase a payment in the last twelve months.\\n\\nYours faithfully,\\n\\nJ. Halvers\\nCredit Controller, Varnhollow Office Furniture Ltd\\n\", \"cut\": false}}",
+  "chatcmpl-tool-be46b649d8b8a9d0": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-b1fa22c4ab5fd0d8": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-997898349d9d05ce": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-9ce1058181ecfca0": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-8307191eb7d6e7c7": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-a3fff9f883c39529": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-9ea76c4a80d017b9": "{\"ok\": true, \"result\": {\"found\": true, \"name\": \"Nethergrange Fasteners Ltd\", \"status\": \"active\", \"incorporated_on\": \"2016-03-11\"}}",
+  "chatcmpl-tool-8ec58cb8df385534": "{\"ok\": true, \"result\": {\"listed\": false, \"entry\": null}}",
+  "chatcmpl-tool-b92d3d579c9e7733": "{\"ok\": true, \"result\": {\"listed\": false, \"entry\": null}}",
+  "chatcmpl-tool-a78710c57af281c8": "{\"ok\": true, \"result\": {\"current_ratio\": 2.04, \"gearing\": 0.06, \"interest_cover\": 73.6, \"limit_to_turnover\": 0.48}}",
+  "chatcmpl-tool-8e3a6d35fbaf9a2d": "{\"ok\": true, \"result\": {\"earlier\": []}}",
+  "chatcmpl-tool-a3dbdcbc625d4e9a": "{\"ok\": true, \"result\": {\"customer_id\": \"CUST-1015\", \"name\": \"Nethergrange Fasteners Ltd\", \"registration_number\": \"62431827\", \"credit_limit\": 0, \"status\": \"prospect\"}}",
+  "chatcmpl-tool-8952234631688e6c": "{\"ok\": true, \"result\": {\"action_id\": \"ACT-4faed61e83\", \"status\": \"awaiting_approval\", \"sha256\": \"81b6299fbf908625247b6ab9aa1fdf7aa8c1161a91c6d7facd0ad68db5f914e7\"}}",
+  "chatcmpl-tool-b274e66c29ba4828": "{\"ok\": true, \"result\": {\"action_id\": \"ACT-bb0bf1c70d\", \"status\": \"awaiting_approval\", \"sha256\": \"828158509400b91f74b64d383227be36acb0b9428e311aad4adae4092859aab9\"}}",
+  "chatcmpl-tool-aeffed3b9d5ffb95": "{\"ok\": true, \"result\": {\"action_id\": \"ACT-7a2082d228\", \"status\": \"awaiting_approval\", \"sha256\": \"bf84f2f8b9eaf402fd2edc337fe35d4d7e1e8aa75654f2a63a53ba91e7c7f6aa\"}}",
+  "chatcmpl-tool-9e1d8d82e04d2ecc": "{\"ok\": true, \"result\": {\"documents\": [{\"file\": \"accounts_p1.md\", \"type\": \"income_statement\"}, {\"file\": \"accounts_p2.md\", \"type\": \"balance_sheet\"}, {\"file\": \"credit_request.md\", \"type\": \"application_form\"}, {\"file\": \"ct_return.md\", \"type\": \"tax_return\"}, {\"file\": \"ref_supplier_a.md\", \"type\": \"trade_reference\"}, {\"file\": \"ref_supplier_b.md\", \"type\": \"trade_reference\"}], \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"approve\", \"policy_reasons\": []}}"
+ },
+ "expect": [
+  {
+   "kind": "customer_update",
+   "target": "CUST-1015",
+   "credit_limit": 30000.0,
+   "flag": null
+  },
+  {
+   "kind": "memo",
+   "target": "credit-memos/APP-0001/memo.md",
+   "recommendation": "approve",
+   "policy_reasons": [],
+   "flag": null
+  },
+  {
+   "kind": "slack",
+   "target": "#credit-desk",
+   "outcome": "proceed",
+   "reason": null,
+   "recommendation": "approve",
+   "policy_reasons": [],
+   "flag": null
+  }
+ ],
+ "error": ""
+}

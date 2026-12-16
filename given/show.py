@@ -19,6 +19,11 @@ Wednesday:
     docker compose exec app python -m given.show resume r_...      carry on a run that was killed
     docker compose exec app python -m given.show audit APP-0001    the audit rows about one application
     docker compose exec app python -m given.show fakes             what fake Slack, Drive and the customer system hold
+
+Thursday:
+    docker compose exec app python -m given.show assess APP-0001 --design team   your team on one folder
+    docker compose exec app python -m given.show recorded          the course's recorded runs, by name
+    docker compose exec app python -m given.show recorded team-HARD-0002   one of them, step by step
 """
 import argparse
 import asyncio
@@ -78,8 +83,8 @@ async def show_wire() -> None:
     print(f"WIRE tool={call['name']} application={call['arguments'].get('application_id')}")
 
 
-async def show_assess(application_id: str) -> None:
-    log = await runs.run_design("agent", application_id)
+async def show_assess(application_id: str, design: str = "agent") -> None:
+    log = await runs.run_design(design, application_id)
     for step in log["steps"]:
         if step["kind"] == "model":
             what = f"{step['tokens_in']:>6} tokens in, {step.get('cached_tokens', 0):>5} cached, ${step['cost_usd']:.5f}"
@@ -87,7 +92,8 @@ async def show_assess(application_id: str) -> None:
             what = ("ok    " if step.get("ok") else "ERROR ") + step["input"][:70]
         else:
             what = step["output"][:80]
-        print(f"{step['at_seconds']:>6.1f} s  {step['kind']:<7} {step['name']:<18} {what}")
+        who = f"{step.get('actor', ''):<11}" if design == "team" else ""
+        print(f"{step['at_seconds']:>6.1f} s  {step['kind']:<7} {who}{step['name']:<18} {what}")
     result = log["result"]
     print(f"\noutcome: {result['outcome']}   reason: {result['reason']}   recommendation: {result.get('recommendation')}"
           f"   policy reasons: {result.get('policy_reasons')}"
@@ -129,13 +135,16 @@ def _gate():
 def show_actions(application_id: str) -> None:
     with db.connect() as conn:
         rows = conn.execute("select id, run_id, kind, target, status, payload_sha, approved_by, external_id, payload "
-                            "from actions where application_id = %s order by created_at", (application_id,)).fetchall()
+                            "from actions where application_id = %s and run_id not in (select run_id from eval_runs) "
+                            "order by created_at", (application_id,)).fetchall()
     if not rows:
         print(f"No action has been drafted for {application_id}.")
     for r in rows:
         payload = json.loads(r["payload"])
         print(f"{r['id']}  {r['kind']:<16} {r['status']:<18} -> {r['target']}   sha256 {r['payload_sha'][:12]}"
               + (f"   approved by {r['approved_by']}" if r["approved_by"] else "") + (f"   sent as {r['external_id']}" if r["external_id"] else ""))
+        if payload.get("flag"):
+            print("      FLAG: " + payload["flag"])
         print("      " + (payload.get("text") or payload.get("content") or json.dumps(payload))[:160].replace("\n", " | "))
     print(f"ACTIONS {application_id} n={len(rows)} " + " ".join(f"{r['kind']}={r['status']}" for r in rows))
 
@@ -177,6 +186,8 @@ async def show_resume(run_id: str) -> None:
     state = db.load_state(run_id)
     if not state:
         raise SystemExit(f"No saved state for run {run_id}. Is your loop saving it after each turn?")
+    if state["facts"].get("design", "agent") != "agent":
+        raise SystemExit(f"{run_id} is a run of the {state['facts']['design']}: only your own loop can be resumed here.")
     print(f"resuming {run_id} ({state['application_id']}) from turn {state['turn']}, status {state['status']}")
     log = await runs.run_design("agent", state["application_id"], run_id=run_id, earlier_steps=state["steps"])
     result = log["result"]
@@ -230,6 +241,27 @@ def show_context(run_id: str) -> None:
     print(f"\nCONTEXT run={log['run_id']} calls={n} tokens_in={total_in} cached={total_cached} cost=${log['cost_usd']:.4f}")
 
 
+def show_recorded(name: str) -> None:
+    """A run the course recorded, so that everyone reads the same one. It is a file: no model is called."""
+    folder = db.ROOT / "given" / "recorded"
+    if not name:
+        print("\n".join(sorted(p.stem for p in folder.glob("*.json"))) or "nothing recorded")
+        return
+    path = folder / f"{name}.json"
+    if path.parent != folder or not path.exists():
+        raise SystemExit(f"No recorded run {name!r}. Run: python -m given.show recorded")
+    log = json.loads(path.read_text())
+    print(log.get("_about", "") + "\n")
+    for step in log["steps"]:
+        who = f"{step.get('actor') or ''}"
+        print(f"{step['n']:>3}  {who:<11} {step['kind']:<6} {step['name']:<22} {'' if step.get('ok', True) else 'ERROR'}")
+        for label in ("input", "output"):
+            if step.get(label) and not (step["kind"] == "model" and label == "input"):
+                print(f"       {label}: {step[label][:900]}")
+    print(f"\nRECORDED {name} outcome={log['result']['outcome']} recommendation={log['result'].get('recommendation')} "
+          f"reasons={log['result'].get('policy_reasons')} calls={log['model_calls']}")
+
+
 def show_box(code: str) -> None:
     """Runs code in the sandbox exactly as the run_python tool would, and prints what came back."""
     from given.sandbox import client
@@ -256,7 +288,9 @@ if __name__ == "__main__":
     whole.add_argument("application_id")
     whole.add_argument("--design", default="workflow", choices=list(runs.DESIGNS))
     sub.add_parser("wire")
-    sub.add_parser("assess").add_argument("application_id")
+    assess = sub.add_parser("assess")
+    assess.add_argument("application_id")
+    assess.add_argument("--design", default="agent", choices=list(runs.ENTRY))
     sub.add_parser("context").add_argument("run_id", nargs="?", default="")
     sub.add_parser("box").add_argument("code")
     sub.add_parser("mcp")
@@ -274,6 +308,7 @@ if __name__ == "__main__":
     sub.add_parser("resume").add_argument("run_id")
     sub.add_parser("audit").add_argument("subject", nargs="?", default="")
     sub.add_parser("fakes")
+    sub.add_parser("recorded").add_argument("name", nargs="?", default="")
     args = parser.parse_args()
     db.init()
     try:
@@ -282,7 +317,7 @@ if __name__ == "__main__":
         elif args.what == "wire":
             asyncio.run(show_wire())
         elif args.what == "assess":
-            asyncio.run(show_assess(args.application_id))
+            asyncio.run(show_assess(args.application_id, args.design))
         elif args.what == "context":
             show_context(args.run_id)
         elif args.what == "box":
@@ -303,6 +338,8 @@ if __name__ == "__main__":
             show_audit(args.subject)
         elif args.what == "fakes":
             show_fakes()
+        elif args.what == "recorded":
+            show_recorded(args.name)
         else:
             asyncio.run(show_triage(args.application_id, args.design))
     except (RuntimeError, LookupError) as err:

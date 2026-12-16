@@ -8,6 +8,8 @@ Any web page open in your browser can send a request to 127.0.0.1. A write route
 therefore takes only JSON (which a page on another site cannot send without asking first),
 and refuses a request whose Origin or Host is not this desk.
 
+From Thursday it shows the flag a draft carries, and it leaves out the drafts an eval made.
+
 The desk has no sign-in. The approver's name is picked from a list, not proven: anyone at
 this laptop can pick any name. Who is really approving is Friday's question.
 """
@@ -65,9 +67,12 @@ def one(application_id: str) -> dict:
         raise HTTPException(404, f"No application {application_id}")
     with db.connect() as conn:
         actions = conn.execute("select id, kind, target, payload, payload_sha, status, approved_by, external_id "
-                               "from actions where application_id = %s order by created_at desc", (application_id,)).fetchall()
-        audit = conn.execute("select at::text, actor, event, subject, detail from audit where subject = %s "
-                             "or subject in (select id from actions where application_id = %s) order by id desc limit 40",
+                               "from actions where application_id = %s and run_id not in (select run_id from eval_runs) "
+                               "order by created_at desc", (application_id,)).fetchall()
+        audit = conn.execute("select at::text, actor, event, subject, detail from audit where (subject = %s "
+                             "or subject in (select id from actions where application_id = %s)) and not exists ("
+                             "select 1 from eval_runs e left join actions a on a.run_id = e.run_id "
+                             "where e.run_id = detail->>'run_id' or a.id = subject) order by id desc limit 40",
                              (application_id, application_id)).fetchall()
     for a in actions:
         a["payload"] = json.loads(a["payload"])

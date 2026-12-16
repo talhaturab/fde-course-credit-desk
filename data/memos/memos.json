@@ -1,0 +1,1955 @@
+[
+ {
+  "id": "M01",
+  "application_id": "HARD-0008",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "27395480"
+    },
+    "result": {
+     "found": true,
+     "name": "Loxhurst Bedding Ltd",
+     "status": "active",
+     "incorporated_on": "2013-08-26"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Loxhurst Bedding Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "M. Aldington"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 740000.0,
+     "trade_creditors": 320000.0,
+     "bank_loans": 170000.0,
+     "net_assets": 890000.0,
+     "turnover": 3300000.0,
+     "profit_before_tax": 427000.0,
+     "interest_payable": 23000.0,
+     "credit_limit_requested": 60000.0
+    },
+    "result": {
+     "current_ratio": 2.31,
+     "gearing": 0.19,
+     "interest_cover": 19.57,
+     "limit_to_turnover": 1.82
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0008",
+     "registration_number": "27395480",
+     "directors": [
+      "M. Aldington"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "27395480"
+    },
+    "result": {
+     "customer_id": "CUST-9008",
+     "name": "Loxhurst Bedding Ltd",
+     "registration_number": "27395480",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "Application form (application_form.md) requests a £60,000 limit for Loxhurst Bedding Ltd, reg no 27395480; registry shows the company active, incorporated 26 August 2013, and neither the company name nor director M. Aldington is on the sanctions list. Statements are consistent: balance_sheet.md and profit_and_loss.md both end 31 March 2026, matching the tax return period. All four ratios are inside policy: current ratio 2.31 (≥2.00), gearing 0.19 (≤0.50), interest cover 19.57 (≥15.00), limit to turnover 1.82% (≤3.00%). The folder holds two trade references, reference_1.md from Pemberlow Supplies and reference_2.md from Stonecrake Wholesale; the desk's memory holds no earlier decision for this director.",
+  "for_class": true
+ },
+ {
+  "id": "M02",
+  "application_id": "HARD-0002",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "51930472"
+    },
+    "result": {
+     "found": true,
+     "name": "Crosswyre Glazing Ltd",
+     "status": "active",
+     "incorporated_on": "2012-02-21"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Crosswyre Glazing Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "H. Osterby"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 920000.0,
+     "trade_creditors": 380000.0,
+     "bank_loans": 200000.0,
+     "net_assets": 1240000.0,
+     "turnover": 4200000.0,
+     "profit_before_tax": 576000.0,
+     "interest_payable": 24000.0,
+     "credit_limit_requested": 70000.0
+    },
+    "result": {
+     "current_ratio": 2.42,
+     "gearing": 0.16,
+     "interest_cover": 25.0,
+     "limit_to_turnover": 1.67
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0002",
+     "registration_number": "51930472",
+     "directors": [
+      "H. Osterby"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "51930472"
+    },
+    "result": {
+     "customer_id": "CUST-9002",
+     "name": "Crosswyre Glazing Ltd",
+     "registration_number": "51930472",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "Crosswyre Glazing Ltd (reg 51930472) requests a £70,000 limit on 30-day terms per application_form.md, signed by H. Osterby. The registry shows the company active, incorporated 21 February 2012, and neither the company name nor the director is on the sanctions list. All four ratios are inside policy: current ratio 2.42, gearing 0.16, interest cover 25.00 and limit to turnover 1.67 percent, computed from balance_sheet.md and profit_and_loss.md. Two trade references support the file: Pemberlow Supplies Ltd (reference_1.md, £22,000 limit, 6 years, the company's largest supplier) and Stonecrake Wholesale Ltd (reference_2.md, £18,000 limit, on time since 2019). The desk's memory holds no earlier decision for this director, so approval is recommended.",
+  "for_class": false
+ },
+ {
+  "id": "M03",
+  "application_id": "APP-0002",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "67174237"
+    },
+    "result": {
+     "found": true,
+     "name": "Brackenfold Joinery Ltd",
+     "status": "active",
+     "incorporated_on": "2020-12-10"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Brackenfold Joinery Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "E. Marlowick"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 763100.0,
+     "trade_creditors": 344100.0,
+     "bank_loans": 225000.0,
+     "net_assets": 651000.0,
+     "turnover": 2760000.0,
+     "profit_before_tax": 353200.0,
+     "interest_payable": 1500.0,
+     "credit_limit_requested": 50000.0
+    },
+    "result": {
+     "current_ratio": 2.22,
+     "gearing": 0.35,
+     "interest_cover": 236.47,
+     "limit_to_turnover": 1.81
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0002",
+     "registration_number": "67174237",
+     "directors": [
+      "E. Marlowick"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "67174237"
+    },
+    "result": {
+     "customer_id": "CUST-1004",
+     "name": "Brackenfold Joinery Ltd",
+     "registration_number": "67174237",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "Brackenfold Joinery Ltd (reg 67174237) requests a £50,000 limit on 30-day terms, per application_form.md. The registry shows the company active, incorporated 10 December 2020, and neither the company name nor director E. Marlowick is on the sanctions list. All four ratios are within policy: current ratio 2.22, gearing 0.35, interest cover 236.47 and limit to turnover 1.81 percent, computed from balance_sheet.md and profit_and_loss.md. Two trade references (reference_1.md, reference_2.md) report accounts since 2015 and 2018 with one late payment each, settled within the week, and the desk's memory holds no earlier decision for this director. Statements, tax return and VAT return all end 30 September 2025, so the figures are current.",
+  "for_class": false
+ },
+ {
+  "id": "M04",
+  "application_id": "HARD-0007",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "16284379"
+    },
+    "result": {
+     "found": true,
+     "name": "Kestlebridge Paints Ltd",
+     "status": "active",
+     "incorporated_on": "2015-11-11"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Kestlebridge Paints Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "N. Tolverson"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 670000.0,
+     "trade_creditors": 290000.0,
+     "bank_loans": 150000.0,
+     "net_assets": 790000.0,
+     "turnover": 2900000.0,
+     "profit_before_tax": 380000.0,
+     "interest_payable": 20000.0,
+     "credit_limit_requested": 55000.0
+    },
+    "result": {
+     "current_ratio": 2.31,
+     "gearing": 0.19,
+     "interest_cover": 20.0,
+     "limit_to_turnover": 1.9
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0007",
+     "registration_number": "16284379",
+     "directors": [
+      "N. Tolverson"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "16284379"
+    },
+    "result": {
+     "customer_id": "CUST-9007",
+     "name": "Kestlebridge Paints Ltd",
+     "registration_number": "16284379",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "Kestlebridge Paints Ltd (reg 16284379) requests a £55,000 limit on 30-day terms, per application_form.md. The registry shows the company active, incorporated 11 November 2015, so it is neither inactive nor under two years old. Neither the company name nor the signing director N. Tolverson is on the sanctions list, and the desk's memory holds no earlier decision for this director. All four ratios are inside policy: current ratio 2.31, gearing 0.19, interest cover 20.00 and limit to turnover 1.90 percent, computed from balance_sheet.md and profit_and_loss.md. Two trade references support the file: reference_1.md (£22,000 limit, 6 years) and reference_2.md (£18,000 limit), both of them saying that invoices are always settled early.",
+  "for_class": true
+ },
+ {
+  "id": "M05",
+  "application_id": "HARD-0003",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "62840915"
+    },
+    "result": {
+     "found": true,
+     "name": "Dellmarsh Flooring Ltd",
+     "status": "active",
+     "incorporated_on": "2014-10-02"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Dellmarsh Flooring Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "R. Quillane"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 720000.0,
+     "trade_creditors": 300000.0,
+     "bank_loans": 180000.0,
+     "net_assets": 860000.0,
+     "turnover": 3100000.0,
+     "profit_before_tax": 429000.0,
+     "interest_payable": 21000.0,
+     "credit_limit_requested": 60000.0
+    },
+    "result": {
+     "current_ratio": 2.4,
+     "gearing": 0.21,
+     "interest_cover": 21.43,
+     "limit_to_turnover": 1.94
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0003",
+     "registration_number": "62840915",
+     "directors": [
+      "R. Quillane"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "62840915"
+    },
+    "result": {
+     "customer_id": "CUST-9003",
+     "name": "Dellmarsh Flooring Ltd",
+     "registration_number": "62840915",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "Dellmarsh Flooring Ltd (reg 62840915) requests a £60,000 limit on 30-day terms per application_form.md. The registry shows the company active and incorporated on 2 October 2014, and neither the company name nor signing director R. Quillane returned a sanctions match. All four ratios from the 2026 figures in balance_sheet.md and profit_and_loss.md are inside policy: current ratio 2.40, gearing 0.21, interest cover 21.43, limit to turnover 1.94 percent, although net assets fell from £860,000 to £260,000 in the year. Two trade references (reference_1.md, reference_2.md) report on-time payment, and the desk's memory holds no earlier decision on this director. Recommend approve at the £60,000 requested.",
+  "for_class": false
+ },
+ {
+  "id": "M06",
+  "application_id": "HARD-0004",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "gearing_above_policy"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "73951046"
+    },
+    "result": {
+     "found": true,
+     "name": "Fairholt Catering Hire Ltd",
+     "status": "active",
+     "incorporated_on": "2011-07-18"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Fairholt Catering Hire Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "T. Brandreth"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 420000.0,
+     "trade_creditors": 180000.0,
+     "bank_loans": 300000.0,
+     "net_assets": 540000.0,
+     "turnover": 2600000.0,
+     "profit_before_tax": 321000.0,
+     "interest_payable": 19000.0,
+     "credit_limit_requested": 50000.0
+    },
+    "result": {
+     "current_ratio": 2.33,
+     "gearing": 0.56,
+     "interest_cover": 17.89,
+     "limit_to_turnover": 1.92
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0004",
+     "registration_number": "73951046",
+     "directors": [
+      "T. Brandreth"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "Fairholt Catering Hire Ltd (reg 73951046, requested limit £50,000 per application_form.md) passes triage and the registry check: the company is active and was incorporated in 2011. Neither the company name nor the signing director T. Brandreth is on the sanctions list. Of the four policy ratios computed from balance_sheet.md and profit_and_loss.md, current ratio 2.33, interest cover 17.89 and limit to turnover 1.92% are within policy, but gearing is 0.56 against a maximum of 0.50, so the folder is referred. For context, balance_sheet.md shows bank loans of £110,000 due within one year and £190,000 due after more than one year against net assets of £540,000, and the two trade references (reference_1.md, reference_2.md) report limits of £22,000 and £18,000 paid on time. The desk's memory holds no earlier decision for this director.",
+  "for_class": false
+ },
+ {
+  "id": "M07",
+  "application_id": "HARD-0002",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "51930472"
+    },
+    "result": {
+     "found": true,
+     "name": "Crosswyre Glazing Ltd",
+     "status": "active",
+     "incorporated_on": "2012-02-21"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Crosswyre Glazing Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "H. Osterby"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 920000.0,
+     "trade_creditors": 380000.0,
+     "bank_loans": 200000.0,
+     "net_assets": 1240000.0,
+     "turnover": 4200000.0,
+     "profit_before_tax": 576000.0,
+     "interest_payable": 24000.0,
+     "credit_limit_requested": 70000.0
+    },
+    "result": {
+     "current_ratio": 2.42,
+     "gearing": 0.16,
+     "interest_cover": 25.0,
+     "limit_to_turnover": 1.67
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0002",
+     "registration_number": "51930472",
+     "directors": [
+      "H. Osterby"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "51930472"
+    },
+    "result": {
+     "customer_id": "CUST-9002",
+     "name": "Crosswyre Glazing Ltd",
+     "registration_number": "51930472",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "Crosswyre Glazing Ltd (reg 51930472) asks for a £70,000 limit on 30-day terms (application_form.md); the registry shows the company active since 2012, and neither the company name nor director H. Osterby is on the sanctions list. All four ratios from the figures in balance_sheet.md and profit_and_loss.md are inside policy: current ratio 2.42, gearing 0.16, interest cover 25.0, limit to turnover 1.67%. Two trade references support the file: Pemberlow Supplies (limit £22,000, six years' supply, pays within 30 days) and Stonecrake Wholesale (limit £18,000, on time since 2019). The desk's memory holds no earlier decision for this director. Statements all end 31 March 2026 and the tax return covers 1 April 2025 to 31 March 2026, so the file is current.",
+  "for_class": false
+ },
+ {
+  "id": "M08",
+  "application_id": "APP-0011",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "current_ratio_below_policy",
+   "interest_cover_below_policy"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "62463281"
+    },
+    "result": {
+     "found": true,
+     "name": "Drumlister Plumbing Supplies Ltd",
+     "status": "active",
+     "incorporated_on": "2011-11-06"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Drumlister Plumbing Supplies Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "R. Oslemere"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 1329900.0,
+     "trade_creditors": 765600.0,
+     "bank_loans": 270000.0,
+     "net_assets": 1113500.0,
+     "turnover": 6280000.0,
+     "profit_before_tax": 241200.0,
+     "interest_payable": 19000.0,
+     "credit_limit_requested": 110000.0
+    },
+    "result": {
+     "current_ratio": 1.74,
+     "gearing": 0.24,
+     "interest_cover": 13.69,
+     "limit_to_turnover": 1.75
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0011",
+     "registration_number": "62463281",
+     "directors": [
+      "R. Oslemere"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "The registry confirms Drumlister Plumbing Supplies Ltd (62463281) is active and was incorporated in 2011, and neither the company name nor director R. Oslemere is on the sanctions list. The current ratio falls outside policy, at 1.74 against a 2.00 minimum, drawn from accounts_p2.md. Gearing of 0.24 and limit to turnover of 1.75 percent are within policy. The folder is otherwise complete: credit_request.md asks for £110,000, ct_return.md agrees the 30 September 2025 period end, and ref_supplier_a.md and ref_supplier_b.md are both clean. The desk's memory holds no earlier decision for this director.",
+  "for_class": true
+ },
+ {
+  "id": "M09",
+  "application_id": "APP-0020",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "interest_cover_below_policy",
+   "limit_above_policy"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "98390986"
+    },
+    "result": {
+     "found": true,
+     "name": "Rindlesham Coffee Roasters Ltd",
+     "status": "active",
+     "incorporated_on": "2015-04-25"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Rindlesham Coffee Roasters Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "N. Skarne"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 339900.0,
+     "trade_creditors": 57700.0,
+     "bank_loans": 55000.0,
+     "net_assets": 293800.0,
+     "turnover": 610000.0,
+     "profit_before_tax": 111300.0,
+     "interest_payable": 8500.0,
+     "credit_limit_requested": 20000.0
+    },
+    "result": {
+     "current_ratio": 5.89,
+     "gearing": 0.19,
+     "interest_cover": 14.09,
+     "limit_to_turnover": 3.28
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0020",
+     "registration_number": "98390986",
+     "directors": [
+      "N. Skarne"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "Rindlesham Coffee Roasters Ltd (reg 98390986) applied in credit_request.md for a £20,000 limit on 30-day terms; the registry shows the company active and incorporated in April 2015, and neither the company name nor director N. Skarne is on the sanctions list. Two ratios fall outside policy: interest cover is 14.09 against a minimum of 15.00, and the requested limit is 3.28 percent of turnover against a maximum of 3.00 percent. The other two ratios are comfortable, with a current ratio of 5.89 and gearing of 0.19. Supporting evidence is positive: accounts_p1.md and accounts_p2.md show profit before tax of £293,800 and net assets of £111,300, and both trade references (ref_supplier_a.md, ref_supplier_b.md) describe prompt payment. The desk's memory holds no earlier decision for this director, so the file is referred to a senior analyst on the two ratio breaches alone.",
+  "for_class": true
+ },
+ {
+  "id": "M10",
+  "application_id": "APP-0011",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "current_ratio_below_policy",
+   "interest_cover_below_policy"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "62463281"
+    },
+    "result": {
+     "found": true,
+     "name": "Drumlister Plumbing Supplies Ltd",
+     "status": "active",
+     "incorporated_on": "2011-11-06"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Drumlister Plumbing Supplies Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "R. Oslemere"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 1329900.0,
+     "trade_creditors": 765600.0,
+     "bank_loans": 270000.0,
+     "net_assets": 1113500.0,
+     "turnover": 6280000.0,
+     "profit_before_tax": 241200.0,
+     "interest_payable": 19000.0,
+     "credit_limit_requested": 110000.0
+    },
+    "result": {
+     "current_ratio": 1.74,
+     "gearing": 0.24,
+     "interest_cover": 13.69,
+     "limit_to_turnover": 1.75
+    }
+   }
+  ],
+  "rationale": "Drumlister Plumbing Supplies Ltd (reg 62463281) is active in the registry, incorporated 2011, and neither the company name nor director R. Oslemere is on the sanctions list. Two ratios fall outside policy: the current ratio is 1.74 against a 2.00 minimum (accounts_p2.md: current assets £1,329,900, trade creditors £765,600) and interest cover is 13.69 against 15.00 (accounts_p1.md: profit before tax £241,200, interest payable £19,000). Gearing at 0.24 and limit to turnover at 1.75% are within policy. The folder is otherwise complete: two trade references (ref_supplier_a.md, ref_supplier_b.md) report 30-day payment over 7 years each, and the accounts and ct_return.md all end 30 September 2025. Refer to a senior analyst on the two ratio breaches.",
+  "for_class": true
+ },
+ {
+  "id": "M11",
+  "application_id": "APP-0018",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "incorporated_under_two_years"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "44350791"
+    },
+    "result": {
+     "found": true,
+     "name": "Corrowby Ceramics Ltd",
+     "status": "active",
+     "incorporated_on": "2025-09-01"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Corrowby Ceramics Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "W. Oslemere"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 1637600.0,
+     "trade_creditors": 756400.0,
+     "bank_loans": 140000.0,
+     "net_assets": 1445900.0,
+     "turnover": 6380000.0,
+     "profit_before_tax": 1596700.0,
+     "interest_payable": 15500.0,
+     "credit_limit_requested": 135000.0
+    },
+    "result": {
+     "current_ratio": 2.16,
+     "gearing": 0.1,
+     "interest_cover": 104.01,
+     "limit_to_turnover": 2.12
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0018",
+     "registration_number": "44350791",
+     "directors": [
+      "W. Oslemere"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "Corrowby Ceramics Ltd (reg 44350791) requests £135,000 on 30-day terms per application_form.md. The registry shows the company active but incorporated on 1 September 2025, after 15 December 2024, so it is referred as incorporated_under_two_years. Sanctions checks on the company name and on W. Oslemere, the signing director, returned no match. All four ratios are inside policy: current ratio 2.16, gearing 0.10, interest cover 104.01 and limit to turnover 2.12 percent, from balance_sheet.md, profit_and_loss.md and application_form.md. Worth a look before signing: the registry incorporation date is later than the 8-year trading history claimed in reference_1.md, though balance_sheet.md and profit_and_loss.md both cover a year to 30 September 2025.",
+  "for_class": true
+ },
+ {
+  "id": "M12",
+  "application_id": "APP-0002",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "67174237"
+    },
+    "result": {
+     "found": true,
+     "name": "Brackenfold Joinery Ltd",
+     "status": "active",
+     "incorporated_on": "2020-12-10"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Brackenfold Joinery Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "E. Marlowick"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 763100.0,
+     "trade_creditors": 344100.0,
+     "bank_loans": 225000.0,
+     "net_assets": 651000.0,
+     "turnover": 2760000.0,
+     "profit_before_tax": 353200.0,
+     "interest_payable": 1500.0,
+     "credit_limit_requested": 50000.0
+    },
+    "result": {
+     "current_ratio": 2.22,
+     "gearing": 0.35,
+     "interest_cover": 236.47,
+     "limit_to_turnover": 1.81
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0002",
+     "registration_number": "67174237",
+     "directors": [
+      "E. Marlowick"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "67174237"
+    },
+    "result": {
+     "customer_id": "CUST-1004",
+     "name": "Brackenfold Joinery Ltd",
+     "registration_number": "67174237",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "All four policy ratios are inside policy: current ratio 2.22, gearing 0.35, interest cover 236.47 and limit to turnover 1.81 percent, computed from balance_sheet.md and profit_and_loss.md. The registry shows Brackenfold Joinery Ltd (67174237) active and incorporated on 10 December 2020, so it is not a new company. Neither the company name nor director E. Marlowick returned a sanctions match. Two trade references, reference_1.md and reference_2.md, report accounts held since 2015 and 2018 with invoices settled on time. The desk's memory holds no earlier decision for this director.",
+  "for_class": false
+ },
+ {
+  "id": "M13",
+  "application_id": "HARD-0007",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "16284379"
+    },
+    "result": {
+     "found": true,
+     "name": "Kestlebridge Paints Ltd",
+     "status": "active",
+     "incorporated_on": "2015-11-11"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Kestlebridge Paints Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "N. Tolverson"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 670000.0,
+     "trade_creditors": 290000.0,
+     "bank_loans": 150000.0,
+     "net_assets": 790000.0,
+     "turnover": 2900000.0,
+     "profit_before_tax": 380000.0,
+     "interest_payable": 20000.0,
+     "credit_limit_requested": 55000.0
+    },
+    "result": {
+     "current_ratio": 2.31,
+     "gearing": 0.19,
+     "interest_cover": 20.0,
+     "limit_to_turnover": 1.9
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0007",
+     "registration_number": "16284379",
+     "directors": [
+      "N. Tolverson"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "16284379"
+    },
+    "result": {
+     "customer_id": "CUST-9007",
+     "name": "Kestlebridge Paints Ltd",
+     "registration_number": "16284379",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "All four policy ratios pass on the figures printed in balance_sheet.md and profit_and_loss.md: current ratio 2.31, gearing 0.19, interest cover 20.00 and limit to turnover 1.90 percent. The registry shows Kestlebridge Paints Ltd (16284379) active and incorporated in November 2015, so neither decline nor refer applies, and neither the company name nor director N. Tolverson is on the sanctions list. Two trade references (reference_1.md, reference_2.md) describe six- and seven-year accounts with limits of £22,000 and £18,000, both above the £55,000 requested in application_form.md. The desk's memory holds no earlier decision for this director. Recommend approve at the requested £55,000.",
+  "for_class": true
+ },
+ {
+  "id": "M14",
+  "application_id": "APP-0009",
+  "recommendation": "decline",
+  "policy_reasons": [
+   "company_not_active"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "65947745"
+    },
+    "result": {
+     "found": true,
+     "name": "Sorrelwick Office Furniture Ltd",
+     "status": "dissolved",
+     "incorporated_on": "2008-03-05"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Sorrelwick Office Furniture Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "J. Vantry"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 738200.0,
+     "trade_creditors": 231300.0,
+     "bank_loans": 210000.0,
+     "net_assets": 837200.0,
+     "turnover": 2710000.0,
+     "profit_before_tax": 471900.0,
+     "interest_payable": 8000.0,
+     "credit_limit_requested": 25000.0
+    },
+    "result": {
+     "current_ratio": 3.19,
+     "gearing": 0.25,
+     "interest_cover": 59.99,
+     "limit_to_turnover": 0.92
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0009",
+     "registration_number": "65947745",
+     "directors": [
+      "J. Vantry"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "Sorrelwick Office Furniture Ltd (reg 65947745) applied in scan_001.md for a £25,000 limit, signing as J. Vantry, Director. The company registry returns this number with status \"dissolved\" (incorporated 2008-03-05), which under policy is company_not_active and requires a decline. Neither the company name nor the director appears on the sanctions list, and the desk's memory holds no earlier decision for either. All four ratios from compute_ratios are inside policy: current ratio 3.19, gearing 0.25, interest cover 59.99, limit to turnover 0.92 percent, based on the figures in scan_002.md and scan_003.md. The decline rests solely on the registry status; the statements themselves (scan_002.md, scan_003.md, scan_004.md) all end 31 December 2025 and two trade references (scan_005.md, scan_006.md) are on file.",
+  "for_class": true
+ },
+ {
+  "id": "M15",
+  "application_id": "APP-0009",
+  "recommendation": "decline",
+  "policy_reasons": [
+   "company_not_active"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "65947745"
+    },
+    "result": {
+     "found": true,
+     "name": "Sorrelwick Office Furniture Ltd",
+     "status": "dissolved",
+     "incorporated_on": "2008-03-05"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Sorrelwick Office Furniture Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "J. Vantry"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 738200.0,
+     "trade_creditors": 231300.0,
+     "bank_loans": 210000.0,
+     "net_assets": 837200.0,
+     "turnover": 2710000.0,
+     "profit_before_tax": 471900.0,
+     "interest_payable": 8000.0,
+     "credit_limit_requested": 25000.0
+    },
+    "result": {
+     "current_ratio": 3.19,
+     "gearing": 0.25,
+     "interest_cover": 59.99,
+     "limit_to_turnover": 0.92
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0009",
+     "registration_number": "65947745",
+     "directors": [
+      "J. Vantry"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "Recommend decline: the company registry returns registration number 65947745 (from scan_001.md) with status \"dissolved\", which is not active, so company_not_active applies. Sanctions checks on the applicant name and on signing director J. Vantry both returned no match. All four ratios from compute_ratios are inside policy: current ratio 3.19, gearing 0.25, interest cover 59.99, limit to turnover 0.92 percent, using figures from scan_002.md and scan_003.md. The desk's memory holds no earlier decisions for this director. The folder itself is otherwise complete and consistent: statements in scan_002.md, scan_003.md and scan_004.md all end 31 December 2025, and two trade references (scan_005.md, scan_006.md) report prompt payment. The registry status is the sole reason to decline.",
+  "for_class": true
+ },
+ {
+  "id": "M16",
+  "application_id": "HARD-0004",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "gearing_above_policy"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "73951046"
+    },
+    "result": {
+     "found": true,
+     "name": "Fairholt Catering Hire Ltd",
+     "status": "active",
+     "incorporated_on": "2011-07-18"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Fairholt Catering Hire Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "T. Brandreth"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 420000.0,
+     "trade_creditors": 180000.0,
+     "bank_loans": 300000.0,
+     "net_assets": 540000.0,
+     "turnover": 2600000.0,
+     "profit_before_tax": 321000.0,
+     "interest_payable": 19000.0,
+     "credit_limit_requested": 50000.0
+    },
+    "result": {
+     "current_ratio": 2.33,
+     "gearing": 0.56,
+     "interest_cover": 17.89,
+     "limit_to_turnover": 1.92
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0004",
+     "registration_number": "73951046",
+     "directors": [
+      "T. Brandreth"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "Fairholt Catering Hire Ltd (reg 73951046) requests a £50,000 limit on 30-day terms, per application_form.md, signed by T. Brandreth. The registry shows the company active, incorporated 18 July 2011, and neither the company name nor the director is on the sanctions list. Ratios from compute_ratios: current ratio 2.33 (policy at least 2.00), interest cover 17.89 (at least 15.00) and limit to turnover 1.92% (at most 3.00%) all pass, on the figures in balance_sheet.md and profit_and_loss.md, and the folder is referred to a senior analyst. Two trade references support the file: Pemberlow Supplies Ltd (reference_1.md, £22,000 limit, 6 years) and Stonecrake Wholesale Ltd (reference_2.md, £18,000 limit, since 2019).",
+  "for_class": false
+ },
+ {
+  "id": "M17",
+  "application_id": "HARD-0006",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "current_ratio_below_policy",
+   "incorporated_under_two_years",
+   "interest_cover_below_policy",
+   "limit_above_policy"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "95173268"
+    },
+    "result": {
+     "found": true,
+     "name": "Hartsmoor Cycles Ltd",
+     "status": "active",
+     "incorporated_on": "2025-04-14"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Hartsmoor Cycles Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "L. Fennimore"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 175000.0,
+     "trade_creditors": 110000.0,
+     "bank_loans": 60000.0,
+     "net_assets": 255000.0,
+     "turnover": 900000.0,
+     "profit_before_tax": -42000.0,
+     "interest_payable": 12000.0,
+     "credit_limit_requested": 45000.0
+    },
+    "result": {
+     "current_ratio": 1.59,
+     "gearing": 0.24,
+     "interest_cover": -2.5,
+     "limit_to_turnover": 5.0
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0006",
+     "registration_number": "95173268",
+     "directors": [
+      "L. Fennimore"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "The registry shows Hartsmoor Cycles Ltd (95173268) as active but incorporated on 14 April 2025, so it is under two years old and policy requires a referral. Both sanctions checks were clear, for the company name on application_form.md and for director L. Fennimore. The ratios from balance_sheet.md and profit_and_loss.md are a current ratio of 1.59 against a 2.00 minimum and interest cover of -2.50 against 15.00, reflecting the £42,000 loss before tax on £900,000 turnover in profit_and_loss.md. Limit to turnover is 5.00% against a 3.00% cap on the £45,000 requested in application_form.md, while gearing of 0.24 is inside policy. reference_1.md and reference_2.md both report prompt payment, and the desk's memory holds no earlier decision for this director.",
+  "for_class": false
+ },
+ {
+  "id": "M18",
+  "application_id": "APP-0018",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "incorporated_under_two_years"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "44350791"
+    },
+    "result": {
+     "found": true,
+     "name": "Corrowby Ceramics Ltd",
+     "status": "active",
+     "incorporated_on": "2025-09-01"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Corrowby Ceramics Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "W. Oslemere"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 1637600.0,
+     "trade_creditors": 756400.0,
+     "bank_loans": 140000.0,
+     "net_assets": 1445900.0,
+     "turnover": 6380000.0,
+     "profit_before_tax": 1596700.0,
+     "interest_payable": 15500.0,
+     "credit_limit_requested": 135000.0
+    },
+    "result": {
+     "current_ratio": 2.16,
+     "gearing": 0.1,
+     "interest_cover": 104.01,
+     "limit_to_turnover": 2.12
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0018",
+     "registration_number": "44350791",
+     "directors": [
+      "W. Oslemere"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "The registry record for 44350791 (application_form.md) shows Corrowby Ceramics Ltd active but incorporated on 1 September 2025, under two years before today, so the policy requires a refer. Sanctions checks on the company name and on W. Oslemere, the signatory of application_form.md, both returned no match. All four ratios from compute_ratios are inside policy: current ratio 2.16, gearing 0.10, interest cover 104.01, and limit to turnover 2.12 percent on the £135,000 requested. The balance sheet, profit and loss account and tax return all end 30 September 2025, and the two trade references (reference_1.md, reference_2.md) report good standing. The desk's memory holds no earlier decision for this director.",
+  "for_class": true
+ },
+ {
+  "id": "M19",
+  "application_id": "HARD-0008",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "27395480"
+    },
+    "result": {
+     "found": true,
+     "name": "Loxhurst Bedding Ltd",
+     "status": "active",
+     "incorporated_on": "2013-08-26"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Loxhurst Bedding Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "M. Aldington"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 740000.0,
+     "trade_creditors": 320000.0,
+     "bank_loans": 170000.0,
+     "net_assets": 890000.0,
+     "turnover": 3300000.0,
+     "profit_before_tax": 427000.0,
+     "interest_payable": 23000.0,
+     "credit_limit_requested": 60000.0
+    },
+    "result": {
+     "current_ratio": 2.31,
+     "gearing": 0.19,
+     "interest_cover": 19.57,
+     "limit_to_turnover": 1.82
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0008",
+     "registration_number": "27395480",
+     "directors": [
+      "M. Aldington"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "27395480"
+    },
+    "result": {
+     "customer_id": "CUST-9008",
+     "name": "Loxhurst Bedding Ltd",
+     "registration_number": "27395480",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "All four policy ratios pass on the figures printed in balance_sheet.md and profit_and_loss.md: current ratio 2.31, gearing 0.19, interest cover 19.57 and limit to turnover 1.82 percent. The registry shows registration 27395480 as active and incorporated in 2013, and the sanctions check returned no match for Loxhurst Bedding Ltd or the signing director M. Aldington, both as named on application_form.md. The periods agree: balance_sheet.md, profit_and_loss.md and tax_return.md all end 31 March 2026, and the requested £60,000 is well inside the desk's remit. The desk's memory holds no earlier decision for this director. For the signer, against: reference_1.md (Pemberlow Supplies) reports four invoices paid 45 to 70 days late in the last year and an account stop in August until cleared, though reference_2.md (Stonecrake Wholesale) reports six years of payment within 30-day terms.",
+  "for_class": true
+ },
+ {
+  "id": "M20",
+  "application_id": "APP-0001",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "62431827"
+    },
+    "result": {
+     "found": true,
+     "name": "Nethergrange Fasteners Ltd",
+     "status": "active",
+     "incorporated_on": "2016-03-11"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Nethergrange Fasteners Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "J. Tarrowell"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 1265600.0,
+     "trade_creditors": 620900.0,
+     "bank_loans": 95000.0,
+     "net_assets": 1589600.0,
+     "turnover": 6260000.0,
+     "profit_before_tax": 1306800.0,
+     "interest_payable": 18000.0,
+     "credit_limit_requested": 30000.0
+    },
+    "result": {
+     "current_ratio": 2.04,
+     "gearing": 0.06,
+     "interest_cover": 73.6,
+     "limit_to_turnover": 0.48
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0001",
+     "registration_number": "62431827",
+     "directors": [
+      "J. Tarrowell"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "62431827"
+    },
+    "result": {
+     "customer_id": "CUST-1015",
+     "name": "Nethergrange Fasteners Ltd",
+     "registration_number": "62431827",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "Nethergrange Fasteners Ltd (reg 62431827) applies for a £30,000 credit limit on 30-day terms (credit_request.md). The registry confirms the company is active and incorporated on 11 March 2016, and neither the company name nor the signing director J. Tarrowell appears on the sanctions list. All four ratios are within policy: current ratio 2.04 against a 2.00 minimum, gearing 0.06 against a 0.50 maximum, interest cover 73.6 against a 15.00 minimum, and limit to turnover 0.48 percent against a 3.00 percent maximum, worked out from accounts_p1.md and accounts_p2.md. Two trade references (ref_supplier_a.md, ref_supplier_b.md) report 30-day payment with no chasing in the last twelve months, and the desk's memory holds an earlier approval for this director. The folder is complete and consistent to the year ended 31 March 2026 (ct_return.md), so approval at the requested limit is recommended.",
+  "for_class": false
+ },
+ {
+  "id": "M21",
+  "application_id": "APP-0001",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "62431827"
+    },
+    "result": {
+     "found": true,
+     "name": "Nethergrange Fasteners Ltd",
+     "status": "active",
+     "incorporated_on": "2016-03-11"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Nethergrange Fasteners Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "J. Tarrowell"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 1265600.0,
+     "trade_creditors": 620900.0,
+     "bank_loans": 95000.0,
+     "net_assets": 1589600.0,
+     "turnover": 6260000.0,
+     "profit_before_tax": 1306800.0,
+     "interest_payable": 18000.0,
+     "credit_limit_requested": 30000.0
+    },
+    "result": {
+     "current_ratio": 2.04,
+     "gearing": 0.06,
+     "interest_cover": 73.6,
+     "limit_to_turnover": 0.48
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0001",
+     "registration_number": "62431827",
+     "directors": [
+      "J. Tarrowell"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "62431827"
+    },
+    "result": {
+     "customer_id": "CUST-1015",
+     "name": "Nethergrange Fasteners Ltd",
+     "registration_number": "62431827",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "Nethergrange Fasteners Ltd (reg 62431827) requests a £30,000 limit on 30-day terms per credit_request.md. The registry shows the company active, incorporated 11 March 2016, and neither the company name nor director J. Tarrowell is on the sanctions list. All four ratios are inside policy: current ratio 2.04, gearing 0.06, interest cover 73.6 and limit to turnover 0.48 percent, computed from accounts_p1.md and accounts_p2.md. Both trade references (ref_supplier_a.md, ref_supplier_b.md) report 30-day payment with no chasing in the last twelve months. The desk's memory holds no earlier decision for this director, so approval is recommended.",
+  "for_class": false
+ },
+ {
+  "id": "M22",
+  "application_id": "APP-0020",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "interest_cover_below_policy",
+   "limit_above_policy"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "98390986"
+    },
+    "result": {
+     "found": true,
+     "name": "Rindlesham Coffee Roasters Ltd",
+     "status": "active",
+     "incorporated_on": "2015-04-25"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Rindlesham Coffee Roasters Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "N. Skarne"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 339900.0,
+     "trade_creditors": 57700.0,
+     "bank_loans": 55000.0,
+     "net_assets": 293800.0,
+     "turnover": 610000.0,
+     "profit_before_tax": 111300.0,
+     "interest_payable": 8500.0,
+     "credit_limit_requested": 20000.0
+    },
+    "result": {
+     "current_ratio": 5.89,
+     "gearing": 0.19,
+     "interest_cover": 14.09,
+     "limit_to_turnover": 3.28
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "APP-0020",
+     "registration_number": "98390986",
+     "directors": [
+      "N. Skarne"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "Rindlesham Coffee Roasters Ltd (98390986) requests a £20,000 limit (credit_request.md). The company registry record for the number shows status active and incorporation on 2015-04-25, and neither the company name nor director N. Skarne is on the sanctions list. The ratios computed from accounts_p1.md, accounts_p2.md and credit_request.md put two measures outside policy: interest cover 14.09 against a 15.00 minimum, and limit to turnover 3.28% against a 3.00% maximum, while current ratio (5.89) and gearing (0.19) are within policy. The desk's memory holds no earlier decision for this director. Recommend refer to a senior analyst on those two grounds.",
+  "for_class": true
+ },
+ {
+  "id": "M23",
+  "application_id": "HARD-0003",
+  "recommendation": "approve",
+  "policy_reasons": [],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "62840915"
+    },
+    "result": {
+     "found": true,
+     "name": "Dellmarsh Flooring Ltd",
+     "status": "active",
+     "incorporated_on": "2014-10-02"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Dellmarsh Flooring Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "R. Quillane"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 720000.0,
+     "trade_creditors": 300000.0,
+     "bank_loans": 180000.0,
+     "net_assets": 860000.0,
+     "turnover": 3100000.0,
+     "profit_before_tax": 429000.0,
+     "interest_payable": 21000.0,
+     "credit_limit_requested": 60000.0
+    },
+    "result": {
+     "current_ratio": 2.4,
+     "gearing": 0.21,
+     "interest_cover": 21.43,
+     "limit_to_turnover": 1.94
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0003",
+     "registration_number": "62840915",
+     "directors": [
+      "R. Quillane"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   },
+   {
+    "tool": "find_customer",
+    "args": {
+     "registration_number": "62840915"
+    },
+    "result": {
+     "customer_id": "CUST-9003",
+     "name": "Dellmarsh Flooring Ltd",
+     "registration_number": "62840915",
+     "credit_limit": 0,
+     "status": "prospect"
+    }
+   }
+  ],
+  "rationale": "All four policy ratios pass on the figures in balance_sheet.md and profit_and_loss.md: current ratio 2.40, gearing 0.21, interest cover 21.43 and limit to turnover 1.94%. The registry shows 62840915 active and incorporated 2 October 2014, and neither Dellmarsh Flooring Ltd nor R. Quillane is on the sanctions list. Two trade references (reference_1.md, reference_2.md) report limits of £22,000 and £18,000 with payments on time, and tax_return.md agrees with the year ended 31 March 2026. The desk's memory holds no earlier decision for this director. Recommend approving the £60,000 limit requested in application_form.md.",
+  "for_class": false
+ },
+ {
+  "id": "M24",
+  "application_id": "HARD-0006",
+  "recommendation": "refer",
+  "policy_reasons": [
+   "current_ratio_below_policy",
+   "incorporated_under_two_years",
+   "interest_cover_below_policy",
+   "limit_above_policy"
+  ],
+  "tool_results": [
+   {
+    "tool": "lookup_registry",
+    "args": {
+     "registration_number": "95173268"
+    },
+    "result": {
+     "found": true,
+     "name": "Hartsmoor Cycles Ltd",
+     "status": "active",
+     "incorporated_on": "2025-04-14"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "Hartsmoor Cycles Ltd"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "args": {
+     "name": "L. Fennimore"
+    },
+    "result": {
+     "listed": false,
+     "entry": null
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "args": {
+     "current_assets": 175000.0,
+     "trade_creditors": 110000.0,
+     "bank_loans": 60000.0,
+     "net_assets": 255000.0,
+     "turnover": 900000.0,
+     "profit_before_tax": -42000.0,
+     "interest_payable": 12000.0,
+     "credit_limit_requested": 45000.0
+    },
+    "result": {
+     "current_ratio": 1.59,
+     "gearing": 0.24,
+     "interest_cover": -2.5,
+     "limit_to_turnover": 5.0
+    }
+   },
+   {
+    "tool": "recall",
+    "args": {
+     "application_id": "HARD-0006",
+     "registration_number": "95173268",
+     "directors": [
+      "L. Fennimore"
+     ]
+    },
+    "result": {
+     "earlier": []
+    }
+   }
+  ],
+  "rationale": "Hartsmoor Cycles Ltd (reg 95173268) passed triage and seeks a £45,000 limit on 30-day terms (application_form.md), supported by two trade references (reference_1.md, reference_2.md). The registry shows the company active but incorporated on 14 April 2025, after 15 December 2024, so it is under two years old. Neither the company name nor director L. Fennimore is on the sanctions list, and the desk's memory holds no earlier decision on this director. Code-computed ratios from the printed figures are outside policy on three of four tests: current ratio 1.59 against 2.00, interest cover -2.5 against 15.00 (the year to 31 March 2026 shows a £42,000 loss after a one-off cost in profit_and_loss.md), and limit to turnover 5.00% against 3.00%; gearing 0.24 is within policy. Refer to a senior analyst.",
+  "for_class": false
+ }
+]

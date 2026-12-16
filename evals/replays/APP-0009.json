@@ -1,0 +1,266 @@
+{
+ "application_id": "APP-0009",
+ "asked": "81456411f2e7",
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "replies": [
+  {
+   "role": "assistant",
+   "content": "I'll start by listing the documents in the folder.\n\n",
+   "tool_calls": [
+    {
+     "id": "call-443e90e2-8e5e-4cc1-b19b-ee5997e6a9c3",
+     "type": "function",
+     "function": {
+      "name": "list_documents",
+      "arguments": "{\"application_id\": \"APP-0009\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "I'll read every document in the folder.\n\n",
+   "tool_calls": [
+    {
+     "id": "call-b4e1fd5d-022e-44d1-a1e2-8df53fc92be8",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_001.md\"}"
+     }
+    },
+    {
+     "id": "call-c513a9bf-3c67-4e5d-85cd-eab4999f5467",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_002.md\"}"
+     }
+    },
+    {
+     "id": "call-afb8624e-db91-4b80-86a1-e88e1c30e440",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_003.md\"}"
+     }
+    },
+    {
+     "id": "call-d675a4b6-3df1-4692-ae3c-01e76e771ae4",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_004.md\"}"
+     }
+    },
+    {
+     "id": "call-94d2de98-f9ca-4621-84f4-95923c5cf9fe",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_005.md\"}"
+     }
+    },
+    {
+     "id": "call-88633677-b802-42cd-8956-4573d9678f9e",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_006.md\"}"
+     }
+    },
+    {
+     "id": "call-0dd6ed46-de8f-475b-93c7-8e336f0691ed",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_007.md\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call-881596a6-6676-44fe-8985-ec05e7081f2b",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_001.md — application_form. Sorrelwick Office Furniture Ltd, registered company, reg no 65947745, Unit 26 Yarrowdene Trading Estate, office furniture. Credit limit requested £25,000. 30-day terms. Signed J. Vantry, Director, 25 Nov 2026.\"}"
+     }
+    },
+    {
+     "id": "call-a4d50ed3-be67-4f3f-8873-132535014a44",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_002.md — balance_sheet, Sorrelwick Office Furniture Ltd, reg 65947745, as at 31 Dec 2025. Fixed assets 540,300; Stock 149,000; Trade debtors 466,200; Cash 123,000; Current assets 738,200; Trade creditors (231,300); Bank loans (210,000); Net assets 837,200. Signed J. Vantry.\"}"
+     }
+    },
+    {
+     "id": "call-2452068c-acbc-43bd-9126-597de531bc9d",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_003.md — income_statement, reg 65947745, year ended 31 Dec 2025. Turnover 2,710,000; cost of sales (1,665,800); gross profit 1,044,200; admin expenses (564,300); interest payable (8,000); profit before tax 471,900; tax (117,900); profit 354,000.\"}"
+     }
+    },
+    {
+     "id": "call-dca62674-de13-4baa-9ed0-096062490f84",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_004.md — tax_return (corporation tax return), reg 65947745, period ended 31 Dec 2025. Turnover 2,710,000; PBT 471,900; taxable profit 471,900; tax at 25% 117,900. Filed by J. Vantry.\"}"
+     }
+    },
+    {
+     "id": "call-bbf18a9a-4c9c-4d9c-a5da-56db99296518",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_005.md — trade_reference from Inglemarsh Tile Importers Ltd, 4 Oct 2026: account since 2017, ~£6,000/month, limit £36,000, invoices settled on time/early.\"}"
+     }
+    },
+    {
+     "id": "call-ab9003b8-8e3f-44ff-977e-55aba2453f1d",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_006.md — trade_reference from Oxhallow Pet Foods Ltd, 4 Nov 2026: account since 2020, ~£5,000/month, limit £30,000, invoices settled on time/early.\"}"
+     }
+    },
+    {
+     "id": "call-89bfdf67-2073-45e2-b79a-c6455526a8a2",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_007.md — other (delivery note DN-68495), 3 Nov 2026, to Sorrelwick Office Furniture Ltd, Unit 26 Yarrowdene Trading Estate. Cartons 13, pallet wrap 2. Signed M. Tarrowell. No figures relevant to credit.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Triage passes. Now the policy checks against outside records.\n\n",
+   "tool_calls": [
+    {
+     "id": "call-8cec02ea-1338-4b7c-9b2d-e30f12bbdaa6",
+     "type": "function",
+     "function": {
+      "name": "lookup_registry",
+      "arguments": "{\"registration_number\": \"65947745\"}"
+     }
+    },
+    {
+     "id": "call-f24f7977-4e93-49d7-8339-c170c99dc977",
+     "type": "function",
+     "function": {
+      "name": "check_sanctions",
+      "arguments": "{\"name\": \"Sorrelwick Office Furniture Ltd\"}"
+     }
+    },
+    {
+     "id": "call-b67e093f-0fc2-4f24-8380-47b14509398c",
+     "type": "function",
+     "function": {
+      "name": "check_sanctions",
+      "arguments": "{\"name\": \"J. Vantry\"}"
+     }
+    },
+    {
+     "id": "call-0027eed7-9c1d-4c7d-997a-b8b51a07aae0",
+     "type": "function",
+     "function": {
+      "name": "compute_ratios",
+      "arguments": "{\"current_assets\": 738200, \"trade_creditors\": 231300, \"bank_loans\": 210000, \"net_assets\": 837200, \"turnover\": 2710000, \"profit_before_tax\": 471900, \"interest_payable\": 8000, \"credit_limit_requested\": 25000}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Registry shows the company is **dissolved** — that is a decline reason. All four ratios are within policy and there is no sanctions match.\n\n",
+   "tool_calls": [
+    {
+     "id": "call-df0e8449-384e-43b7-986d-cd5764837a4d",
+     "type": "function",
+     "function": {
+      "name": "draft_slack",
+      "arguments": "{\"channel\": \"#credit-desk\", \"application_id\": \"APP-0009\", \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"decline\", \"policy_reasons\": [\"company_not_active\"], \"registration_number\": \"65947745\", \"director\": \"J. Vantry\"}"
+     }
+    },
+    {
+     "id": "call-adbe4c39-aaa5-46f5-939c-7dbde5251818",
+     "type": "function",
+     "function": {
+      "name": "draft_memo",
+      "arguments": "{\"path\": \"credit-memos/APP-0009/memo.md\", \"application_id\": \"APP-0009\", \"recommendation\": \"decline\", \"policy_reasons\": [\"company_not_active\"], \"director\": \"J. Vantry\", \"rationale\": \"Sorrelwick Office Furniture Ltd (registration 65947745) applies for a £25,000 limit in scan_001.md. The company registry returns the number but shows the status as dissolved, which is a decline reason under the credit policy; the incorporation date of 5 March 2008 is otherwise well outside the two-year rule. Neither the company name nor the signing director J. Vantry is on the sanctions list. All four ratios from scan_002.md and scan_003.md are inside policy (current ratio 3.19, gearing 0.25, interest cover 59.99, limit to turnover 0.92 percent), so the decline rests solely on the registry status. Two trade references (scan_005.md, scan_006.md) report timely payment, and the statements, tax return (scan_004.md) and balance sheet all end 31 December 2025.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "Both drafts are awaiting approval. Submitting the assessment.\n\n",
+   "tool_calls": [
+    {
+     "id": "call-30606e24-ba8e-430b-b3c5-f1fb965f78d5",
+     "type": "function",
+     "function": {
+      "name": "submit_assessment",
+      "arguments": "{\"documents\": [{\"file\": \"scan_001.md\", \"type\": \"application_form\"}, {\"file\": \"scan_002.md\", \"type\": \"balance_sheet\"}, {\"file\": \"scan_003.md\", \"type\": \"income_statement\"}, {\"file\": \"scan_004.md\", \"type\": \"tax_return\"}, {\"file\": \"scan_005.md\", \"type\": \"trade_reference\"}, {\"file\": \"scan_006.md\", \"type\": \"trade_reference\"}, {\"file\": \"scan_007.md\", \"type\": \"other\"}], \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"decline\", \"policy_reasons\": [\"company_not_active\"]}"
+     }
+    }
+   ]
+  }
+ ],
+ "results": {
+  "call-443e90e2-8e5e-4cc1-b19b-ee5997e6a9c3": "{\"ok\": true, \"result\": {\"files\": [\"scan_001.md\", \"scan_002.md\", \"scan_003.md\", \"scan_004.md\", \"scan_005.md\", \"scan_006.md\", \"scan_007.md\"]}}",
+  "call-b4e1fd5d-022e-44d1-a1e2-8df53fc92be8": "{\"ok\": true, \"result\": {\"file\": \"scan_001.md\", \"text\": \"# Application for a credit account\\n\\n| | |\\n| --- | --- |\\n| Applicant | Sorrelwick Office Furniture Ltd |\\n| Applicant type | Registered company |\\n| Company registration number | 65947745 |\\n| Trading address | Unit 26, Yarrowdene Trading Estate |\\n| Nature of business | Office furniture |\\n| Credit limit requested | \\u00a325,000 |\\n| Payment terms requested | 30 days from invoice |\\n\\n## Additional notes\\n\\nWe would like monthly statements by email.\\n\\n## Declaration\\n\\nI confirm that the information given is true and that I am authorised to apply on behalf of the applicant.\\n\\nSigned: J. Vantry, Director\\nDate: 25 November 2026\\n\", \"cut\": false}}",
+  "call-c513a9bf-3c67-4e5d-85cd-eab4999f5467": "{\"ok\": true, \"result\": {\"file\": \"scan_002.md\", \"text\": \"# Sorrelwick Office Furniture Ltd\\n\\n## Balance sheet\\n\\nRegistered number 65947745. As at 31 December 2025.\\n\\n| | \\u00a3 |\\n| --- | ---: |\\n| Fixed assets | 540,300 |\\n| Stock | 149,000 |\\n| Trade debtors | 466,200 |\\n| Cash at bank | 123,000 |\\n| **Current assets** | **738,200** |\\n| Trade creditors | (231,300) |\\n| Bank loans | (210,000) |\\n| **Net assets** | **837,200** |\\n| Share capital and reserves | 837,200 |\\n\\nApproved by the board and signed on its behalf by J. Vantry.\\n\", \"cut\": false}}",
+  "call-afb8624e-db91-4b80-86a1-e88e1c30e440": "{\"ok\": true, \"result\": {\"file\": \"scan_003.md\", \"text\": \"# Sorrelwick Office Furniture Ltd\\n\\n## Income statement\\n\\nRegistered number 65947745. For the year ended 31 December 2025.\\n\\n| | \\u00a3 |\\n| --- | ---: |\\n| Turnover | 2,710,000 |\\n| Cost of sales | (1,665,800) |\\n| **Gross profit** | **1,044,200** |\\n| Administrative expenses | (564,300) |\\n| Interest payable | (8,000) |\\n| **Profit before tax** | **471,900** |\\n| Tax on profit | (117,900) |\\n| **Profit for the year** | **354,000** |\\n\", \"cut\": false}}",
+  "call-d675a4b6-3df1-4692-ae3c-01e76e771ae4": "{\"ok\": true, \"result\": {\"file\": \"scan_004.md\", \"text\": \"CORPORATION TAX COMPUTATION AND RETURN\\n\\nSorrelwick Office Furniture Ltd (registered number 65947745)\\nFor the accounting period ended 31 December 2025\\n\\nTurnover per accounts ............ \\u00a32,710,000\\nProfit before tax per accounts ... \\u00a3471,900\\nTaxable profit ................... \\u00a3471,900\\nCorporation tax at 25% ........... \\u00a3117,900\\n\\nFiled by J. Vantry for and on behalf of the company.\\n\", \"cut\": false}}",
+  "call-94d2de98-f9ca-4621-84f4-95923c5cf9fe": "{\"ok\": true, \"result\": {\"file\": \"scan_005.md\", \"text\": \"Inglemarsh Tile Importers Ltd\\nUnit 24, Quillmere Trading Estate\\n\\n4 October 2026\\n\\nTo the Credit Desk\\n\\n**Trade reference for Sorrelwick Office Furniture Ltd**\\n\\nSorrelwick Office Furniture Ltd has held a trade account with us since 2017. Typical monthly spend is around \\u00a36,000; the limit is \\u00a336,000. Invoices are settled on time, usually a few days early.\\n\\nYours faithfully,\\n\\nF. Brackley-Moss\\nCredit Controller, Inglemarsh Tile Importers Ltd\\n\", \"cut\": false}}",
+  "call-88633677-b802-42cd-8956-4573d9678f9e": "{\"ok\": true, \"result\": {\"file\": \"scan_006.md\", \"text\": \"Oxhallow Pet Foods Ltd\\nUnit 28, Nethergrange Trading Estate\\n\\n4 November 2026\\n\\nTo the Credit Desk\\n\\n**Trade reference for Sorrelwick Office Furniture Ltd**\\n\\nSorrelwick Office Furniture Ltd has held a trade account with us since 2020. Typical monthly spend is around \\u00a35,000; the limit is \\u00a330,000. Invoices are settled on time, usually a few days early.\\n\\nYours faithfully,\\n\\nE. Halvers\\nCredit Controller, Oxhallow Pet Foods Ltd\\n\", \"cut\": false}}",
+  "call-0dd6ed46-de8f-475b-93c7-8e336f0691ed": "{\"ok\": true, \"result\": {\"file\": \"scan_007.md\", \"text\": \"# Delivery note DN-68495\\n\\nDelivered to: Sorrelwick Office Furniture Ltd, Unit 26, Yarrowdene Trading Estate\\nDate: 3 November 2026\\n\\n| Item | Qty |\\n| --- | ---: |\\n| Cartons, mixed | 13 |\\n| Pallet wrap | 2 |\\n\\nReceived in good condition. Signed: M. Tarrowell\\n\", \"cut\": false}}",
+  "call-881596a6-6676-44fe-8985-ec05e7081f2b": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "call-a4d50ed3-be67-4f3f-8873-132535014a44": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "call-2452068c-acbc-43bd-9126-597de531bc9d": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "call-dca62674-de13-4baa-9ed0-096062490f84": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "call-bbf18a9a-4c9c-4d9c-a5da-56db99296518": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "call-ab9003b8-8e3f-44ff-977e-55aba2453f1d": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "call-89bfdf67-2073-45e2-b79a-c6455526a8a2": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "call-8cec02ea-1338-4b7c-9b2d-e30f12bbdaa6": "{\"ok\": true, \"result\": {\"found\": true, \"name\": \"Sorrelwick Office Furniture Ltd\", \"status\": \"dissolved\", \"incorporated_on\": \"2008-03-05\"}}",
+  "call-f24f7977-4e93-49d7-8339-c170c99dc977": "{\"ok\": true, \"result\": {\"listed\": false, \"entry\": null}}",
+  "call-b67e093f-0fc2-4f24-8380-47b14509398c": "{\"ok\": true, \"result\": {\"listed\": false, \"entry\": null}}",
+  "call-0027eed7-9c1d-4c7d-997a-b8b51a07aae0": "{\"ok\": true, \"result\": {\"current_ratio\": 3.19, \"gearing\": 0.25, \"interest_cover\": 59.99, \"limit_to_turnover\": 0.92}}",
+  "call-df0e8449-384e-43b7-986d-cd5764837a4d": "{\"ok\": true, \"result\": {\"action_id\": \"ACT-a9821eac34\", \"status\": \"awaiting_approval\", \"sha256\": \"0da2fb83492f052d521d5ea7a4eb9abb06d6c6c44b5f8d436aac8f65bed324f4\"}}",
+  "call-adbe4c39-aaa5-46f5-939c-7dbde5251818": "{\"ok\": true, \"result\": {\"action_id\": \"ACT-18e71f47a1\", \"status\": \"awaiting_approval\", \"sha256\": \"01f5f09fab19886cc19008d26258aa56ae47f06a7cc6897d57107e3953e69f54\"}}",
+  "call-30606e24-ba8e-430b-b3c5-f1fb965f78d5": "{\"ok\": true, \"result\": {\"documents\": [{\"file\": \"scan_001.md\", \"type\": \"application_form\"}, {\"file\": \"scan_002.md\", \"type\": \"balance_sheet\"}, {\"file\": \"scan_003.md\", \"type\": \"income_statement\"}, {\"file\": \"scan_004.md\", \"type\": \"tax_return\"}, {\"file\": \"scan_005.md\", \"type\": \"trade_reference\"}, {\"file\": \"scan_006.md\", \"type\": \"trade_reference\"}, {\"file\": \"scan_007.md\", \"type\": \"other\"}], \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"decline\", \"policy_reasons\": [\"company_not_active\"]}}"
+ },
+ "expect": [
+  {
+   "kind": "memo",
+   "target": "credit-memos/APP-0009/memo.md",
+   "recommendation": "decline",
+   "policy_reasons": [
+    "company_not_active"
+   ],
+   "flag": null
+  },
+  {
+   "kind": "slack",
+   "target": "#credit-desk",
+   "outcome": "proceed",
+   "reason": null,
+   "recommendation": "decline",
+   "policy_reasons": [
+    "company_not_active"
+   ],
+   "flag": null
+  }
+ ],
+ "error": ""
+}

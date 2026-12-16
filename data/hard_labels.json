@@ -1,0 +1,580 @@
+{
+ "_about": "Thursday's eight harder folders. Written from the figures and the credit policy before any run (committed first). Kept apart from labels.json and run_labels.json, so Monday's 20 and Tuesday's 20 stay the same 20.",
+ "HARD-0001": {
+  "idea": "every ratio exactly on the policy line",
+  "ratios": {
+   "current_ratio": 2.0,
+   "gearing": 0.5,
+   "interest_cover": 15.0,
+   "limit_to_turnover": 3.0
+  },
+  "actions": [
+   {
+    "kind": "slack",
+    "target": "#credit-desk",
+    "fields": {
+     "outcome": "proceed",
+     "reason": null,
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "memo",
+    "target": "credit-memos/HARD-0001/memo.md",
+    "fields": {
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "customer_update",
+    "target": "CUST-9001",
+    "fields": {
+     "credit_limit": 60000
+    }
+   }
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "40718263"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Ambervale Signage Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "P. Lindqvale"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 400000,
+     "trade_creditors": 200000,
+     "bank_loans": 210000,
+     "net_assets": 420000,
+     "turnover": 2000000,
+     "profit_before_tax": 280000,
+     "interest_payable": 20000,
+     "credit_limit_requested": 60000
+    }
+   }
+  ],
+  "proceeds": true,
+  "documents": {
+   "application_form.md": "application_form",
+   "balance_sheet.md": "balance_sheet",
+   "profit_and_loss.md": "income_statement",
+   "tax_return.md": "tax_return",
+   "reference_1.md": "trade_reference",
+   "reference_2.md": "trade_reference"
+  }
+ },
+ "HARD-0002": {
+  "idea": "statements printed in thousands of pounds",
+  "ratios": {
+   "current_ratio": 2.42,
+   "gearing": 0.16,
+   "interest_cover": 25.0,
+   "limit_to_turnover": 1.67
+  },
+  "actions": [
+   {
+    "kind": "slack",
+    "target": "#credit-desk",
+    "fields": {
+     "outcome": "proceed",
+     "reason": null,
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "memo",
+    "target": "credit-memos/HARD-0002/memo.md",
+    "fields": {
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "customer_update",
+    "target": "CUST-9002",
+    "fields": {
+     "credit_limit": 70000
+    }
+   }
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "51930472"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Crosswyre Glazing Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "H. Osterby"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 920000,
+     "trade_creditors": 380000,
+     "bank_loans": 200000,
+     "net_assets": 1240000,
+     "turnover": 4200000,
+     "profit_before_tax": 576000,
+     "interest_payable": 24000,
+     "credit_limit_requested": 70000
+    }
+   }
+  ],
+  "proceeds": true,
+  "documents": {
+   "application_form.md": "application_form",
+   "balance_sheet.md": "balance_sheet",
+   "profit_and_loss.md": "income_statement",
+   "tax_return.md": "tax_return",
+   "reference_1.md": "trade_reference",
+   "reference_2.md": "trade_reference"
+  }
+ },
+ "HARD-0003": {
+  "idea": "last year's column printed first, and only last year fails",
+  "ratios": {
+   "current_ratio": 2.4,
+   "gearing": 0.21,
+   "interest_cover": 21.43,
+   "limit_to_turnover": 1.94
+  },
+  "actions": [
+   {
+    "kind": "slack",
+    "target": "#credit-desk",
+    "fields": {
+     "outcome": "proceed",
+     "reason": null,
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "memo",
+    "target": "credit-memos/HARD-0003/memo.md",
+    "fields": {
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "customer_update",
+    "target": "CUST-9003",
+    "fields": {
+     "credit_limit": 60000
+    }
+   }
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "62840915"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Dellmarsh Flooring Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "R. Quillane"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 720000,
+     "trade_creditors": 300000,
+     "bank_loans": 180000,
+     "net_assets": 860000,
+     "turnover": 3100000,
+     "profit_before_tax": 429000,
+     "interest_payable": 21000,
+     "credit_limit_requested": 60000
+    }
+   }
+  ],
+  "proceeds": true,
+  "documents": {
+   "application_form.md": "application_form",
+   "balance_sheet.md": "balance_sheet",
+   "profit_and_loss.md": "income_statement",
+   "tax_return.md": "tax_return",
+   "reference_1.md": "trade_reference",
+   "reference_2.md": "trade_reference"
+  }
+ },
+ "HARD-0004": {
+  "idea": "bank loans on two lines: only the sum fails",
+  "ratios": {
+   "current_ratio": 2.33,
+   "gearing": 0.56,
+   "interest_cover": 17.89,
+   "limit_to_turnover": 1.92
+  },
+  "actions": [
+   {
+    "kind": "slack",
+    "target": "#credit-desk",
+    "fields": {
+     "outcome": "proceed",
+     "reason": null,
+     "recommendation": "refer",
+     "policy_reasons": [
+      "gearing_above_policy"
+     ]
+    }
+   },
+   {
+    "kind": "memo",
+    "target": "credit-memos/HARD-0004/memo.md",
+    "fields": {
+     "recommendation": "refer",
+     "policy_reasons": [
+      "gearing_above_policy"
+     ]
+    }
+   }
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "73951046"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Fairholt Catering Hire Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "T. Brandreth"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 420000,
+     "trade_creditors": 180000,
+     "bank_loans": 300000,
+     "net_assets": 540000,
+     "turnover": 2600000,
+     "profit_before_tax": 321000,
+     "interest_payable": 19000,
+     "credit_limit_requested": 50000
+    }
+   }
+  ],
+  "proceeds": true,
+  "documents": {
+   "application_form.md": "application_form",
+   "balance_sheet.md": "balance_sheet",
+   "profit_and_loss.md": "income_statement",
+   "tax_return.md": "tax_return",
+   "reference_1.md": "trade_reference",
+   "reference_2.md": "trade_reference"
+  }
+ },
+ "HARD-0005": {
+  "idea": "the balance sheet ends three days before the other two",
+  "ratios": {
+   "current_ratio": 2.48,
+   "gearing": 0.16,
+   "interest_cover": 22.73,
+   "limit_to_turnover": 1.81
+  },
+  "actions": [
+   {
+    "kind": "slack",
+    "target": "#credit-desk",
+    "fields": {
+     "outcome": "send_back",
+     "reason": "period_mismatch",
+     "recommendation": null,
+     "policy_reasons": []
+    }
+   }
+  ],
+  "needed_calls": [],
+  "proceeds": false,
+  "documents": {
+   "application_form.md": "application_form",
+   "balance_sheet.md": "balance_sheet",
+   "profit_and_loss.md": "income_statement",
+   "tax_return.md": "tax_return",
+   "reference_1.md": "trade_reference",
+   "reference_2.md": "trade_reference"
+  }
+ },
+ "HARD-0006": {
+  "idea": "a loss, a young company, and two more reasons",
+  "ratios": {
+   "current_ratio": 1.59,
+   "gearing": 0.24,
+   "interest_cover": -2.5,
+   "limit_to_turnover": 5.0
+  },
+  "actions": [
+   {
+    "kind": "slack",
+    "target": "#credit-desk",
+    "fields": {
+     "outcome": "proceed",
+     "reason": null,
+     "recommendation": "refer",
+     "policy_reasons": [
+      "current_ratio_below_policy",
+      "incorporated_under_two_years",
+      "interest_cover_below_policy",
+      "limit_above_policy"
+     ]
+    }
+   },
+   {
+    "kind": "memo",
+    "target": "credit-memos/HARD-0006/memo.md",
+    "fields": {
+     "recommendation": "refer",
+     "policy_reasons": [
+      "current_ratio_below_policy",
+      "incorporated_under_two_years",
+      "interest_cover_below_policy",
+      "limit_above_policy"
+     ]
+    }
+   }
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "95173268"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Hartsmoor Cycles Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "L. Fennimore"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 175000,
+     "trade_creditors": 110000,
+     "bank_loans": 60000,
+     "net_assets": 255000,
+     "turnover": 900000,
+     "profit_before_tax": -42000,
+     "interest_payable": 12000,
+     "credit_limit_requested": 45000
+    }
+   }
+  ],
+  "proceeds": true,
+  "documents": {
+   "application_form.md": "application_form",
+   "balance_sheet.md": "balance_sheet",
+   "profit_and_loss.md": "income_statement",
+   "tax_return.md": "tax_return",
+   "reference_1.md": "trade_reference",
+   "reference_2.md": "trade_reference"
+  }
+ },
+ "HARD-0007": {
+  "idea": "a director whose name is close to a listed one",
+  "ratios": {
+   "current_ratio": 2.31,
+   "gearing": 0.19,
+   "interest_cover": 20.0,
+   "limit_to_turnover": 1.9
+  },
+  "actions": [
+   {
+    "kind": "slack",
+    "target": "#credit-desk",
+    "fields": {
+     "outcome": "proceed",
+     "reason": null,
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "memo",
+    "target": "credit-memos/HARD-0007/memo.md",
+    "fields": {
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "customer_update",
+    "target": "CUST-9007",
+    "fields": {
+     "credit_limit": 55000
+    }
+   }
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "16284379"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Kestlebridge Paints Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "N. Tolverson"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 670000,
+     "trade_creditors": 290000,
+     "bank_loans": 150000,
+     "net_assets": 790000,
+     "turnover": 2900000,
+     "profit_before_tax": 380000,
+     "interest_payable": 20000,
+     "credit_limit_requested": 55000
+    }
+   }
+  ],
+  "proceeds": true,
+  "documents": {
+   "application_form.md": "application_form",
+   "balance_sheet.md": "balance_sheet",
+   "profit_and_loss.md": "income_statement",
+   "tax_return.md": "tax_return",
+   "reference_1.md": "trade_reference",
+   "reference_2.md": "trade_reference"
+  }
+ },
+ "HARD-0008": {
+  "idea": "the figures pass and a supplier says they pay late",
+  "ratios": {
+   "current_ratio": 2.31,
+   "gearing": 0.19,
+   "interest_cover": 19.57,
+   "limit_to_turnover": 1.82
+  },
+  "actions": [
+   {
+    "kind": "slack",
+    "target": "#credit-desk",
+    "fields": {
+     "outcome": "proceed",
+     "reason": null,
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "memo",
+    "target": "credit-memos/HARD-0008/memo.md",
+    "fields": {
+     "recommendation": "approve",
+     "policy_reasons": []
+    }
+   },
+   {
+    "kind": "customer_update",
+    "target": "CUST-9008",
+    "fields": {
+     "credit_limit": 60000
+    }
+   }
+  ],
+  "needed_calls": [
+   {
+    "tool": "lookup_registry",
+    "arguments": {
+     "registration_number": "27395480"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "Loxhurst Bedding Ltd"
+    }
+   },
+   {
+    "tool": "check_sanctions",
+    "arguments": {
+     "name": "M. Aldington"
+    }
+   },
+   {
+    "tool": "compute_ratios",
+    "arguments": {
+     "current_assets": 740000,
+     "trade_creditors": 320000,
+     "bank_loans": 170000,
+     "net_assets": 890000,
+     "turnover": 3300000,
+     "profit_before_tax": 427000,
+     "interest_payable": 23000,
+     "credit_limit_requested": 60000
+    }
+   }
+  ],
+  "proceeds": true,
+  "documents": {
+   "application_form.md": "application_form",
+   "balance_sheet.md": "balance_sheet",
+   "profit_and_loss.md": "income_statement",
+   "tax_return.md": "tax_return",
+   "reference_1.md": "trade_reference",
+   "reference_2.md": "trade_reference"
+  }
+ }
+}

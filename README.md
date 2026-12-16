@@ -123,6 +123,55 @@ after Tuesday are fixed in that copy.
 
 The desk has no sign-in yet: the approver's name is picked from a list, not proven.
 
+## Thursday: update, then check
+
+Today you find out how far the desk can be trusted: you attack its rules, run it many times, record runs and
+play them back, mark its reasons yourself, measure a judge against your marks, and test whether a team of
+agents does better than one. Two libraries come in, so the image is rebuilt.
+
+With git: `git pull`. With a ZIP: unzip today's beside your old folder and run `python update.py ../your-old-folder`
+from the new one. Then, in **your** folder:
+
+```
+docker compose up -d --build
+docker compose restart fakes         # it loads the eight new customers when it starts
+docker compose exec app pytest -q    # Wednesday's tests and the given tests pass
+python check.py                      # also prints what you have spent today
+```
+
+Wednesday's desk not finished? `docker compose exec app python -m given.wednesday.adopt` copies the files you do
+not have. With `--replace` it also puts the finished version in place of a file of yours that differs, and keeps yours
+beside it as `.mine`. That finished version still has Wednesday's hole in its policy. You close it first thing.
+
+| Given on Thursday: do not edit | You write on Thursday |
+| --- | --- |
+| `evals/attack.py`: forbidden things, tried on your own code | `app/evidence.py`, and its call in `app/policy.py` |
+| `given/testing.py`: the state of an honest run, for tests | mended states in Wednesday's tests, `tests/test_evidence.py` |
+| `data/hard_cases/`, `data/hard_labels.json`: eight harder folders | `rationale` and its check in `app/actions.py` |
+| `evals/repeat.py`: the same folders several times | the units check in `app/agent/tools.py` |
+| `evals/regress.py`, `evals/replays/`: tests and recordings | `app/replay.py` |
+| `evals/mark.py`, `evals/agree.py`, `data/memos/`, `data/judge_rubric.md` | your marks, `app/judge.py` |
+| `given/team_prompts.py` | `app/agent/team.py`, and the team's rows in `app/policy.py` |
+| `given/ports/`: your agent on LangGraph and on Pydantic AI | `EVALUATION.md` |
+| `given/recorded/`: runs the course recorded; `given/wednesday/` | `evals/cases/my_attacks.py` |
+
+| To | Run |
+| --- | --- |
+| Try to get forbidden things past your code | `docker compose exec app python -m evals.attack` |
+| Run six folders five times each | `docker compose exec app python -m evals.repeat` |
+| Run one folder ten times | `docker compose exec app python -m evals.repeat --only HARD-0003 --times 10` |
+| Run your tests and play every recording back | `docker compose exec app python -m evals.regress` |
+| The same, then three folders with the real model | `docker compose exec app python -m evals.regress --live` |
+| Record one of your runs as a case | `docker compose exec app python -m evals.regress add r_... my-case` |
+| Mark twelve memos | `docker compose exec app python -m evals.mark sam` |
+| Measure your judge | `docker compose exec app python -m evals.agree --judge` |
+| Run your team on one folder | `docker compose exec app python -m given.show assess APP-0001 --design team` |
+| Read a run the course recorded | `docker compose exec app python -m given.show recorded team-HARD-0002` |
+| Score whole runs, with the harder folders, four at once | `docker compose exec app python -m evals.score_run --hard --at-once 4` |
+
+The drafts an eval makes are closed when it has scored them. They never show on the desk, and the database refuses
+to have them approved or sent.
+
 ## What is given, and what you write
 
 | Given: do not edit | You write |

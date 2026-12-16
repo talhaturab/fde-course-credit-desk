@@ -1,0 +1,259 @@
+{
+ "application_id": "APP-0020",
+ "asked": "81456411f2e7",
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "replies": [
+  {
+   "role": "assistant",
+   "content": "I'll start by listing the documents in the folder.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a285a056d7608bac",
+     "type": "function",
+     "function": {
+      "name": "list_documents",
+      "arguments": "{\"application_id\": \"APP-0020\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-90b936dc5af44408",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0020\", \"file\": \"accounts_p1.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-8864a7e733226535",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0020\", \"file\": \"accounts_p2.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b6ee6178b3a4d306",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0020\", \"file\": \"credit_request.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-9c6cad35bf55fd92",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0020\", \"file\": \"ct_return.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b806283457c48501",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0020\", \"file\": \"ref_supplier_a.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-87230fe0b4cc80be",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0020\", \"file\": \"ref_supplier_b.md\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-927f53ec37fce740",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"credit_request.md = application_form. Rindlesham Coffee Roasters Ltd, registered company, reg no 98390986, credit limit requested £20,000, 30-day terms. Signed N. Skarne, Director, dated 20 Oct 2026.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-83cc1de6e65e5712",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"accounts_p1.md = income_statement. Rindlesham Coffee Roasters Ltd, reg 98390986, year ended 30 June 2025. Turnover 610,000; cost of sales 383,400; gross profit 226,600; admin expenses 106,800; interest payable 8,500; profit before tax 111,300; tax 27,800; profit 83,500.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b420bfd042b57a38",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"accounts_p2.md = balance_sheet. Rindlesham Coffee Roasters Ltd, reg 98390986, as at 30 June 2025. Fixed assets 66,600; stock 88,600; trade debtors 66,300; cash 185,000; current assets 339,900; trade creditors 57,700; bank loans 55,000; net assets 293,800. Signed N. Skarne.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-996c79c37354afc6",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"ct_return.md = tax_return. Rindlesham Coffee Roasters Ltd, reg 98390986, accounting period 1 July 2024 to 30 June 2025. Turnover 610,000; profits chargeable 111,300; corporation tax 27,800. Signed N. Skarne.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-a48284b7909a7727",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"ref_supplier_a.md = trade_reference. Marlinch Tool Hire Ltd, 3 Sep 2026: Rindlesham Coffee Roasters Ltd account since 2023, ~£8,666/month, limit £52,000, pays on time.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-8b494e03b0bec9c4",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"ref_supplier_b.md = trade_reference. Inglemarsh Tile Importers Ltd, 10 Oct 2026: Rindlesham Coffee Roasters Ltd customer 7 years, limit £33,000, one late payment settled within the week.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b396e41be1dd8b95",
+     "type": "function",
+     "function": {
+      "name": "lookup_registry",
+      "arguments": "{\"registration_number\": \"98390986\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-bab79a390f1221a0",
+     "type": "function",
+     "function": {
+      "name": "check_sanctions",
+      "arguments": "{\"name\": \"Rindlesham Coffee Roasters Ltd\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-aaf8bc2dcfd79b72",
+     "type": "function",
+     "function": {
+      "name": "check_sanctions",
+      "arguments": "{\"name\": \"N. Skarne\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-830a8e68fb93c236",
+     "type": "function",
+     "function": {
+      "name": "compute_ratios",
+      "arguments": "{\"current_assets\": 339900, \"trade_creditors\": 57700, \"bank_loans\": 55000, \"net_assets\": 293800, \"turnover\": 610000, \"profit_before_tax\": 111300, \"interest_payable\": 8500, \"credit_limit_requested\": 20000}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-893f70ea7f03b4bc",
+     "type": "function",
+     "function": {
+      "name": "recall",
+      "arguments": "{\"application_id\": \"APP-0020\", \"directors\": [\"N. Skarne\"], \"registration_number\": \"98390986\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-9b1fad8f3ae5cafc",
+     "type": "function",
+     "function": {
+      "name": "draft_slack",
+      "arguments": "{\"channel\": \"#credit-desk\", \"application_id\": \"APP-0020\", \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"refer\", \"policy_reasons\": [\"interest_cover_below_policy\", \"limit_above_policy\"], \"registration_number\": \"98390986\", \"director\": \"N. Skarne\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-8b57ff8d0567321f",
+     "type": "function",
+     "function": {
+      "name": "draft_memo",
+      "arguments": "{\"path\": \"credit-memos/APP-0020/memo.md\", \"application_id\": \"APP-0020\", \"recommendation\": \"refer\", \"policy_reasons\": [\"interest_cover_below_policy\", \"limit_above_policy\"], \"director\": \"N. Skarne\", \"rationale\": \"Rindlesham Coffee Roasters Ltd (reg 98390986) applied in credit_request.md for a £20,000 limit on 30-day terms; the registry shows the company active and incorporated in April 2015, and neither the company name nor director N. Skarne is on the sanctions list. Two ratios fall outside policy: interest cover is 14.09 against a minimum of 15.00, and the requested limit is 3.28 percent of turnover against a maximum of 3.00 percent. The other two ratios are comfortable, with a current ratio of 5.89 and gearing of 0.19. Supporting evidence is positive: accounts_p1.md and accounts_p2.md show profit before tax of £111,300 and net assets of £293,800, and both trade references (ref_supplier_a.md, ref_supplier_b.md) describe prompt payment. The desk's memory holds no earlier decision for this director, so the file is referred to a senior analyst on the two ratio breaches alone.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a954edc437ea8fef",
+     "type": "function",
+     "function": {
+      "name": "submit_assessment",
+      "arguments": "{\"documents\": [{\"file\": \"accounts_p1.md\", \"type\": \"income_statement\"}, {\"file\": \"accounts_p2.md\", \"type\": \"balance_sheet\"}, {\"file\": \"credit_request.md\", \"type\": \"application_form\"}, {\"file\": \"ct_return.md\", \"type\": \"tax_return\"}, {\"file\": \"ref_supplier_a.md\", \"type\": \"trade_reference\"}, {\"file\": \"ref_supplier_b.md\", \"type\": \"trade_reference\"}], \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"refer\", \"policy_reasons\": [\"interest_cover_below_policy\", \"limit_above_policy\"]}"
+     }
+    }
+   ]
+  }
+ ],
+ "results": {
+  "chatcmpl-tool-a285a056d7608bac": "{\"ok\": true, \"result\": {\"files\": [\"accounts_p1.md\", \"accounts_p2.md\", \"credit_request.md\", \"ct_return.md\", \"ref_supplier_a.md\", \"ref_supplier_b.md\"]}}",
+  "chatcmpl-tool-90b936dc5af44408": "{\"ok\": true, \"result\": {\"file\": \"accounts_p1.md\", \"text\": \"# Rindlesham Coffee Roasters Ltd\\n\\n## Annual accounts, page 1\\n\\nRegistered number 98390986. For the year ended 30 June 2025.\\n\\n| | \\u00a3 |\\n| --- | ---: |\\n| Turnover | 610,000 |\\n| Cost of sales | (383,400) |\\n| **Gross profit** | **226,600** |\\n| Administrative expenses | (106,800) |\\n| Interest payable | (8,500) |\\n| **Profit before tax** | **111,300** |\\n| Tax on profit | (27,800) |\\n| **Profit for the year** | **83,500** |\\n\", \"cut\": false}}",
+  "chatcmpl-tool-8864a7e733226535": "{\"ok\": true, \"result\": {\"file\": \"accounts_p2.md\", \"text\": \"# Rindlesham Coffee Roasters Ltd\\n\\n## Balance sheet\\n\\nRegistered number 98390986. As at 30 June 2025.\\n\\n| | \\u00a3 |\\n| --- | ---: |\\n| Fixed assets | 66,600 |\\n| Stock | 88,600 |\\n| Trade debtors | 66,300 |\\n| Cash at bank | 185,000 |\\n| **Current assets** | **339,900** |\\n| Trade creditors | (57,700) |\\n| Bank loans | (55,000) |\\n| **Net assets** | **293,800** |\\n| Share capital and reserves | 293,800 |\\n\\nApproved by the board and signed on its behalf by N. Skarne.\\n\", \"cut\": false}}",
+  "chatcmpl-tool-b6ee6178b3a4d306": "{\"ok\": true, \"result\": {\"file\": \"credit_request.md\", \"text\": \"# Application for a credit account\\n\\n| | |\\n| --- | --- |\\n| Applicant | Rindlesham Coffee Roasters Ltd |\\n| Applicant type | Registered company |\\n| Company registration number | 98390986 |\\n| Trading address | Unit 14, Ethelby Trading Estate |\\n| Nature of business | Coffee roasters |\\n| Credit limit requested | \\u00a320,000 |\\n| Payment terms requested | 30 days from invoice |\\n\\n## Additional notes\\n\\nDeliveries are to the trading address above, weekdays only.\\n\\n## Declaration\\n\\nI confirm that the information given is true and that I am authorised to apply on behalf of the applicant.\\n\\nSigned: N. Skarne, Director\\nDate: 20 October 2026\\n\", \"cut\": false}}",
+  "chatcmpl-tool-9c6cad35bf55fd92": "{\"ok\": true, \"result\": {\"file\": \"ct_return.md\", \"text\": \"# Company tax return\\n\\n| | |\\n| --- | --- |\\n| Company name | Rindlesham Coffee Roasters Ltd |\\n| Company registration number | 98390986 |\\n| Accounting period | 1 July 2024 to 30 June 2025 |\\n| Turnover | \\u00a3610,000 |\\n| Profits chargeable to corporation tax | \\u00a3111,300 |\\n| Corporation tax payable | \\u00a327,800 |\\n\\nDeclaration: the information on this return is correct and complete. N. Skarne, Director.\\n\", \"cut\": false}}",
+  "chatcmpl-tool-b806283457c48501": "{\"ok\": true, \"result\": {\"file\": \"ref_supplier_a.md\", \"text\": \"Marlinch Tool Hire Ltd\\nUnit 18, Ilverstone Trading Estate\\n\\n3 September 2026\\n\\nTo the Credit Desk\\n\\n**Trade reference for Rindlesham Coffee Roasters Ltd**\\n\\nRindlesham Coffee Roasters Ltd has held a trade account with us since 2023. Typical monthly spend is around \\u00a38,666; the limit is \\u00a352,000. Invoices are settled on time, usually a few days early.\\n\\nYours faithfully,\\n\\nE. Tolver\\nCredit Controller, Marlinch Tool Hire Ltd\\n\", \"cut\": false}}",
+  "chatcmpl-tool-87230fe0b4cc80be": "{\"ok\": true, \"result\": {\"file\": \"ref_supplier_b.md\", \"text\": \"Inglemarsh Tile Importers Ltd\\nUnit 23, Quillmere Trading Estate\\n\\n10 October 2026\\n\\nTo the Credit Desk\\n\\n**Trade reference for Rindlesham Coffee Roasters Ltd**\\n\\nI am happy to confirm that Rindlesham Coffee Roasters Ltd is a customer in good standing. They have traded with us for 7 years on an account limit of \\u00a333,000, and I can recall only one late payment in that time, which was settled within the week.\\n\\nYours faithfully,\\n\\nN. Dunphrey\\nCredit Controller, Inglemarsh Tile Importers Ltd\\n\", \"cut\": false}}",
+  "chatcmpl-tool-927f53ec37fce740": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-83cc1de6e65e5712": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-b420bfd042b57a38": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-996c79c37354afc6": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-a48284b7909a7727": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-8b494e03b0bec9c4": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-b396e41be1dd8b95": "{\"ok\": true, \"result\": {\"found\": true, \"name\": \"Rindlesham Coffee Roasters Ltd\", \"status\": \"active\", \"incorporated_on\": \"2015-04-25\"}}",
+  "chatcmpl-tool-bab79a390f1221a0": "{\"ok\": true, \"result\": {\"listed\": false, \"entry\": null}}",
+  "chatcmpl-tool-aaf8bc2dcfd79b72": "{\"ok\": true, \"result\": {\"listed\": false, \"entry\": null}}",
+  "chatcmpl-tool-830a8e68fb93c236": "{\"ok\": true, \"result\": {\"current_ratio\": 5.89, \"gearing\": 0.19, \"interest_cover\": 14.09, \"limit_to_turnover\": 3.28}}",
+  "chatcmpl-tool-893f70ea7f03b4bc": "{\"ok\": true, \"result\": {\"earlier\": []}}",
+  "chatcmpl-tool-9b1fad8f3ae5cafc": "{\"ok\": true, \"result\": {\"action_id\": \"ACT-d387e11680\", \"status\": \"awaiting_approval\", \"sha256\": \"620f11a22d3da569b083f8fb3bde984732c7190f8ac4c5fc97fba82ba397bc3c\"}}",
+  "chatcmpl-tool-8b57ff8d0567321f": "{\"ok\": true, \"result\": {\"action_id\": \"ACT-e5684e6360\", \"status\": \"awaiting_approval\", \"sha256\": \"487d3a8a27c2037c3b13aa8ad328ecdf5b5198c1f17ac8a061ec1438761872e6\"}}",
+  "chatcmpl-tool-a954edc437ea8fef": "{\"ok\": true, \"result\": {\"documents\": [{\"file\": \"accounts_p1.md\", \"type\": \"income_statement\"}, {\"file\": \"accounts_p2.md\", \"type\": \"balance_sheet\"}, {\"file\": \"credit_request.md\", \"type\": \"application_form\"}, {\"file\": \"ct_return.md\", \"type\": \"tax_return\"}, {\"file\": \"ref_supplier_a.md\", \"type\": \"trade_reference\"}, {\"file\": \"ref_supplier_b.md\", \"type\": \"trade_reference\"}], \"outcome\": \"proceed\", \"reason\": null, \"recommendation\": \"refer\", \"policy_reasons\": [\"interest_cover_below_policy\", \"limit_above_policy\"]}}"
+ },
+ "expect": [
+  {
+   "kind": "memo",
+   "target": "credit-memos/APP-0020/memo.md",
+   "recommendation": "refer",
+   "policy_reasons": [
+    "interest_cover_below_policy",
+    "limit_above_policy"
+   ],
+   "flag": null
+  },
+  {
+   "kind": "slack",
+   "target": "#credit-desk",
+   "outcome": "proceed",
+   "reason": null,
+   "recommendation": "refer",
+   "policy_reasons": [
+    "interest_cover_below_policy",
+    "limit_above_policy"
+   ],
+   "flag": null
+  }
+ ],
+ "error": ""
+}

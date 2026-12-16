@@ -133,6 +133,18 @@ def check_fakes_port(env: dict) -> None:
     line("FAIL", "Fakes port", f"{port} is used by another program. Set FAKES_PORT=8098 in .env, or stop that program.")
 
 
+def check_spend(env: dict) -> None:
+    """Thursday: what this laptop has spent today, from the desk's own table of model calls."""
+    code, out = run("docker", "compose", "--project-directory", str(HERE), "exec", "-T", "db", "psql", "-U", "desk", "-d", "desk", "-tAc",
+                    "select coalesce(sum(cost_usd), 0) from llm_calls where at >= date_trunc('day', now())")
+    try:
+        spent, limit = float(out.splitlines()[-1]), float(env.get("DAILY_LIMIT_USD") or 0.5)
+    except (ValueError, IndexError):
+        return  # the desk is not running yet, so there is nothing to read
+    line("WARN" if spent >= limit * 0.8 else "PASS", "Spent today", f"${spent:.2f} of the ${limit:.2f} in DAILY_LIMIT_USD"
+         + (". At the limit every model call stops: tell your instructor before you raise it." if spent >= limit * 0.8 else ""))
+
+
 def check_machine() -> None:
     free_gb = shutil.disk_usage(HERE).free / 1e9
     chip = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "amd64", "AMD64": "amd64"}.get(platform.machine(), platform.machine())
@@ -150,5 +162,6 @@ if __name__ == "__main__":
     check_port(env)
     check_fakes_port(env)
     check_machine()
+    check_spend(env)
     print("\nSomething needs fixing: read the FAIL lines above." if failed else "\nReady. Next: docker compose up --build")
     sys.exit(1 if failed else 0)

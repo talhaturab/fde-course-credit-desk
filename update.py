@@ -8,7 +8,8 @@ today's ZIP, unzip it beside your old folder, and from inside the NEW folder run
 It copies the given parts into your old folder and leaves your own work alone:
 - never touched: app/, .env, runs/, evals/cases/, and any file in tests/ that the
   starter does not ship;
-- replaced: everything else the starter ships (given/, data/, evals/score*.py,
+- also never touched: your marks in evals/marks/ and your own recordings in evals/replays/;
+- replaced: everything else the starter ships (given/, data/, the programs in evals/,
   compose.yaml, check.py, README.md, AGENTS.md, and the given tests).
 Then, in your old folder:  docker compose up -d --build
 
@@ -60,7 +61,7 @@ def main() -> None:
     env = old / ".env"
     if env.exists() and any(l.strip().startswith("MODEL_FREE=") and l.strip() != "MODEL_FREE=" for l in env.read_text().splitlines()):
         print("WARN  MODEL_FREE is set in your .env. Class runs use the paid model only: leave MODEL_FREE= empty.")
-    print(f"Next, in {old}:  docker compose up -d --build")
+    print(f"Next, in {old}:  docker compose up -d --build   and then:  docker compose restart fakes")
 
 
 if __name__ == "__main__":

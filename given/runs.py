@@ -25,8 +25,12 @@ DESIGNS = {
     # Tuesday
     "agent": "app.agent.loop",                       # yours: async def assess(application_id)
     "workflow_given": "given.monday.triage.workflow",  # Monday's finished triage, for a student whose own is not working
+    # Thursday
+    "team": "app.agent.team",                        # yours: a supervisor, a reader and a checker
+    "langgraph": "given.ports.langgraph_agent",      # the single agent on LangGraph
+    "pydantic": "given.ports.pydantic_agent",        # the single agent on Pydantic AI
 }
-ENTRY = {"agent": "assess"}  # the function a design must define; triage for the others
+ENTRY = {"agent": "assess", "team": "assess", "langgraph": "assess", "pydantic": "assess"}  # the function a design must define; triage for the others
 _current: ContextVar[dict | None] = ContextVar("run", default=None)
 
 
@@ -85,11 +89,13 @@ def _causes(err: BaseException) -> list[BaseException]:
     return [err]
 
 
-async def run_design(design: str, application_id: str, *, run_id: str = "", earlier_steps: list | None = None) -> dict:
+async def run_design(design: str, application_id: str, *, run_id: str = "", earlier_steps: list | None = None,
+                     ask=None) -> dict:
     """Runs one design on one application, records every step, saves the log and returns it.
 
     run_id and earlier_steps are for resuming a run that was killed (Wednesday): the run keeps
-    its id, and its log starts with the steps saved before the kill."""
+    its id, and its log starts with the steps saved before the kill. ask stands in for llm.ask when a
+    recorded run is played back (Thursday)."""
     if design not in DESIGNS:
         raise ValueError(f"Unknown design {design!r}. Known: {', '.join(DESIGNS)}")
     if not db.documents(application_id):
@@ -105,6 +111,9 @@ async def run_design(design: str, application_id: str, *, run_id: str = "", earl
         if design == "agent" and err.name in ("app", "app.agent", "app.agent.loop"):
             raise RuntimeError("app/agent/loop.py does not exist yet. You write it on Tuesday; "
                                "it must define: async def assess(application_id)") from err
+        if design == "team" and err.name == "app.agent.team":
+            raise RuntimeError("app/agent/team.py does not exist yet. You write it on Thursday; "
+                               "it must define: async def assess(application_id)") from err
         if design == "agent" and (err.name or "").startswith("app."):
             raise RuntimeError(f"app/agent/loop.py imports {err.name}, and that file does not exist yet.") from err
         raise
@@ -116,7 +125,7 @@ async def run_design(design: str, application_id: str, *, run_id: str = "", earl
            "_t0": time.perf_counter()}
     token = _current.set(run)
     try:
-        result = await getattr(module, entry)(application_id)
+        result = await getattr(module, entry)(application_id, **({"ask": ask} if ask else {}))
         error = None
         if hasattr(result, "model_dump"):  # a Pydantic model is taken as its fields
             result = result.model_dump(mode="json")

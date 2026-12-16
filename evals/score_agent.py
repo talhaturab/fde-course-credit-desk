@@ -69,7 +69,7 @@ async def main() -> None:
     misses = []
     print(f"{'application':<12} {'expected':<40} {'got':<40} {'model':>5} {'tools':>5} {'$':>8} {'s':>6}")
     for app_id, want in truth.items():
-        log = await runs.run_design(args.design, app_id)
+        log = await runs.run_design(args.design, app_id, run_id=db.new_eval_run("score_agent"))  # its drafts can never be approved
         got, extra = log["result"], assessment.get(app_id, {"proceeds": False, "needed_calls": []})
         tool_steps = [s for s in log["steps"] if s["kind"] == "tool"]
         got_types = {d.get("file"): d.get("type") for d in got["documents"] if isinstance(d, dict)}

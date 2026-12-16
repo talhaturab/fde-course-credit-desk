@@ -20,6 +20,9 @@ What it does for you:
 - refuses to call once today's spend passes DAILY_LIMIT_USD. That is a habit and
   not a guard: you can edit the number. The real ceiling is at OpenRouter.
 
+From Thursday a step may use another model than the agent: ask(..., model=llm.JUDGE). Each model has
+its own list of providers, and reply.answered_by is the model the provider says it ran.
+
 It never prints or logs the key.
 """
 from __future__ import annotations
@@ -39,6 +42,9 @@ FREE = os.environ.get("MODEL_FREE", "")  # empty: no free model is asked
 FALLBACK = os.environ.get("MODEL_FALLBACK", "deepseek/deepseek-v4.1-flash-1017")
 # The providers the class model may be served by. Empty: OpenRouter chooses among all of them.
 PROVIDERS = [p.strip() for p in os.environ.get("MODEL_PROVIDERS", "DeepInfra,Pearl Research").split(",") if p.strip()]
+# Thursday: the model that judges a memo's reasons, and who may run it. A newer model of the same family.
+JUDGE = os.environ.get("MODEL_JUDGE", "deepseek/deepseek-v4.1-flash-1214")
+JUDGE_PROVIDERS = [p.strip() for p in os.environ.get("JUDGE_PROVIDERS", "Pearl Research,Together").split(",") if p.strip()]
 STICKY = os.environ.get("MODEL_STICKY", "1") != "0"  # 0: do not tie a run's calls to one provider (to see the difference)
 DAILY_LIMIT_USD = float(os.environ.get("DAILY_LIMIT_USD", "0.50"))
 FREE_TIMEOUT, FALLBACK_TIMEOUT = 25.0, 60.0
@@ -62,7 +68,8 @@ class Reply:
     data: dict | None = None            # the parsed JSON, when a schema was asked for
     tool_calls: list[dict] = field(default_factory=list)  # [{"id", "name", "arguments": dict}]
     message: dict = field(default_factory=dict)           # the raw assistant message, to append to a history
-    model: str = ""
+    model: str = ""                     # the model that was asked
+    answered_by: str = ""               # the model the provider says answered (Thursday)
     fell_back: bool = False             # True when the fallback model answered
     provider: str = ""                  # the company that ran the model for this call
     tokens_in: int = 0
@@ -117,7 +124,7 @@ class _Unusable(Exception):
 async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None = None,
               schema: type[BaseModel] | None = None, tools: list[dict] | None = None,
               tool_choice: str | dict | None = None, max_tokens: int = 700, name: str = "ask",
-              target: str = "") -> Reply:
+              target: str = "", model: str = "") -> Reply:
     """One model call.
 
     prompt, system   the user's text and the instructions; or pass messages= for a whole history
@@ -125,6 +132,7 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
     max_tokens       room for the answer; the client adds room for the model's thinking on top
     tools            tool definitions in the OpenAI format (reply.tool_calls)
     tool_choice      "auto" (the default), "required", or one tool the model must call
+    model            ask this model and no other, for example llm.JUDGE (Thursday)
     name, target     how the step is labelled in the run log, e.g. name="classify", target="tax_return.md"
     """
     global _free_again_at
@@ -152,6 +160,9 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
     order = [(FREE, FREE_TIMEOUT), (FALLBACK, FALLBACK_TIMEOUT)]
     if time.time() < _free_again_at or not FREE:
         order = order[1:]
+    if model:
+        order = [(model, FALLBACK_TIMEOUT)]
+    providers = {FALLBACK: PROVIDERS, JUDGE: JUDGE_PROVIDERS}
     problems = []
     for model, timeout in order:
         started = time.perf_counter()
@@ -159,7 +170,7 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
         unusable_usd = 0.0  # a first reply that did not fit was still paid for: it is counted (Wednesday fix)
         for _ in range(2):  # the second try shows the model what was wrong with its first reply
             try:
-                routing = {"provider": {"only": PROVIDERS}} if PROVIDERS and model == FALLBACK else {}
+                routing = {"provider": {"only": providers[model]}} if providers.get(model) else {}
                 payload = await _post(model, {**body, **routing, "messages": attempt,
                                               "max_tokens": max_tokens + THINKING_TOKENS}, timeout)
             except _RateLimited:
@@ -192,6 +203,7 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
                 continue
             usage = payload.get("usage") or {}
             reply = Reply(text=text, data=data, tool_calls=calls, message=message, model=model,
+                          answered_by=str(payload.get("model") or ""),
                           fell_back=model == FALLBACK, provider=str(payload.get("provider") or ""),
                           tokens_in=usage.get("prompt_tokens", 0), tokens_out=usage.get("completion_tokens", 0),
                           cached_tokens=(usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0,
@@ -199,7 +211,7 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
             db.add_call(reply.model, reply.fell_back, reply.tokens_in, reply.tokens_out, reply.cost_usd, reply.seconds)
             reply.cost_usd += unusable_usd  # so a run's budget counts the reply that had to be repaired
             runs.add_step("model", name, target=target, input=messages[-1].get("content") or "",
-                          output=data if data is not None else (calls or text), model=reply.model,
+                          output=data if data is not None else (calls or text), model=reply.model, answered_by=reply.answered_by,
                           fell_back=reply.fell_back, repaired=repaired, provider=reply.provider,
                           tokens_in=reply.tokens_in, cached_tokens=reply.cached_tokens,
                           tokens_out=reply.tokens_out, cost_usd=reply.cost_usd, seconds=reply.seconds)

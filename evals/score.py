@@ -40,7 +40,7 @@ async def main() -> None:
     misses = []
     print(f"{'application':<12} {'expected':<34} {'got':<34} {'types':>6} {'calls':>5} {'$':>8} {'s':>6}")
     for app_id, want in truth.items():
-        log = await runs.run_design(args.design, app_id)
+        log = await runs.run_design(args.design, app_id, run_id=db.new_eval_run("score"))  # its drafts can never be approved
         got = log["result"]
         got_types = {d.get("file"): d.get("type") for d in got["documents"] if isinstance(d, dict)}
         right_types = sum(1 for f, kind in want["documents"].items() if got_types.get(f) == kind)

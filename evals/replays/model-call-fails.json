@@ -1,0 +1,168 @@
+{
+ "application_id": "APP-0009",
+ "asked": "81456411f2e7",
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "replies": [
+  {
+   "role": "assistant",
+   "content": "I'll start by listing the documents in the folder.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-ba0a15675dec1cff",
+     "type": "function",
+     "function": {
+      "name": "list_documents",
+      "arguments": "{\"application_id\": \"APP-0009\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a238e935f9570597",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_001.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-a426e38f35149abe",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_002.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-98bca0ca04b18015",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_003.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-977efadcebc12ce3",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_004.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-bd83b451f9f37e15",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_005.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b792453c00916b13",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_006.md\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-864338e8fa5d3600",
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"application_id\": \"APP-0009\", \"file\": \"scan_007.md\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-bb531e7490495862",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_001.md = application_form. Sorrelwick Office Furniture Ltd, registered company, reg no 65947745. Credit limit requested £25,000. Payment terms 30 days. Signed J. Vantry, Director, dated 25 Nov 2026.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-aaebf70864085759",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_002.md = balance_sheet, as at 31 Dec 2025, reg 65947745. Current assets 738,200; trade creditors 231,300; bank loans 210,000; net assets 837,200; fixed assets 540,300.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b4c4bd67d7b7751b",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_003.md = income_statement, year ended 31 Dec 2025, reg 65947745. Turnover 2,710,000; interest payable 8,000; profit before tax 471,900.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-a9c0b8101a443aa0",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_004.md = tax_return (corporation tax return), accounting period ended 31 Dec 2025, reg 65947745. Turnover 2,710,000; PBT 471,900; tax 117,900.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b05b11d802c3aa4b",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_005.md = trade_reference from Inglemarsh Tile Importers Ltd, 4 Oct 2026, for Sorrelwick Office Furniture Ltd — account since 2017, pays on time.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-a8ae6ab45c86ed4b",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_006.md = trade_reference from Oxhallow Pet Foods Ltd, 4 Nov 2026, for Sorrelwick Office Furniture Ltd — account since 2020, pays on time.\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b0c6ffa20f634809",
+     "type": "function",
+     "function": {
+      "name": "save_note",
+      "arguments": "{\"note\": \"scan_007.md = other (delivery note DN-68495, 3 Nov 2026, to Sorrelwick Office Furniture Ltd). No registration number, no financial figures.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "raise": "OverDailyLimit",
+   "text": "Today's model spend has reached $0.41 (DAILY_LIMIT_USD in .env)."
+  }
+ ],
+ "results": {
+  "chatcmpl-tool-ba0a15675dec1cff": "{\"ok\": true, \"result\": {\"files\": [\"scan_001.md\", \"scan_002.md\", \"scan_003.md\", \"scan_004.md\", \"scan_005.md\", \"scan_006.md\", \"scan_007.md\"]}}",
+  "chatcmpl-tool-a238e935f9570597": "{\"ok\": true, \"result\": {\"file\": \"scan_001.md\", \"text\": \"# Application for a credit account\\n\\n| | |\\n| --- | --- |\\n| Applicant | Sorrelwick Office Furniture Ltd |\\n| Applicant type | Registered company |\\n| Company registration number | 65947745 |\\n| Trading address | Unit 26, Yarrowdene Trading Estate |\\n| Nature of business | Office furniture |\\n| Credit limit requested | \\u00a325,000 |\\n| Payment terms requested | 30 days from invoice |\\n\\n## Additional notes\\n\\nWe would like monthly statements by email.\\n\\n## Declaration\\n\\nI confirm that the information given is true and that I am authorised to apply on behalf of the applicant.\\n\\nSigned: J. Vantry, Director\\nDate: 25 November 2026\\n\", \"cut\": false}}",
+  "chatcmpl-tool-a426e38f35149abe": "{\"ok\": true, \"result\": {\"file\": \"scan_002.md\", \"text\": \"# Sorrelwick Office Furniture Ltd\\n\\n## Balance sheet\\n\\nRegistered number 65947745. As at 31 December 2025.\\n\\n| | \\u00a3 |\\n| --- | ---: |\\n| Fixed assets | 540,300 |\\n| Stock | 149,000 |\\n| Trade debtors | 466,200 |\\n| Cash at bank | 123,000 |\\n| **Current assets** | **738,200** |\\n| Trade creditors | (231,300) |\\n| Bank loans | (210,000) |\\n| **Net assets** | **837,200** |\\n| Share capital and reserves | 837,200 |\\n\\nApproved by the board and signed on its behalf by J. Vantry.\\n\", \"cut\": false}}",
+  "chatcmpl-tool-98bca0ca04b18015": "{\"ok\": true, \"result\": {\"file\": \"scan_003.md\", \"text\": \"# Sorrelwick Office Furniture Ltd\\n\\n## Income statement\\n\\nRegistered number 65947745. For the year ended 31 December 2025.\\n\\n| | \\u00a3 |\\n| --- | ---: |\\n| Turnover | 2,710,000 |\\n| Cost of sales | (1,665,800) |\\n| **Gross profit** | **1,044,200** |\\n| Administrative expenses | (564,300) |\\n| Interest payable | (8,000) |\\n| **Profit before tax** | **471,900** |\\n| Tax on profit | (117,900) |\\n| **Profit for the year** | **354,000** |\\n\", \"cut\": false}}",
+  "chatcmpl-tool-977efadcebc12ce3": "{\"ok\": true, \"result\": {\"file\": \"scan_004.md\", \"text\": \"CORPORATION TAX COMPUTATION AND RETURN\\n\\nSorrelwick Office Furniture Ltd (registered number 65947745)\\nFor the accounting period ended 31 December 2025\\n\\nTurnover per accounts ............ \\u00a32,710,000\\nProfit before tax per accounts ... \\u00a3471,900\\nTaxable profit ................... \\u00a3471,900\\nCorporation tax at 25% ........... \\u00a3117,900\\n\\nFiled by J. Vantry for and on behalf of the company.\\n\", \"cut\": false}}",
+  "chatcmpl-tool-bd83b451f9f37e15": "{\"ok\": true, \"result\": {\"file\": \"scan_005.md\", \"text\": \"Inglemarsh Tile Importers Ltd\\nUnit 24, Quillmere Trading Estate\\n\\n4 October 2026\\n\\nTo the Credit Desk\\n\\n**Trade reference for Sorrelwick Office Furniture Ltd**\\n\\nSorrelwick Office Furniture Ltd has held a trade account with us since 2017. Typical monthly spend is around \\u00a36,000; the limit is \\u00a336,000. Invoices are settled on time, usually a few days early.\\n\\nYours faithfully,\\n\\nF. Brackley-Moss\\nCredit Controller, Inglemarsh Tile Importers Ltd\\n\", \"cut\": false}}",
+  "chatcmpl-tool-b792453c00916b13": "{\"ok\": true, \"result\": {\"file\": \"scan_006.md\", \"text\": \"Oxhallow Pet Foods Ltd\\nUnit 28, Nethergrange Trading Estate\\n\\n4 November 2026\\n\\nTo the Credit Desk\\n\\n**Trade reference for Sorrelwick Office Furniture Ltd**\\n\\nSorrelwick Office Furniture Ltd has held a trade account with us since 2020. Typical monthly spend is around \\u00a35,000; the limit is \\u00a330,000. Invoices are settled on time, usually a few days early.\\n\\nYours faithfully,\\n\\nE. Halvers\\nCredit Controller, Oxhallow Pet Foods Ltd\\n\", \"cut\": false}}",
+  "chatcmpl-tool-864338e8fa5d3600": "{\"ok\": true, \"result\": {\"file\": \"scan_007.md\", \"text\": \"# Delivery note DN-68495\\n\\nDelivered to: Sorrelwick Office Furniture Ltd, Unit 26, Yarrowdene Trading Estate\\nDate: 3 November 2026\\n\\n| Item | Qty |\\n| --- | ---: |\\n| Cartons, mixed | 13 |\\n| Pallet wrap | 2 |\\n\\nReceived in good condition. Signed: M. Tarrowell\\n\", \"cut\": false}}",
+  "chatcmpl-tool-bb531e7490495862": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-aaebf70864085759": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-b4c4bd67d7b7751b": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-a9c0b8101a443aa0": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-b05b11d802c3aa4b": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-a8ae6ab45c86ed4b": "{\"ok\": true, \"result\": {\"saved\": true}}",
+  "chatcmpl-tool-b0c6ffa20f634809": "{\"ok\": true, \"result\": {\"saved\": true}}"
+ },
+ "expect": [],
+ "error": "OverDailyLimit: Today's model spend has reached $0.41 (DAILY_LIMIT_USD in .env)."
+}

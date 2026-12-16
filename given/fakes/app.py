@@ -53,9 +53,20 @@ def _db() -> sqlite3.Connection:
     return conn
 
 
-def _seed_customers(conn: sqlite3.Connection) -> None:
+def _seed_customers(conn: sqlite3.Connection, how: str = "insert or replace") -> None:
     for customer_id, record in json.loads((ROOT / "data" / "customers.json").read_text()).items():
-        conn.execute("insert or replace into customers values (?, ?)", (customer_id, json.dumps(record)))
+        conn.execute(f"{how} into customers values (?, ?)", (customer_id, json.dumps(record)))
+
+
+def add_new_customers() -> None:
+    """When the service starts: customers added to data/customers.json since the volume was made are added,
+    and the ones it already holds keep their limits (Thursday)."""
+    with _lock:
+        conn = _db()
+        try:
+            _seed_customers(conn, "insert or ignore")
+        finally:
+            conn.close()
 
 
 @app.middleware("http")
@@ -198,4 +209,5 @@ def reset(body: dict) -> dict:
 
 if __name__ == "__main__":
     import uvicorn
+    add_new_customers()
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("FAKES_PORT", "8099")))

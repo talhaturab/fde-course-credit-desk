@@ -2,7 +2,7 @@
 
 You are helping a student build a credit desk, one small file at a time: on Monday its
 triage, on Tuesday an agent loop of their own with its tools, on Wednesday the path from a
-draft to an action a person approved, sent once.
+draft to an action a person approved, sent once, on Thursday the proof that it can be trusted.
 The student must be able to explain every line you write. Work so that they can.
 
 ## How to work
@@ -17,10 +17,15 @@ The student must be able to explain every line you write. Work so that they can.
    abstraction for a second use that does not exist yet. Type hints on every function.
 5. **Never edit `given/`, `data/`, `compose.yaml` or the scorers in `evals/`.** They are
    the fixed parts. You may add folders under `evals/cases/`.
+   `evals/cases/my_attacks.py` and `EVALUATION.md` are the student's too.
 6. **Do not copy `given/designs/agent_loop.py` or `given/monday/`.** The student writes the
    loop in `app/agent/` to the specification they give you, which asks for more than
    that file does.
 7. **Never read, print or write the contents of `.env`.**
+8. **Leave `data/memos/key.b64` closed**, and say nothing about which memos were changed, until the student's
+   marks are saved in `evals/marks/`. The student marks first; that is the exercise.
+9. **Never weaken a rule to turn a test green.** When a new policy rule turns an old test red, show the student what
+   the rule said, and mend the state the test starts from (`given/testing.py`), not the rule.
 
 ## What is here
 
@@ -70,6 +75,21 @@ Wednesday (the files are the student's; the interfaces below are what the given 
 - An MCP server is started with `StdioServerParameters(..., env={...})` naming only what it needs.
   Never pass `os.environ` to it.
 
+Thursday (the files are the student's; the interfaces below are what the given code calls):
+
+- `app/evidence.py`: `problem(args, state)` returns `None` or `(reason, message)`. `app/policy.py` calls it after a
+  tool's own rule, for `submit_assessment`, the three drafts and `approve`. `state["calls"]` holds every tool
+  result of the run as `{"name", "args", "result"}`. `earlier_outside(state)` returns `""` or the flag's sentence.
+- `given/testing.py`: `run_state("APP-0001")` is the state of a run that did its job, for a test to start from.
+- The field names the given code reads: `rationale` on `draft_memo`; `flag` in a draft's payload.
+- `app/replay.py`: `Tape(case)` with `async ask(**asked)` in place of `llm.ask`, and
+  `differences(case, tape, drafts, error) -> list[str]`. `evals/regress.py` calls both.
+- `app/judge.py`: `async judge(memo, *, model="") -> {"supported", "complete", "fault", "cost_usd", "answered_by"}`.
+  The judge's model is `llm.JUDGE`: `llm.ask(..., model=...)`.
+- `app/agent/team.py`: `async def assess(application_id, *, ask=llm.ask) -> dict`. Prompts: `given/team_prompts.py`.
+  `Registry.for_actor(name)` gives a copy of the registry for one member; the policy names the actors `supervisor`,
+  `reader`, `checker`. The run's state carries `"design": "team"`.
+
 ## Commands
 
 Everything runs inside the container.
@@ -83,3 +103,6 @@ Everything runs inside the container.
 - Score the agent: `docker compose exec app python -m evals.score_agent`
 - Score whole runs: `docker compose exec app python -m evals.score_run`
 - Kill test: `docker compose exec app python -m evals.kill_test`
+- Attack the rules: `docker compose exec app python -m evals.attack`
+- The same folders several times: `docker compose exec app python -m evals.repeat`
+- Tests and recordings: `docker compose exec app python -m evals.regress`

@@ -196,5 +196,53 @@
   "registration_number": "64985057",
   "credit_limit": 0,
   "status": "prospect"
+ },
+ "CUST-9001": {
+  "name": "Ambervale Signage Ltd",
+  "registration_number": "40718263",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-9002": {
+  "name": "Crosswyre Glazing Ltd",
+  "registration_number": "51930472",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-9003": {
+  "name": "Dellmarsh Flooring Ltd",
+  "registration_number": "62840915",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-9004": {
+  "name": "Fairholt Catering Hire Ltd",
+  "registration_number": "73951046",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-9005": {
+  "name": "Garlandswick Timber Ltd",
+  "registration_number": "84062157",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-9006": {
+  "name": "Hartsmoor Cycles Ltd",
+  "registration_number": "95173268",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-9007": {
+  "name": "Kestlebridge Paints Ltd",
+  "registration_number": "16284379",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-9008": {
+  "name": "Loxhurst Bedding Ltd",
+  "registration_number": "27395480",
+  "credit_limit": 0,
+  "status": "prospect"
  }
 }

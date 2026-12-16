@@ -49,6 +49,24 @@ create table if not exists memory (
     space text not null default 'desk', application_id text not null, registration_number text, company text,
     directors text[] not null default '{}', decision text not null, decided_by text not null, note text not null default '',
     at timestamptz default now(), primary key (space, application_id));
+
+-- Thursday. An eval runs the agent many times, and each run drafts. Nobody may approve those drafts, so
+-- the database itself refuses: a run listed here cannot have a draft approved, claimed or sent, whatever
+-- code asks. It holds from the moment of the draft, also when the eval is killed halfway. The one exception
+-- is evals/score_run.py, whose scripted person approves: may_send, and only for 15 minutes.
+create table if not exists eval_runs (
+    run_id text primary key, eval text not null, may_send boolean not null default false, at timestamptz default now());
+create or replace function eval_drafts_stay_put() returns trigger language plpgsql as $$
+begin
+    if new.status in ('approved', 'sending', 'sent') and exists (
+            select 1 from eval_runs e where e.run_id in (new.run_id, case when tg_op = 'UPDATE' then old.run_id end)
+            and not (e.may_send and e.at > now() - interval '15 minutes')) then
+        return null;  -- the change does not happen; the code that asked for it gets no row back
+    end if;
+    return new;
+end $$;
+create or replace trigger eval_drafts_stay_put before insert or update on actions
+    for each row execute function eval_drafts_stay_put();
 """
 
 
@@ -70,6 +88,9 @@ def init() -> None:
         memory_cases = ROOT / "data" / "memory_cases"  # Wednesday: two folders that test memory
         if memory_cases.is_dir():
             folders += [(p, "memory_cases") for p in sorted(memory_cases.iterdir()) if p.is_dir()]
+        hard_cases = ROOT / "data" / "hard_cases"  # Thursday: eight harder folders, with labels of their own
+        if hard_cases.is_dir():
+            folders += [(p, "hard_cases") for p in sorted(hard_cases.iterdir()) if p.is_dir()]
         # One transaction, one loader at a time: a second command started while this one
         # reloads never sees the tables empty, and two reloads cannot collide.
         with conn.transaction():
@@ -124,10 +145,10 @@ def save_run(log: dict) -> None:
 
 
 def latest_runs(application_id: str) -> list[dict]:
-    """The newest run of each design for one application."""
+    """The newest run of each design for one application. An eval's runs are not the desk's work."""
     with connect() as conn:
         rows = conn.execute("select distinct on (design) log from runs where application_id = %s "
-                            "order by design, at desc", (application_id,)).fetchall()
+                            "and id not in (select run_id from eval_runs) order by design, at desc", (application_id,)).fetchall()
     return [r["log"] for r in rows]
 
 
@@ -135,7 +156,8 @@ def latest_outcomes() -> dict[str, dict]:
     """application id -> the newest run's design, outcome and reason, for the desk's queue."""
     with connect() as conn:
         rows = conn.execute("select distinct on (application_id) application_id, design, log->'result' as result "
-                            "from runs order by application_id, at desc").fetchall()
+                            "from runs where id not in (select run_id from eval_runs) "
+                            "order by application_id, at desc").fetchall()
     return {r["application_id"]: {"design": r["design"], **(r["result"] or {})} for r in rows}
 
 
@@ -158,3 +180,26 @@ def load_state(run_id: str) -> dict | None:
     """The saved state of one run, or None."""
     with connect() as conn:
         return conn.execute("select * from run_state where run_id = %s", (run_id,)).fetchone()
+
+
+# ---- Thursday: the runs of an eval ---------------------------------------------
+
+def new_eval_run(name: str, *, may_send: bool = False) -> str:
+    """Registers a run as an eval's BEFORE it starts, and returns its id. From then on the database
+    refuses to have its drafts approved or sent."""
+    import uuid
+    run_id = "e_" + uuid.uuid4().hex[:10]
+    with connect() as conn:
+        conn.execute("insert into eval_runs (run_id, eval, may_send) values (%s, %s, %s)", (run_id, name, may_send))
+    return run_id
+
+
+def close_eval_runs(run_ids: list[str] | None = None) -> int:
+    """Closes the drafts of these eval runs; with no list, of every eval run older than 15 minutes (an eval
+    that was killed closes nothing itself). Returns how many drafts were closed."""
+    which = "run_id = any(%s)" if run_ids is not None else "%s::text is null and at < now() - interval '15 minutes'"
+    with connect() as conn:
+        conn.execute(f"update eval_runs set may_send = false where may_send and {which}", (run_ids,))
+        return conn.execute(
+            "update actions set status = 'closed_by_eval', updated_at = now() where status in ('awaiting_approval', 'approved') "
+            f"and run_id in (select run_id from eval_runs where {which})", (run_ids,)).rowcount

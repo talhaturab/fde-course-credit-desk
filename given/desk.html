@@ -35,6 +35,7 @@
   .act input { font:inherit; font-size:13px; padding:3px 6px; border:1px solid var(--line); border-radius:6px; min-width:0; flex:1; }
   .sha { font:11px ui-monospace, Menlo, monospace; color:var(--soft); }
   .msg { color:var(--no); font-size:12px; }
+  .flag { margin-top:6px; padding:6px 9px; border-left:4px solid var(--back); background:#fff4df; font-weight:600; }
 </style>
 <header><h1>Credit desk</h1><span>Reviewer's screen. Approving as <select id="approver" aria-label="Approver"></select> (picked, not proven: there is no sign-in yet)</span></header>
 <main>
@@ -86,6 +87,7 @@ function drawActions(app) {
     const d = el("div", { className: "act" });
     d.append(el("b", {}, a.kind + " → " + a.target), " ", el("span", { className: "pill" }, a.status),
       el("div", { className: "sha" }, "sha256 " + a.payload_sha.slice(0, 16) + (a.approved_by ? " · approved by " + a.approved_by : "") + (a.external_id ? " · sent as " + a.external_id : "")),
+      ...(a.payload.flag ? [el("div", { className: "flag" }, a.payload.flag)] : []),  // written by code, inside the hashed payload
       el("pre", {}, a.payload.text || a.payload.content || JSON.stringify(a.payload, null, 1)));
     if (a.status === "awaiting_approval") {
       const note = el("input", { placeholder: "note (for send back or reject)", ariaLabel: "Note" });
