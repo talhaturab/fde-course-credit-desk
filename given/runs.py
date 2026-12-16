@@ -77,6 +77,14 @@ def _plain(value):
     return value
 
 
+def _causes(err: BaseException) -> list[BaseException]:
+    """The errors inside an ExceptionGroup. An MCP connection wraps whatever fails while it is open,
+    a model call included, in a group whose own message says nothing (Wednesday)."""
+    if isinstance(err, BaseExceptionGroup):
+        return [cause for inner in err.exceptions for cause in _causes(inner)]
+    return [err]
+
+
 async def run_design(design: str, application_id: str, *, run_id: str = "", earlier_steps: list | None = None) -> dict:
     """Runs one design on one application, records every step, saves the log and returns it.
 
@@ -115,7 +123,7 @@ async def run_design(design: str, application_id: str, *, run_id: str = "", earl
         if not isinstance(result, dict):
             result, error = {}, f"{entry} returned {type(result).__name__}, not a dict"
     except Exception as err:  # the run is still saved, so a failure can be read afterwards
-        result, error = {}, f"{type(err).__name__}: {err}"
+        result, error = {}, "; ".join(f"{type(e).__name__}: {e}" for e in _causes(err))
     finally:
         _current.reset(token)
 

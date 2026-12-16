@@ -39,3 +39,10 @@ def test_invocations_refuses_what_a_web_page_could_send():
     with TestClient(app) as client:
         assert client.post("/invocations", content='{"action": "echo"}', headers={"Content-Type": "text/plain"}).status_code == 415
         assert client.post("/invocations", json={"action": "echo"}, headers={"Origin": "http://evil.example"}).status_code == 403
+
+
+def test_a_failed_run_names_the_error_inside_a_group():
+    # An MCP connection wraps any error raised while it is open in an ExceptionGroup.
+    from given.runs import _causes
+    group = ExceptionGroup("unhandled errors in a TaskGroup", [ExceptionGroup("inner", [RuntimeError("the daily limit")])])
+    assert [str(e) for e in _causes(group)] == ["the daily limit"]
