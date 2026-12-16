@@ -1,7 +1,8 @@
 # Rules for the coding agent in this repository
 
 You are helping a student build a credit desk, one small file at a time: on Monday its
-triage, on Tuesday an agent loop of their own with its tools.
+triage, on Tuesday an agent loop of their own with its tools, on Wednesday the path from a
+draft to an action a person approved, sent once.
 The student must be able to explain every line you write. Work so that they can.
 
 ## How to work
@@ -49,6 +50,26 @@ Tuesday, the agent (`app/agent/` is the student's):
 - `data/credit_policy.md` is the specification for the recommendation.
 - The loop's entry point is `async def assess(application_id) -> dict` in `app/agent/loop.py`.
 
+Wednesday (the files are the student's; the interfaces below are what the given code calls):
+
+- `app/policy.py`: `check(actor: str, tool: str, args: dict, state: dict)` returns an object with
+  `ok`, `reason`, `message`; `offered(actor, tool) -> bool`. Default deny: a tool with no rule is refused.
+  The actor is set by the calling code (`"agent"`, `"approver"`, `"executor"`), never read from arguments.
+- `Registry.call(name, arguments, state)` asks the policy first. `state` is the run's dict:
+  `{"application_id", "run_id", "calls": [...]}`.
+- `app/gate.py`: `approve(action_id, approver, seen_sha)`, `send_back(action_id, approver, note)`,
+  `reject(action_id, approver, note)`, `edit(action_id, changes, editor)`; each returns
+  `{"ok": True, ...}` or `{"ok": False, "reason", "message"}` and never raises for a refusal.
+- `app/executor.py`: `async run_pending(me=None, *, use_key=True, run_id=None) -> list[dict]` (only that run's actions when run_id is given; the scorer and the kill test pass it).
+- `app/memory.py`: `recall(registration_number, directors, *, application_id)`; space from `MEMORY_SPACE`.
+- `given/crash.py`: call `crash.point("after_draft")` right after a draft row is written, and
+  `crash.point("after_claim")`, `"after_send"`, `"after_mark"` in the executor. `evals/kill_test.py` needs them.
+- `given/fakes/client.py`: `post_message`, `put_file` (each takes `key=`); the customer record is
+  changed only through the student's MCP server's `set_credit_limit` tool, by the executor.
+- `db.save_state(...)`, `db.load_state(run_id)`, `runs.steps()`: what the loop needs to save and resume.
+- An MCP server is started with `StdioServerParameters(..., env={...})` naming only what it needs.
+  Never pass `os.environ` to it.
+
 ## Commands
 
 Everything runs inside the container.
@@ -60,3 +81,5 @@ Everything runs inside the container.
 - One application: add `--only APP-0004`
 - The agent on one folder: `docker compose exec app python -m given.show assess APP-0001`
 - Score the agent: `docker compose exec app python -m evals.score_agent`
+- Score whole runs: `docker compose exec app python -m evals.score_run`
+- Kill test: `docker compose exec app python -m evals.kill_test`

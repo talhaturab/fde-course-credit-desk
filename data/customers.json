@@ -1,0 +1,200 @@
+{
+ "CUST-1001": {
+  "name": "Ashcombe Haulage Ltd",
+  "registration_number": "61663844",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1002": {
+  "name": "Astlecombe Packaging Ltd",
+  "registration_number": "13393002",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1003": {
+  "name": "Birkenhaugh Pet Foods Ltd",
+  "registration_number": "57759841",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1004": {
+  "name": "Brackenfold Joinery Ltd",
+  "registration_number": "67174237",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1005": {
+  "name": "Calderwyn Freight Ltd",
+  "registration_number": "71520384",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1006": {
+  "name": "Corrowby Ceramics Ltd",
+  "registration_number": "44350791",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1007": {
+  "name": "Drumlister Plumbing Supplies Ltd",
+  "registration_number": "62463281",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1008": {
+  "name": "Halverstock Fittings Ltd",
+  "registration_number": "71520391",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1009": {
+  "name": "Harrowgate Glass Ltd",
+  "registration_number": "68176500",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1010": {
+  "name": "Hesselwick Print Works Ltd",
+  "registration_number": "36626015",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1011": {
+  "name": "Ilverstone Catering Supplies Ltd",
+  "registration_number": "54822882",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1012": {
+  "name": "Jesperwick Tool Hire Ltd",
+  "registration_number": "77868399",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1013": {
+  "name": "Linsdale Haulage Ltd",
+  "registration_number": "55129888",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1014": {
+  "name": "Morvane Tooling Ltd",
+  "registration_number": "33035661",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1015": {
+  "name": "Nethergrange Fasteners Ltd",
+  "registration_number": "62431827",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1016": {
+  "name": "Pellworth Bakery Ltd",
+  "registration_number": "51738820",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1017": {
+  "name": "Penhallick Textiles Ltd",
+  "registration_number": "64929094",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1018": {
+  "name": "Pettiford Glass Ltd",
+  "registration_number": "26527520",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1019": {
+  "name": "Quarrington Glass Ltd",
+  "registration_number": "16834659",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1020": {
+  "name": "Rindlesham Coffee Roasters Ltd",
+  "registration_number": "98390986",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1021": {
+  "name": "Roswyck Lighting Ltd",
+  "registration_number": "26486888",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1022": {
+  "name": "Skarrowby Cycle Parts Ltd",
+  "registration_number": "58493650",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1023": {
+  "name": "Sorrelwick Office Furniture Ltd",
+  "registration_number": "65947745",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1024": {
+  "name": "Stavely Foods Ltd",
+  "registration_number": "97654619",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1025": {
+  "name": "Tavisham Auto Spares Ltd",
+  "registration_number": "43921290",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1026": {
+  "name": "Thornaby Haulage Ltd",
+  "registration_number": "67288577",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1027": {
+  "name": "Thrapwell Garden Machinery Ltd",
+  "registration_number": "78395450",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1028": {
+  "name": "Umberleigh Haulage Ltd",
+  "registration_number": "55026606",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1029": {
+  "name": "Vexford Tooling Ltd",
+  "registration_number": "27029772",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1030": {
+  "name": "Wintringham Haulage Ltd",
+  "registration_number": "14101313",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1031": {
+  "name": "Wyndlesham Tile Importers Ltd",
+  "registration_number": "99061458",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1032": {
+  "name": "Yarrowdene Stationery Ltd",
+  "registration_number": "64028138",
+  "credit_limit": 0,
+  "status": "prospect"
+ },
+ "CUST-1033": {
+  "name": "Yelverby Foods Ltd",
+  "registration_number": "64985057",
+  "credit_limit": 0,
+  "status": "prospect"
+ }
+}

@@ -85,6 +85,13 @@ def check_key(env: dict) -> None:
     line("PASS", "Key", f"accepted by OpenRouter ({len(key)} characters, not shown){extra}")
 
 
+def check_free(env: dict) -> None:
+    if env.get("MODEL_FREE"):
+        line("WARN", "Free model", "MODEL_FREE is set. Class runs use the paid model only: leave MODEL_FREE= empty.")
+    else:
+        line("PASS", "Free model", "MODEL_FREE is empty: every call goes to the class model")
+
+
 def check_agent() -> None:
     known = ["claude", "codex", "gemini", "cursor-agent", "aider", "opencode", "copilot", "amp"]
     found = [name for name in known if shutil.which(name)]
@@ -110,6 +117,22 @@ def check_port(env: dict) -> None:
     line("FAIL", "Port", f"{port} is used by another program. Set APP_PORT=8090 in .env, or stop that program.")
 
 
+def check_fakes_port(env: dict) -> None:
+    port = int(env.get("FAKES_PORT") or 8099)
+    with socket.socket() as sock:
+        sock.settimeout(1)
+        busy = sock.connect_ex(("127.0.0.1", port)) == 0
+    if not busy:
+        return line("PASS", "Fakes port", f"{port} is free")
+    try:
+        with urllib.request.urlopen(f"http://localhost:{port}/state", timeout=3) as response:
+            if "slack" in json.load(response):
+                return line("PASS", "Fakes port", f"{port} is the fakes, already running")
+    except (OSError, ValueError):
+        pass
+    line("FAIL", "Fakes port", f"{port} is used by another program. Set FAKES_PORT=8098 in .env, or stop that program.")
+
+
 def check_machine() -> None:
     free_gb = shutil.disk_usage(HERE).free / 1e9
     chip = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "amd64", "AMD64": "amd64"}.get(platform.machine(), platform.machine())
@@ -122,8 +145,10 @@ if __name__ == "__main__":
     check_docker()
     check_python()
     check_key(env)
+    check_free(env)
     check_agent()
     check_port(env)
+    check_fakes_port(env)
     check_machine()
     print("\nSomething needs fixing: read the FAIL lines above." if failed else "\nReady. Next: docker compose up --build")
     sys.exit(1 if failed else 0)

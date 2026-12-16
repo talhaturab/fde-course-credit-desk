@@ -35,6 +35,13 @@ def _clip(value, limit: int = 600) -> str:
     return text if len(text) <= limit else text[:limit] + " ..."
 
 
+def steps() -> list[dict]:
+    """The open run's steps so far, as plain JSON. A loop saves them with its state (Wednesday),
+    so a resumed run's log still shows what happened before the kill."""
+    run = _current.get()
+    return json.loads(json.dumps(run["steps"], default=str)) if run else []
+
+
 def current_id() -> str:
     """The open run's id, or "" when no run is open."""
     run = _current.get()
@@ -70,8 +77,11 @@ def _plain(value):
     return value
 
 
-async def run_design(design: str, application_id: str) -> dict:
-    """Runs one design on one application, records every step, saves the log and returns it."""
+async def run_design(design: str, application_id: str, *, run_id: str = "", earlier_steps: list | None = None) -> dict:
+    """Runs one design on one application, records every step, saves the log and returns it.
+
+    run_id and earlier_steps are for resuming a run that was killed (Wednesday): the run keeps
+    its id, and its log starts with the steps saved before the kill."""
     if design not in DESIGNS:
         raise ValueError(f"Unknown design {design!r}. Known: {', '.join(DESIGNS)}")
     if not db.documents(application_id):
@@ -93,8 +103,8 @@ async def run_design(design: str, application_id: str) -> dict:
     if not hasattr(module, entry):
         raise RuntimeError(f"{DESIGNS[design].replace('.', '/')}.py must define: async def {entry}(application_id)")
 
-    run = {"run_id": "r_" + uuid.uuid4().hex[:10], "design": design, "application_id": application_id,
-           "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "steps": [],
+    run = {"run_id": run_id or "r_" + uuid.uuid4().hex[:10], "design": design, "application_id": application_id,
+           "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "steps": list(earlier_steps or []),
            "_t0": time.perf_counter()}
     token = _current.set(run)
     try:

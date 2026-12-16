@@ -26,6 +26,29 @@ create table if not exists llm_calls (
     tokens_in int, tokens_out int, cost_usd double precision, seconds double precision);
 create table if not exists runs (
     id text primary key, at timestamptz default now(), design text, application_id text, log jsonb);
+
+-- Wednesday. None of these tables has a foreign key to applications, so the reload on every
+-- start (which empties applications) leaves them alone.
+create table if not exists run_state (
+    run_id text primary key, application_id text not null, status text not null, turn int not null default 0,
+    messages jsonb not null, budget jsonb not null, facts jsonb not null default '{}', steps jsonb not null default '[]',
+    updated_at timestamptz default now());
+create table if not exists actions (
+    id text primary key, run_id text not null, application_id text not null, kind text not null, target text not null,
+    payload text not null,                -- the canonical JSON of what will be sent, as text: hashed and sent as it is
+    payload_sha text not null,
+    status text not null default 'awaiting_approval',
+    approved_sha text, approved_by text, claimed_by text, claim_until timestamptz,
+    external_id text, attempts int not null default 0,
+    created_at timestamptz default now(), updated_at timestamptz default now(),
+    unique (run_id, kind));               -- one draft of each kind per run: a resumed run cannot draft twice
+create table if not exists audit (
+    id bigserial primary key, at timestamptz default now(), actor text not null, event text not null,
+    subject text not null default '', detail jsonb not null default '{}');
+create table if not exists memory (
+    space text not null default 'desk', application_id text not null, registration_number text, company text,
+    directors text[] not null default '{}', decision text not null, decided_by text not null, note text not null default '',
+    at timestamptz default now(), primary key (space, application_id));
 """
 
 
@@ -44,6 +67,9 @@ def init() -> None:
     with connect() as conn:
         folders = [(p, "data") for p in sorted((ROOT / "data" / "applications").iterdir()) if p.is_dir()]
         folders += [(p, "cases") for p in sorted((ROOT / "evals" / "cases").iterdir()) if p.is_dir()]
+        memory_cases = ROOT / "data" / "memory_cases"  # Wednesday: two folders that test memory
+        if memory_cases.is_dir():
+            folders += [(p, "memory_cases") for p in sorted(memory_cases.iterdir()) if p.is_dir()]
         # One transaction, one loader at a time: a second command started while this one
         # reloads never sees the tables empty, and two reloads cannot collide.
         with conn.transaction():
@@ -90,8 +116,10 @@ def spent_today() -> float:
 
 
 def save_run(log: dict) -> None:
+    """Saves a run's log. A resumed run keeps its id, so its log replaces the one saved before."""
     with connect() as conn:
-        conn.execute("insert into runs (id, design, application_id, log) values (%s, %s, %s, %s)",
+        conn.execute("insert into runs (id, design, application_id, log) values (%s, %s, %s, %s) "
+                     "on conflict (id) do update set log = excluded.log, at = now()",
                      (log["run_id"], log["design"], log["application_id"], json.dumps(log)))
 
 
@@ -109,3 +137,24 @@ def latest_outcomes() -> dict[str, dict]:
         rows = conn.execute("select distinct on (application_id) application_id, design, log->'result' as result "
                             "from runs order by application_id, at desc").fetchall()
     return {r["application_id"]: {"design": r["design"], **(r["result"] or {})} for r in rows}
+
+
+# ---- Wednesday: run state ----------------------------------------------------
+
+def save_state(run_id: str, application_id: str, status: str, turn: int, messages: list, budget: dict,
+               facts: dict, steps: list) -> None:
+    """Saves where a run has got to, so that a run killed in the middle can be resumed."""
+    with connect() as conn:
+        conn.execute(
+            "insert into run_state (run_id, application_id, status, turn, messages, budget, facts, steps) "
+            "values (%s, %s, %s, %s, %s, %s, %s, %s) on conflict (run_id) do update set status = excluded.status, "
+            "turn = excluded.turn, messages = excluded.messages, budget = excluded.budget, facts = excluded.facts, "
+            "steps = excluded.steps, updated_at = now()",
+            (run_id, application_id, status, turn, json.dumps(messages), json.dumps(budget), json.dumps(facts),
+             json.dumps(steps, default=str)))
+
+
+def load_state(run_id: str) -> dict | None:
+    """The saved state of one run, or None."""
+    with connect() as conn:
+        return conn.execute("select * from run_state where run_id = %s", (run_id,)).fetchone()

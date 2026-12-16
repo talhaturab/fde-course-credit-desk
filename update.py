@@ -10,7 +10,7 @@ It copies the given parts into your old folder and leaves your own work alone:
   starter does not ship;
 - replaced: everything else the starter ships (given/, data/, evals/score*.py,
   compose.yaml, check.py, README.md, AGENTS.md, and the given tests).
-Then, in your old folder:  docker compose up -d
+Then, in your old folder:  docker compose up -d --build
 
 Standard library only. It prints every file it writes, and writes nothing outside
 the folder you name.
@@ -57,7 +57,10 @@ def main() -> None:
         print("updated  " + rel.as_posix())
         written += 1
     print(f"\n{written} files written, {same} already up to date. Nothing in app/, .env, runs/ or evals/cases/ was touched.")
-    print(f"Next, in {old}:  docker compose up -d")
+    env = old / ".env"
+    if env.exists() and any(l.strip().startswith("MODEL_FREE=") and l.strip() != "MODEL_FREE=" for l in env.read_text().splitlines()):
+        print("WARN  MODEL_FREE is set in your .env. Class runs use the paid model only: leave MODEL_FREE= empty.")
+    print(f"Next, in {old}:  docker compose up -d --build")
 
 
 if __name__ == "__main__":

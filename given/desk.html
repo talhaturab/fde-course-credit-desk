@@ -27,13 +27,21 @@
   .actions { padding:10px 12px; display:flex; gap:8px; border-top:1px solid var(--line); }
   .actions button { font:inherit; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:#f1f1f1; color:#999; }
   .sum { padding:10px 12px; border-bottom:1px solid var(--line); }
+  .act { padding:10px 12px; border-bottom:1px solid var(--line); font-size:13px; }
+  .act pre { padding:6px 0; font-size:12px; }
+  .act .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:6px; }
+  .act button { font:inherit; padding:4px 9px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  .act button.go { background:var(--go); color:#fff; border-color:var(--go); }
+  .act input { font:inherit; font-size:13px; padding:3px 6px; border:1px solid var(--line); border-radius:6px; min-width:0; flex:1; }
+  .sha { font:11px ui-monospace, Menlo, monospace; color:var(--soft); }
+  .msg { color:var(--no); font-size:12px; }
 </style>
-<header><h1>Credit desk</h1><span>Reviewer's screen. Read only on Monday.</span></header>
+<header><h1>Credit desk</h1><span>Reviewer's screen. Approving as <select id="approver" aria-label="Approver"></select> (picked, not proven: there is no sign-in yet)</span></header>
 <main>
   <section class="q"><h2>Queue</h2><div id="queue"></div></section>
   <section><h2 id="doc-title">Documents</h2><div class="tabs" id="tabs"></div><pre id="doc"></pre></section>
   <section><h2>What the system did</h2><div class="tabs" id="designs"></div><div id="steps"><p class="empty">Choose an application.</p></div>
-    <div class="actions"><button disabled>Approve</button><button disabled>Send back</button><button disabled>Reject</button><small style="color:#999;align-self:center">from Wednesday</small></div></section>
+    <h2>Drafted actions</h2><div id="acts"><p class="empty">Nothing drafted yet.</p></div></section>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -70,8 +78,38 @@ async function open(id) {
       return d;
     }));
   };
-  draw(); loadQueue();
+  draw(); loadQueue(); drawActions(app);
 }
+function drawActions(app) {
+  if (!app.actions.length) { $("acts").replaceChildren(el("p", { className: "empty" }, "Nothing drafted yet.")); return; }
+  $("acts").replaceChildren(...app.actions.map((a) => {
+    const d = el("div", { className: "act" });
+    d.append(el("b", {}, a.kind + " → " + a.target), " ", el("span", { className: "pill" }, a.status),
+      el("div", { className: "sha" }, "sha256 " + a.payload_sha.slice(0, 16) + (a.approved_by ? " · approved by " + a.approved_by : "") + (a.external_id ? " · sent as " + a.external_id : "")),
+      el("pre", {}, a.payload.text || a.payload.content || JSON.stringify(a.payload, null, 1)));
+    if (a.status === "awaiting_approval") {
+      const note = el("input", { placeholder: "note (for send back or reject)", ariaLabel: "Note" });
+      const msg = el("div", { className: "msg" });
+      const send = async (decision) => {
+        const r = await fetch(`/desk/api/actions/${a.id}/${decision}`, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approver: $("approver").value, seen_sha: a.payload_sha, note: note.value }) });
+        const body = await r.json();
+        if (!r.ok) { msg.textContent = typeof body.detail === "string" ? body.detail : (body.detail.message || body.detail.reason || JSON.stringify(body.detail)); return; }
+        open(current);
+      };
+      const row = el("div", { className: "row" });
+      row.append(el("button", { className: "go", onclick: () => send("approve") }, "Approve"), el("button", { onclick: () => send("send_back") }, "Send back"),
+        el("button", { onclick: () => send("reject") }, "Reject"), note);
+      d.append(row, msg);
+    }
+    return d;
+  }));
+}
+async function loadApprovers() {
+  const people = await (await fetch("/desk/api/approvers")).json();
+  $("approver").replaceChildren(...people.map((p) => el("option", { value: p.name }, `${p.name} (${p.role.replace("_", " ")})`)));
+}
+loadApprovers();
 loadQueue(); setInterval(() => { loadQueue(); }, 5000);
 </script>
 </html>

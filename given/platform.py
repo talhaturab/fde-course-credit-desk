@@ -57,6 +57,11 @@ def readiness(response: Response) -> dict:
 
 @router.post("/invocations")
 async def invocations(request: Request) -> dict:
+    # A web page on another site may send text/plain without asking first; JSON it may not.
+    if not (request.headers.get("content-type") or "").startswith("application/json"):
+        raise HTTPException(415, "Send JSON (Content-Type: application/json).")
+    if request.headers.get("origin") is not None:
+        raise HTTPException(403, "A request from a web page is refused.")
     try:
         payload = await request.json()
     except Exception:

@@ -9,6 +9,16 @@ Tuesday:
     docker compose exec app python -m given.show assess APP-0001   your agent on one folder
     docker compose exec app python -m given.show context           what entered the context in the newest run
     docker compose exec app python -m given.show box "print(2 + 2)"   run one piece of Python in the sandbox
+
+Wednesday:
+    docker compose exec app python -m given.show mcp               the given MCP server: its version and tools, one call
+    docker compose exec app python -m given.show actions APP-0001  the actions drafted for one application
+    docker compose exec app python -m given.show approve ACT-... "S. Whitlock" 81b6299fbf90   approve the draft whose sha256 you read
+    docker compose exec app python -m given.show edit ACT-... "new text"         edit a draft's text or memo
+    docker compose exec app python -m given.show execute [--run r_...]   send approved actions (your app/executor.py)
+    docker compose exec app python -m given.show resume r_...      carry on a run that was killed
+    docker compose exec app python -m given.show audit APP-0001    the audit rows about one application
+    docker compose exec app python -m given.show fakes             what fake Slack, Drive and the customer system hold
 """
 import argparse
 import asyncio
@@ -89,6 +99,113 @@ async def show_assess(application_id: str) -> None:
           f"stopped={result.get('stopped')} calls={log['model_calls']} tools={tools}")
 
 
+async def show_mcp() -> None:
+    """Starts the given MCP server as a subprocess, lists its tools, and makes one call."""
+    import sys
+    from mcp import Client, StdioServerParameters
+    server = StdioServerParameters(command=sys.executable, args=["-m", "given.mcp.systems_server"], env={})
+    async with Client(server) as mcp:
+        version = mcp.protocol_version
+        print(f"connected over stdio, protocol version {version}\n")
+        tools = (await mcp.list_tools()).tools
+        for tool in tools:
+            print(f"tool {tool.name}: {' '.join((tool.description or '').split()).split('. ')[0]}.")
+            print(f"     arguments: {json.dumps(tool.input_schema.get('properties', {}))[:150]}")
+        answer = await mcp.call_tool("lookup_registry", {"registration_number": "62431827"})
+        print("\ncall lookup_registry(62431827) ->", answer.content[0].text.replace("\n", " "))
+        bad = await mcp.call_tool("lookup_registry", {"registration_number": "6243"})
+        print("call lookup_registry(6243)     -> is_error =", bad.is_error)
+    print(f"\nMCP protocol={version} tools={','.join(t.name for t in tools)}")
+
+
+def _gate():
+    try:
+        import app.gate as gate
+    except ModuleNotFoundError as err:
+        raise SystemExit(f"app/gate.py does not exist yet, or imports something that does not ({err.name}).")
+    return gate
+
+
+def show_actions(application_id: str) -> None:
+    with db.connect() as conn:
+        rows = conn.execute("select id, run_id, kind, target, status, payload_sha, approved_by, external_id, payload "
+                            "from actions where application_id = %s order by created_at", (application_id,)).fetchall()
+    if not rows:
+        print(f"No action has been drafted for {application_id}.")
+    for r in rows:
+        payload = json.loads(r["payload"])
+        print(f"{r['id']}  {r['kind']:<16} {r['status']:<18} -> {r['target']}   sha256 {r['payload_sha'][:12]}"
+              + (f"   approved by {r['approved_by']}" if r["approved_by"] else "") + (f"   sent as {r['external_id']}" if r["external_id"] else ""))
+        print("      " + (payload.get("text") or payload.get("content") or json.dumps(payload))[:160].replace("\n", " | "))
+    print(f"ACTIONS {application_id} n={len(rows)} " + " ".join(f"{r['kind']}={r['status']}" for r in rows))
+
+
+def show_approve(action_id: str, approver: str, seen: str) -> None:
+    """seen: the sha256 that show actions printed (its first 12 characters are enough)."""
+    with db.connect() as conn:
+        row = conn.execute("select payload_sha from actions where id = %s", (action_id,)).fetchone()
+    if not row:
+        raise SystemExit(f"No action {action_id}")
+    if len(seen) < 12 or not row["payload_sha"].startswith(seen):
+        raise SystemExit(f"{action_id} is not the draft you saw: its sha256 now starts {row['payload_sha'][:12]}. "
+                         "Run show actions again and read it.")
+    result = _gate().approve(action_id, approver, row["payload_sha"])
+    print(json.dumps(result, indent=1, default=str))
+
+
+def show_edit(action_id: str, text: str) -> None:
+    with db.connect() as conn:
+        row = conn.execute("select kind from actions where id = %s", (action_id,)).fetchone()
+    if not row:
+        raise SystemExit(f"No action {action_id}")
+    field = "content" if row["kind"] == "memo" else "text"
+    print(json.dumps(_gate().edit(action_id, {field: text}, "you, at the command line"), indent=1, default=str))
+
+
+async def show_execute(use_key: bool, run_id: str | None = None) -> None:
+    try:
+        executor = importlib.import_module("app.executor")
+    except ModuleNotFoundError as err:
+        raise SystemExit(f"app/executor.py does not exist yet, or imports something that does not ({err.name}).")
+    results = await executor.run_pending(use_key=use_key, run_id=run_id)
+    for r in results:
+        print(json.dumps(r, default=str))
+    print(f"EXECUTE actions={len(results)} sent={sum(1 for r in results if r.get('ok'))}")
+
+
+async def show_resume(run_id: str) -> None:
+    state = db.load_state(run_id)
+    if not state:
+        raise SystemExit(f"No saved state for run {run_id}. Is your loop saving it after each turn?")
+    print(f"resuming {run_id} ({state['application_id']}) from turn {state['turn']}, status {state['status']}")
+    log = await runs.run_design("agent", state["application_id"], run_id=run_id, earlier_steps=state["steps"])
+    result = log["result"]
+    print(f"RESUMED {run_id} outcome={result['outcome']} recommendation={result.get('recommendation')} "
+          f"stopped={result.get('stopped')} error={log['error']}")
+
+
+def show_audit(subject: str) -> None:
+    with db.connect() as conn:
+        rows = conn.execute("select at, actor, event, subject, detail from audit where %s = '' or subject = %s "
+                            "or subject in (select id from actions where application_id = %s) order by id desc limit 40",
+                            (subject, subject, subject)).fetchall()
+    for r in reversed(rows):
+        print(f"{r['at']:%H:%M:%S}  {r['actor']:<22} {r['event']:<16} {r['subject']:<16} {json.dumps(r['detail'])[:90]}")
+    print(f"AUDIT rows={len(rows)}")
+
+
+def show_fakes() -> None:
+    from given.fakes import client
+    state = client.state()
+    for m in state["slack"]:
+        print(f"slack  {m['channel']}  {m['text'][:110]}")
+    for f in state["drive"]:
+        print(f"drive  {f['path']} (version {f['version']})")
+    for w in state["customer_writes"]:
+        print(f"record {w['customer_id']} credit_limit={w['credit_limit']:,.0f}")
+    print(f"FAKES slack={len(state['slack'])} drive={len(state['drive'])} customer_writes={len(state['customer_writes'])}")
+
+
 def show_context(run_id: str) -> None:
     """Tokens entering each model call of one run: the whole history is sent again every time."""
     with db.connect() as conn:
@@ -142,6 +259,21 @@ if __name__ == "__main__":
     sub.add_parser("assess").add_argument("application_id")
     sub.add_parser("context").add_argument("run_id", nargs="?", default="")
     sub.add_parser("box").add_argument("code")
+    sub.add_parser("mcp")
+    sub.add_parser("actions").add_argument("application_id")
+    approve = sub.add_parser("approve")
+    approve.add_argument("action_id")
+    approve.add_argument("approver")
+    approve.add_argument("seen", help="the sha256 show actions printed for it (the first 12 characters)")
+    edit = sub.add_parser("edit")
+    edit.add_argument("action_id")
+    edit.add_argument("text")
+    execute = sub.add_parser("execute")
+    execute.add_argument("--no-key", action="store_true", help="send without an idempotency key")
+    execute.add_argument("--run", default=None, help="send only this run's approved actions")
+    sub.add_parser("resume").add_argument("run_id")
+    sub.add_parser("audit").add_argument("subject", nargs="?", default="")
+    sub.add_parser("fakes")
     args = parser.parse_args()
     db.init()
     try:
@@ -155,6 +287,22 @@ if __name__ == "__main__":
             show_context(args.run_id)
         elif args.what == "box":
             show_box(args.code)
+        elif args.what == "mcp":
+            asyncio.run(show_mcp())
+        elif args.what == "actions":
+            show_actions(args.application_id)
+        elif args.what == "approve":
+            show_approve(args.action_id, args.approver, args.seen)
+        elif args.what == "edit":
+            show_edit(args.action_id, args.text)
+        elif args.what == "execute":
+            asyncio.run(show_execute(not args.no_key, args.run))
+        elif args.what == "resume":
+            asyncio.run(show_resume(args.run_id))
+        elif args.what == "audit":
+            show_audit(args.subject)
+        elif args.what == "fakes":
+            show_fakes()
         else:
             asyncio.run(show_triage(args.application_id, args.design))
     except (RuntimeError, LookupError) as err:

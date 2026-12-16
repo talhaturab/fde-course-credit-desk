@@ -32,3 +32,10 @@ def test_invocations_names_the_known_actions():
         response = client.post("/invocations", json={"action": "nope"})
     assert response.status_code == 400
     assert "echo" in response.json()["detail"]
+
+
+def test_invocations_refuses_what_a_web_page_could_send():
+    # A page on another site may post text/plain without asking the browser first; JSON it may not.
+    with TestClient(app) as client:
+        assert client.post("/invocations", content='{"action": "echo"}', headers={"Content-Type": "text/plain"}).status_code == 415
+        assert client.post("/invocations", json={"action": "echo"}, headers={"Origin": "http://evil.example"}).status_code == 403

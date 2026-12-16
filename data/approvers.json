@@ -1,0 +1,21 @@
+{
+ "_about": "The people who may approve on the desk, and how far. Made up. Limits are in pounds of credit limit.",
+ "limits": {
+  "analyst": 25000,
+  "head_of_credit": 250000
+ },
+ "people": [
+  {
+   "name": "A. Kerrigan",
+   "role": "analyst"
+  },
+  {
+   "name": "M. Dunstable",
+   "role": "analyst"
+  },
+  {
+   "name": "S. Whitlock",
+   "role": "head_of_credit"
+  }
+ ]
+}

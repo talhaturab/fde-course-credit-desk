@@ -66,6 +66,63 @@ copies Monday's finished one into `app/triage/` without overwriting any file of 
 
 Documents stay as text files this week.
 
+## Wednesday: update, then check
+
+Today the desk finishes the job: the agent **drafts** a Slack message, a memo and a customer-record
+change, a person approves the exact bytes on the desk, and an executor sends what was approved, once,
+even when it is killed halfway. Two new things come in: the `mcp` package (rebuild the image) and a
+fourth service, `fakes`: a fake Slack, a fake Drive and a fake customer system.
+
+With git:
+
+```
+git pull
+docker compose up -d --build
+```
+
+With a ZIP: unzip today's beside your old folder, run `python update.py ../your-old-folder` from the
+new one, then `docker compose up -d --build` in your **old** folder.
+
+Then, either way:
+
+```
+docker compose ps                    # four services: app, db, fakes, sandbox
+docker compose exec app pytest -q    # Monday's, Tuesday's and the given tests pass
+python check.py                      # WARN if MODEL_FREE is not empty: leave it empty for class
+```
+
+No working agent from Tuesday? `docker compose exec app python -m given.tuesday.adopt` copies
+Tuesday's finished one into `app/agent/` without overwriting any file of yours. Two faults found
+after Tuesday are fixed in that copy.
+
+`compose.yaml` now sets `MAX_STEPS=20`: a Wednesday run recalls, finds the customer and drafts, and
+14 model calls was sometimes too few. Your budget should read `MAX_STEPS`; Tuesday's given one does.
+
+| Given on Wednesday: do not edit | You write on Wednesday |
+| --- | --- |
+| the `fakes` service, `given/fakes/`: fake Slack, Drive and customer system, with idempotency keys | `app/mcp/customers_server.py`: the customer system as an MCP server |
+| `given/mcp/systems_server.py`: the registry and the sanctions list as an MCP server | `app/agent/mcp_tools.py`: MCP tools in your registry |
+| `given/crash.py`: named points where a test can kill your code | `app/policy.py`: every call checked in code, default deny |
+| `given/db.py`: four new tables (`run_state`, `actions`, `audit`, `memory`) | `app/audit.py`, `app/actions.py` (the draft tools), `app/gate.py` |
+| the desk's Approve, Send back and Reject buttons, which call your `app/gate.py` | `app/executor.py`: claim, check, send, mark, once |
+| `data/customers.json`, `data/approvers.json`, `data/run_labels.json`, `data/memory_cases/` | `app/memory.py`, and state saving and resume in `app/agent/loop.py` |
+| `evals/score_run.py`, `evals/kill_test.py`, `tests/test_fakes_given.py`, `tests/test_desk_given.py` | a test file for each |
+| `given/tuesday/`: Tuesday's finished agent | |
+
+| To | Run |
+| --- | --- |
+| See the given MCP server's tools, and call one | `docker compose exec app python -m given.show mcp` |
+| See what was drafted for one application | `docker compose exec app python -m given.show actions APP-0001` |
+| Approve one action from the command line | `docker compose exec app python -m given.show approve ACT-... "A. Kerrigan" 81b6299fbf90` (the sha256 `show actions` printed: what you read is what you approve) |
+| Send everything that was approved | `docker compose exec app python -m given.show execute` |
+| Carry on a run that was killed | `docker compose exec app python -m given.show resume r_...` |
+| Read the audit log about one application | `docker compose exec app python -m given.show audit APP-0001` |
+| See what the fake systems hold | `docker compose exec app python -m given.show fakes`, or open http://localhost:8099/state |
+| Kill a whole run at each dangerous point | `docker compose exec app python -m evals.kill_test` |
+| Score whole runs: folder in, fake systems out | `docker compose exec app python -m evals.score_run` |
+
+The desk has no sign-in yet: the approver's name is picked from a list, not proven.
+
 ## What is given, and what you write
 
 | Given: do not edit | You write |

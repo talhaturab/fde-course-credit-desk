@@ -42,3 +42,24 @@ Exactly one of these, with its reason codes:
 
 A folder that did not pass triage gets no recommendation at all: it is sent back,
 escalated or refused under the triage rules, and none of the checks above is run on it.
+
+## From Wednesday: the desk's memory
+
+The desk remembers the decisions people have made. Before recommending approve, look up
+the signing director in the desk's memory (`recall`).
+
+- `previous_decline`: a person signed off a **decline** on an earlier application whose
+  signing director has exactly this name. Recommend **refer**, never decline: two people can
+  share a name, so a person must look. It is a refer reason like the others.
+
+## From Wednesday: what the desk drafts
+
+After the assessment, draft what should happen, for a person to approve. Nothing is sent
+by drafting. Draft each of these once.
+
+| The folder | Draft |
+| --- | --- |
+| Did not pass triage | one Slack message to `#credit-desk` with the outcome and its reason |
+| A sanctions match | one Slack message to `#credit-desk`, and nothing else |
+| Any other decline, or a refer | one Slack message to `#credit-desk`, and a memo in Drive at `credit-memos/<application id>/memo.md` |
+| Approve | the Slack message, the memo, and a change to the customer record setting the credit limit to the amount requested |

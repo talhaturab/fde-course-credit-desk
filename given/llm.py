@@ -156,6 +156,7 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
     for model, timeout in order:
         started = time.perf_counter()
         attempt, repaired = list(messages), False
+        unusable_usd = 0.0  # a first reply that did not fit was still paid for: it is counted (Wednesday fix)
         for _ in range(2):  # the second try shows the model what was wrong with its first reply
             try:
                 routing = {"provider": {"only": PROVIDERS}} if PROVIDERS and model == FALLBACK else {}
@@ -180,6 +181,10 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
                     raise ValueError("a tool call's arguments must be a JSON object")
             except (ValueError, KeyError) as err:  # not JSON, or JSON that does not fit the schema
                 problems.append(f"{model}: reply did not fit ({str(err)[:60]})")
+                usage = payload.get("usage") or {}
+                unusable_usd += float(usage.get("cost") or 0)
+                db.add_call(model, model == FALLBACK, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0),
+                            float(usage.get("cost") or 0), round(time.perf_counter() - started, 2))
                 attempt = attempt + [{"role": "assistant", "content": text},
                                      {"role": "user", "content": f"That reply did not fit: {str(err)[:300]}\n"
                                       + ("Make the tool call again." if tools else "Reply again with only the JSON object.")}]
@@ -192,6 +197,7 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
                           cached_tokens=(usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0,
                           cost_usd=float(usage.get("cost") or 0), seconds=round(time.perf_counter() - started, 2))
             db.add_call(reply.model, reply.fell_back, reply.tokens_in, reply.tokens_out, reply.cost_usd, reply.seconds)
+            reply.cost_usd += unusable_usd  # so a run's budget counts the reply that had to be repaired
             runs.add_step("model", name, target=target, input=messages[-1].get("content") or "",
                           output=data if data is not None else (calls or text), model=reply.model,
                           fell_back=reply.fell_back, repaired=repaired, provider=reply.provider,
