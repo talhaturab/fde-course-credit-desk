@@ -54,7 +54,11 @@ def _db() -> sqlite3.Connection:
 
 
 def _seed_customers(conn: sqlite3.Connection, how: str = "insert or replace") -> None:
-    for customer_id, record in json.loads((ROOT / "data" / "customers.json").read_text()).items():
+    records = json.loads((ROOT / "data" / "customers.json").read_text())
+    sealed = ROOT / "runs" / "sealed" / "customers.json"  # Friday: the customers that came with the sealed folders
+    if sealed.exists():
+        records |= json.loads(sealed.read_text())
+    for customer_id, record in records.items():
         conn.execute(f"{how} into customers values (?, ?)", (customer_id, json.dumps(record)))
 
 

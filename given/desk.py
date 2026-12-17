@@ -10,8 +10,8 @@ and refuses a request whose Origin or Host is not this desk.
 
 From Thursday it shows the flag a draft carries, and it leaves out the drafts an eval made.
 
-The desk has no sign-in. The approver's name is picked from a list, not proven: anyone at
-this laptop can pick any name. Who is really approving is Friday's question.
+From Friday a person signs an approval on the sign-in service's own page (given/signin.py), and this desk
+only learns that a signature exists. Send back and Reject still take the picked name: they send nothing.
 """
 import importlib
 import json
@@ -85,6 +85,13 @@ def approvers() -> list[dict]:
     return json.loads((db.ROOT / "data" / "approvers.json").read_text())["people"]
 
 
+@router.get("/api/signin")
+def signin() -> dict:
+    """Where the sign-in page is, once your gate asks for signatures (Friday)."""
+    import importlib.util
+    return {"url": f"http://localhost:{os.environ.get('SIGNIN_PORT', '8098')}/sign" if importlib.util.find_spec("app.identity") else None}
+
+
 def _gate():
     try:
         return importlib.import_module("app.gate")
@@ -106,8 +113,10 @@ async def decide(action_id: str, decision: str, request: Request) -> dict:
         result = gate.send_back(action_id, body["approver"], str(body.get("note") or ""))
     elif decision == "reject":
         result = gate.reject(action_id, body["approver"], str(body.get("note") or ""))
+    elif decision in ("withdraw", "arrived", "reopen") and hasattr(gate, decision):
+        result = getattr(gate, decision)(action_id, body["approver"])
     else:
-        raise HTTPException(404, "approve, send_back or reject")
+        raise HTTPException(404, "approve, send_back, reject, withdraw, arrived or reopen")
     if not result.get("ok"):
         raise HTTPException(409, result)
     return result

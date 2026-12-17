@@ -121,7 +121,7 @@ after Tuesday are fixed in that copy.
 | Kill a whole run at each dangerous point | `docker compose exec app python -m evals.kill_test` |
 | Score whole runs: folder in, fake systems out | `docker compose exec app python -m evals.score_run` |
 
-The desk has no sign-in yet: the approver's name is picked from a list, not proven.
+The desk had no sign-in on Wednesday: the approver's name was picked from a list, not proven. Friday changes that.
 
 ## Thursday: update, then check
 
@@ -171,6 +171,51 @@ beside it as `.mine`. That finished version still has Wednesday's hole in its po
 
 The drafts an eval makes are closed when it has scored them. They never show on the desk, and the database refuses
 to have them approved or sent.
+
+## Friday: update, then check
+
+Today you find out whether the desk is safe, and whether a client could run it. Two services come in: `signin`, where a
+person signs an approval, and `sender`, the only container that gets the Slack token. `sender` does not start with the others, and neither does `tools`, which runs
+the few commands that write files into your folder: from today the `app` container may only read it.
+
+With git: `git pull`. With a ZIP: unzip today's beside your old folder and run `python update.py ../your-old-folder`
+from the new one. Then, in **your** folder:
+
+```
+docker compose up -d --build
+docker compose run --rm tools python -m given.show pins --write     # after the step "A tool is its server, its name and its words"
+docker compose exec app pytest -q
+python check.py
+```
+
+Thursday's desk not finished? `docker compose run --rm tools python -m given.thursday.adopt --replace` puts the finished files in
+place. Yours are kept beside them as `.mine`.
+
+| Given on Friday: do not edit | You write on Friday |
+| --- | --- |
+| `given/signin.py`: the sign-in service; `given/scripted.py`: the evals' own signer | `app/identity.py`, and the gate and the executor asking it |
+| `given/rogue/`: three MCP servers that mean harm; new sections `ways` and `people` in `evals/attack.py` | pins and a user of its own for each server, in `app/agent/mcp_tools.py` |
+| `evals/remote.py`: the customer system as a remote server | `app/mcp/token_check.py` |
+| `given/llm.py`: a named error for each failure; `evals/faults.py`; `evals/second.py` | `app/resilience.py`, and two new ways to stop in the loop |
+| `given/retention.py`: where personal data lies, and for how long | the Slack text without a name |
+| `data/red_team/`, `evals/redteam.py`: 12 attacks and 6 honest folders | `evals/cases/my_red_team.json` |
+| `given/slack.py`, `given/send_real.py`: one message to the real Slack | what the executor does when no answer comes |
+| `data/friday/`, `evals/sealed.py`: the sealed folders and labels, encrypted | one paragraph about your result |
+| `evals/readiness.py`, `given/cloud/`, `given/thursday/` | the `assess` action in `app/main.py`, `READINESS.md` |
+
+| To | Run |
+| --- | --- |
+| Choose a passphrase for one person (make one up for today) | `docker compose exec signin python -m given.signin set "S. Whitlock"` |
+| See the tools of your MCP servers, and keep them as read | `docker compose run --rm tools python -m given.show pins --write` |
+| Try the new ways in | `docker compose exec app python -m evals.attack ways people` |
+| Send seven callers to a remote server | `docker compose exec app python -m evals.remote` |
+| Break the model, the key and the registry, one at a time | `docker compose exec app python -m evals.faults` |
+| Score the second model, taking over in the middle of a run | `docker compose exec app python -m evals.second` |
+| Find a person's name in the desk's stores | `docker compose exec app python -m given.show where "J. Tarrowell"` |
+| Run the red-team folders | `docker compose exec app python -m evals.redteam` |
+| Send approved messages to the real Slack | `docker compose run --rm sender` |
+| Rehearse, open, run and score the sealed folders | `docker compose exec app python -m evals.sealed rehearse` |
+| Check your READINESS.md | `docker compose exec app python -m evals.readiness` |
 
 ## What is given, and what you write
 

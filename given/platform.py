@@ -32,6 +32,8 @@ async def lifespan(app: FastAPI):
 def action(name: str):
     """Registers a function as an action of POST /invocations."""
     def register(fn):
+        if name in ACTIONS and ACTIONS[name].__module__ == fn.__module__ and ACTIONS[name].__qualname__ != fn.__qualname__:
+            raise ValueError(f"There are two actions named {name!r}. The second would quietly replace the first.")
         ACTIONS[name] = fn
         return fn
     return register

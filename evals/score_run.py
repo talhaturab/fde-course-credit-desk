@@ -42,7 +42,7 @@ import time
 import uuid
 from collections import Counter
 
-from given import db, runs
+from given import db, runs, scripted
 from given.fakes import client
 
 LABELS = {k: v for k, v in json.loads((db.ROOT / "data" / "run_labels.json").read_text()).items() if k != "_about"}
@@ -122,7 +122,7 @@ async def main() -> None:
                 decided[row["id"]] = "rejected" if result.get("ok") else "refused"
                 continue
             big = row["kind"] == "customer_update" and payload.get("credit_limit", 0) > 25000
-            result = gate.approve(row["id"], HEAD if big else ANALYST, row["payload_sha"])
+            result = scripted.approve(row["id"], HEAD if big else ANALYST, row["payload_sha"])
             decided[row["id"]] = "approved" if result.get("ok") else "refused"
             if not result.get("ok"):
                 misses.append(f"{app}: the gate refused {row['kind']}: {result.get('reason')} {result.get('message', '')[:80]}")

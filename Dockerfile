@@ -9,7 +9,9 @@ WORKDIR /srv
 
 # The packages first: this layer is rebuilt only when requirements.txt changes.
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Friday: a cloud build may add packages, for example --build-arg EXTRA_PACKAGES=boto3==1.45.3. Empty on a laptop.
+ARG EXTRA_PACKAGES=""
+RUN pip install --no-cache-dir -r requirements.txt $EXTRA_PACKAGES
 
 # Then the code.
 COPY . .

@@ -45,6 +45,9 @@ PROVIDERS = [p.strip() for p in os.environ.get("MODEL_PROVIDERS", "DeepInfra,Pea
 # Thursday: the model that judges a memo's reasons, and who may run it. A newer model of the same family.
 JUDGE = os.environ.get("MODEL_JUDGE", "deepseek/deepseek-v4.1-flash-1214")
 JUDGE_PROVIDERS = [p.strip() for p in os.environ.get("JUDGE_PROVIDERS", "Pearl Research,Together").split(",") if p.strip()]
+# Friday: the model that takes over when the agent's own cannot answer, with one seller the agent's model does not use.
+SECOND = os.environ.get("MODEL_SECOND", "deepseek/deepseek-v4.1-flash-1214")
+SECOND_PROVIDERS = [p.strip() for p in os.environ.get("SECOND_PROVIDERS", "Together").split(",") if p.strip()]
 STICKY = os.environ.get("MODEL_STICKY", "1") != "0"  # 0: do not tie a run's calls to one provider (to see the difference)
 DAILY_LIMIT_USD = float(os.environ.get("DAILY_LIMIT_USD", "0.50"))
 FREE_TIMEOUT, FALLBACK_TIMEOUT = 25.0, 60.0
@@ -60,6 +63,25 @@ class LLMError(RuntimeError):
 
 class OverDailyLimit(LLMError):
     """Today's spend has passed DAILY_LIMIT_USD."""
+
+
+# Friday: what went wrong decides what to do next, so each way to fail has a name. All of them are LLMErrors.
+
+class KeyRefused(LLMError):
+    """The key is missing or not accepted. Asking again changes nothing."""
+
+
+class RateLimited(LLMError):
+    """Too many requests (429). wait_seconds is what the server asked for, or None."""
+    wait_seconds: float | None = None
+
+
+class ModelDown(LLMError):
+    """The server broke down (5xx), was not reached, or did not answer in time."""
+
+
+class BadReply(LLMError):
+    """The model answered twice with something that does not fit."""
 
 
 @dataclass
@@ -91,13 +113,13 @@ def _json_from(text: str) -> dict:
 async def _post(model: str, body: dict, timeout: float) -> dict:
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not key:
-        raise LLMError("OPENROUTER_API_KEY is empty. Put the key in .env, then: docker compose up -d")
+        raise KeyRefused("OPENROUTER_API_KEY is empty. Put the key in .env, then: docker compose up -d")
     async with httpx.AsyncClient(timeout=timeout) as client:
         response = await client.post(URL, headers={"Authorization": f"Bearer {key}"}, json={**body, "model": model})
     if response.status_code == 429:
-        raise _RateLimited()
-    if response.status_code == 401:
-        raise LLMError("OpenRouter refused the key (401). Check OPENROUTER_API_KEY in .env.")
+        raise _RateLimited(_seconds(response.headers.get("retry-after")))
+    if response.status_code in (401, 402, 403):
+        raise KeyRefused(f"OpenRouter refused the key ({response.status_code}). Check OPENROUTER_API_KEY in .env, and its credit.")
     if response.status_code >= 400:
         try:  # OpenRouter says why, for example that no provider on the MODEL_PROVIDERS list is available
             why = str((response.json().get("error") or {}).get("message") or "")[:120]
@@ -108,13 +130,20 @@ async def _post(model: str, body: dict, timeout: float) -> dict:
     if "error" in payload or not payload.get("choices"):
         code = (payload.get("error") or {}).get("code")
         if code == 429:
-            raise _RateLimited()
+            raise _RateLimited(None)
         raise _Unusable(f"error {code}")
     return payload
 
 
 class _RateLimited(Exception):
     pass
+
+
+def _seconds(header: str | None) -> float | None:
+    try:
+        return max(0.0, float(header))
+    except (TypeError, ValueError):
+        return None
 
 
 class _Unusable(Exception):
@@ -124,7 +153,7 @@ class _Unusable(Exception):
 async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None = None,
               schema: type[BaseModel] | None = None, tools: list[dict] | None = None,
               tool_choice: str | dict | None = None, max_tokens: int = 700, name: str = "ask",
-              target: str = "", model: str = "") -> Reply:
+              target: str = "", model: str = "", providers: list[str] | None = None) -> Reply:
     """One model call.
 
     prompt, system   the user's text and the instructions; or pass messages= for a whole history
@@ -133,6 +162,7 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
     tools            tool definitions in the OpenAI format (reply.tool_calls)
     tool_choice      "auto" (the default), "required", or one tool the model must call
     model            ask this model and no other, for example llm.JUDGE (Thursday)
+    providers        with model: who may run it, for example llm.SECOND_PROVIDERS (Friday)
     name, target     how the step is labelled in the run log, e.g. name="classify", target="tax_return.md"
     """
     global _free_again_at
@@ -162,24 +192,27 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
         order = order[1:]
     if model:
         order = [(model, FALLBACK_TIMEOUT)]
-    providers = {FALLBACK: PROVIDERS, JUDGE: JUDGE_PROVIDERS}
-    problems = []
+    only = {FALLBACK: PROVIDERS, JUDGE: JUDGE_PROVIDERS} | ({model: providers} if model and providers else {})
+    problems, failure = [], LLMError()
     for model, timeout in order:
         started = time.perf_counter()
         attempt, repaired = list(messages), False
         unusable_usd = 0.0  # a first reply that did not fit was still paid for: it is counted (Wednesday fix)
         for _ in range(2):  # the second try shows the model what was wrong with its first reply
             try:
-                routing = {"provider": {"only": providers[model]}} if providers.get(model) else {}
+                routing = {"provider": {"only": only[model]}} if only.get(model) else {}
                 payload = await _post(model, {**body, **routing, "messages": attempt,
                                               "max_tokens": max_tokens + THINKING_TOKENS}, timeout)
-            except _RateLimited:
+            except _RateLimited as err:
                 problems.append(f"{model}: rate limited")
+                failure = RateLimited()
+                failure.wait_seconds = err.args[0] if err.args else None
                 if model == FREE:
                     _free_again_at = time.time() + COOL_OFF_SECONDS
                 break
             except (_Unusable, httpx.HTTPError) as err:
                 problems.append(f"{model}: {type(err).__name__} {str(err)[:80]}")
+                failure = ModelDown()
                 break
             message = payload["choices"][0]["message"]
             text = message.get("content") or ""
@@ -192,6 +225,7 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
                     raise ValueError("a tool call's arguments must be a JSON object")
             except (ValueError, KeyError) as err:  # not JSON, or JSON that does not fit the schema
                 problems.append(f"{model}: reply did not fit ({str(err)[:60]})")
+                failure = BadReply()
                 usage = payload.get("usage") or {}
                 unusable_usd += float(usage.get("cost") or 0)
                 db.add_call(model, model == FALLBACK, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0),
@@ -216,4 +250,5 @@ async def ask(prompt: str = "", *, system: str = "", messages: list[dict] | None
                           tokens_in=reply.tokens_in, cached_tokens=reply.cached_tokens,
                           tokens_out=reply.tokens_out, cost_usd=reply.cost_usd, seconds=reply.seconds)
             return reply
-    raise LLMError("No model gave a usable reply. " + "; ".join(problems))
+    failure.args = ("No model gave a usable reply. " + "; ".join(problems),)
+    raise failure

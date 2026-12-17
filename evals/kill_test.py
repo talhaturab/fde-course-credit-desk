@@ -71,7 +71,7 @@ def count(state: dict) -> tuple[int, int, int]:
 
 
 def arm(name: str, base_env: dict) -> dict:
-    from app import gate
+    from given import scripted
     client.reset()
     env = {**base_env, "CRASH_AT": ""}
 
@@ -95,7 +95,7 @@ def arm(name: str, base_env: dict) -> dict:
     import json
     for row in rows:
         big = row["kind"] == "customer_update" and json.loads(row["payload"]).get("credit_limit", 0) > 25000
-        gate.approve(row["id"], "S. Whitlock" if big else "A. Kerrigan", row["payload_sha"])
+        scripted.approve(row["id"], "S. Whitlock" if big else "A. Kerrigan", row["payload_sha"])
 
     # 3. the executor sends
     no_key = ["--no-key"] if name.endswith("no_key") else []

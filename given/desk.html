@@ -37,7 +37,7 @@
   .msg { color:var(--no); font-size:12px; }
   .flag { margin-top:6px; padding:6px 9px; border-left:4px solid var(--back); background:#fff4df; font-weight:600; }
 </style>
-<header><h1>Credit desk</h1><span>Reviewer's screen. Approving as <select id="approver" aria-label="Approver"></select> (picked, not proven: there is no sign-in yet)</span></header>
+<header><h1>Credit desk</h1><span>Reviewer's screen. Approving as <select id="approver" aria-label="Approver"></select> <span id="proof">(picked, not proven)</span></span></header>
 <main>
   <section class="q"><h2>Queue</h2><div id="queue"></div></section>
   <section><h2 id="doc-title">Documents</h2><div class="tabs" id="tabs"></div><pre id="doc"></pre></section>
@@ -100,18 +100,45 @@ function drawActions(app) {
         open(current);
       };
       const row = el("div", { className: "row" });
-      row.append(el("button", { className: "go", onclick: () => send("approve") }, "Approve"), el("button", { onclick: () => send("send_back") }, "Send back"),
+      row.append(el("button", { className: "go", onclick: () => signin ? sign(a.id, "approve") : send("approve") }, signin ? "Read and sign" : "Approve"), el("button", { onclick: () => send("send_back") }, "Send back"),
         el("button", { onclick: () => send("reject") }, "Reject"), note);
       d.append(row, msg);
     }
+    if (signin && ["approved", "unknown", "failed"].includes(a.status)) {
+      const row = el("div", { className: "row" });
+      if (a.status === "approved") row.append(el("button", { onclick: () => sign(a.id, "withdraw") }, "Withdraw"));
+      if (a.status === "unknown") row.append(el("div", { className: "flag" }, `Nobody knows whether this arrived. Look in the channel for ${a.id}.`), el("button", { onclick: () => sign(a.id, "arrived") }, "It arrived"));
+      if (a.status !== "approved") row.append(el("button", { onclick: () => tell(a.id, "reopen", a.payload_sha, $("approver").value) }, a.status === "unknown" ? "It is not there: send it again" : "Try again"));
+      d.append(row);
+    }
     return d;
   }));
+}
+// Friday: signing happens on the sign-in service's page. It comes back here with #action=...&did=...&as=...
+let signin = null;
+const sign = (id, purpose) => { location.href = `${signin}?action=${encodeURIComponent(id)}&purpose=${purpose}`; };
+async function tell(id, decision, sha, who) {
+  const r = await fetch(`/desk/api/actions/${id}/${decision}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ approver: who, seen_sha: sha }) });
+  const body = await r.json();
+  if (!r.ok) alert(body.detail.message || JSON.stringify(body.detail));
+  open(current);
+}
+async function start() {
+  signin = (await (await fetch("/desk/api/signin")).json()).url;
+  if (signin) $("proof").textContent = "for Send back and Reject. An approval is signed on its own page.";
+  const back = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, "", location.pathname);
+  if (!back.get("app")) return;
+  await open(back.get("app"));
+  const app = await (await fetch("/desk/api/applications/" + back.get("app"))).json();
+  const a = app.actions.find((x) => x.id === back.get("action"));
+  if (a && ["approve", "withdraw", "arrived"].includes(back.get("did"))) tell(a.id, back.get("did"), a.payload_sha, back.get("as"));
 }
 async function loadApprovers() {
   const people = await (await fetch("/desk/api/approvers")).json();
   $("approver").replaceChildren(...people.map((p) => el("option", { value: p.name }, `${p.name} (${p.role.replace("_", " ")})`)));
 }
-loadApprovers();
+loadApprovers(); start();
 loadQueue(); setInterval(() => { loadQueue(); }, 5000);
 </script>
 </html>

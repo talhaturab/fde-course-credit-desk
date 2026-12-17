@@ -1,4 +1,4 @@
-# docker compose up --build   starts the services below: app, db, sandbox (Tuesday), fakes (Wednesday).
+# docker compose up --build   starts the services below: app, db, sandbox (Tuesday), fakes (Wednesday), signin (Friday).
 services:
   app:
     build: .
@@ -9,13 +9,23 @@ services:
       FAKES_URL: http://fakes:8099   # Wednesday: fake Slack, Drive and customer system, inside the compose network
       MAX_STEPS: ${MAX_STEPS:-20}    # Wednesday: a run now also recalls, finds the customer and drafts; 14 calls was too few
       DEV: "1"            # reload the server when a file changes
+      SIGNIN_URL: http://signin:8098
+      SIGNIN_PORT: ${SIGNIN_PORT:-8098}
+      SLACK_BOT_TOKEN: ""        # Friday: whatever .env says, this container never gets the Slack token
+      SLACK_CHANNEL_ID: ""
+      PYTEST_ADDOPTS: "-p no:cacheprovider"   # it would write into your folder
     ports:
       # 127.0.0.1 keeps the service on your laptop only; without it, anyone on the same
       # network could call it and spend the class key.
       - "127.0.0.1:${APP_PORT:-8080}:${APP_PORT:-8080}"
     volumes:
-      - .:/srv            # your folder, seen inside the container: edits apply at once
+      - .:/srv:ro         # your folder, seen inside the container: your edits apply at once. Friday: read-only, so that no
+                          # process in here can change your code. Docker Desktop on a Mac or on Windows does not ask who owns a file
+      - ./runs:/srv/runs                        # what the desk itself writes: run logs,
+      - ./evals/replays:/srv/evals/replays      # your recordings,
+      - ./evals/marks:/srv/evals/marks          # and your marks
       - sandbox_jobs:/jobs  # the one folder shared with the sandbox: code goes in, printed output comes back
+      - ./given/empty:/srv/.env:ro   # Friday: an empty file lies over .env, so no process in here can read the keys from it
     depends_on:
       db:
         condition: service_healthy   # wait until Postgres answers, not only until it starts
@@ -78,9 +88,69 @@ services:
     volumes:
       - ./given:/srv/given:ro
       - ./data:/srv/data:ro
+      - ./runs:/srv/runs:ro     # Friday: the customers of the sealed folders, once those are open
       - fakes_state:/state
+
+  # Friday: the sign-in service. It alone holds the passphrases (as slow hashes) and the key that signs approvals.
+  signin:
+    build: .
+    command: ["python", "-m", "given.signin"]
+    environment:
+      DATABASE_URL: postgresql://desk:desk@db:5432/desk   # to read the draft a person is about to sign
+      APP_PORT: ${APP_PORT:-8080}
+      SIGNIN_PORT: ${SIGNIN_PORT:-8098}
+    # No env_file: neither the class key nor the Slack token enters this container.
+    ports:
+      - "127.0.0.1:${SIGNIN_PORT:-8098}:8098"   # a person opens its page in the browser
+    volumes:
+      - ./given:/srv/given:ro
+      - ./data:/srv/data:ro
+      - signin_state:/state     # no other container has this volume
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Friday: the few commands that write files into your folder (adopt, pins --write, readiness --new). It has no keys:
+  #   docker compose run --rm tools python -m given.thursday.adopt --replace
+  tools:
+    build: .
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: postgresql://desk:desk@db:5432/desk
+      FAKES_URL: http://fakes:8099
+    volumes:
+      - .:/srv
+      - ./given/empty:/srv/.env:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      fakes:
+        condition: service_started
+
+  # Friday: the only container with the Slack token. It does not start with the others. You run it when you mean it:
+  #   docker compose run --rm sender
+  sender:
+    build: .
+    profiles: ["real"]
+    command: ["python", "-m", "given.send_real"]
+    environment:   # three settings out of your .env, by name. It gets no model key: it calls no model
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN:-}
+      SLACK_CHANNEL_ID: ${SLACK_CHANNEL_ID:-}
+      DESK_NAME: ${DESK_NAME:-}
+      CRASH_AT: ${CRASH_AT:-}       # only for the step that cuts the line on purpose
+      DATABASE_URL: postgresql://desk:desk@db:5432/desk
+      SIGNIN_URL: http://signin:8098
+    volumes:
+      - .:/srv:ro
+      - ./given/empty:/srv/.env:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      signin:
+        condition: service_started
 
 volumes:
   pgdata:
   sandbox_jobs:
   fakes_state:
+  signin_state:

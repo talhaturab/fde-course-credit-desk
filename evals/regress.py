@@ -112,7 +112,8 @@ async def play() -> int:
         tape, run_id = replay.Tape(case), db.new_eval_run("regress")
         try:
             log = await runs.run_design("agent", case["application_id"], run_id=run_id, ask=tape.ask)
-            why = replay.differences(case, tape, drafted(run_id), log["error"])
+            ended = log["error"] or (f"stopped: {log['result']['stopped']}" if log["result"].get("stopped") else None)
+            why = replay.differences(case, tape, drafted(run_id), ended)
         finally:
             db.close_eval_runs([run_id])
         changed = [w for w, then, today in (("prompt or tool forms", case["asked"], now), ("model", case["model"], llm.FALLBACK)) if then != today]

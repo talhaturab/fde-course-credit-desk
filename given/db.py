@@ -67,6 +67,12 @@ begin
 end $$;
 create or replace trigger eval_drafts_stay_put before insert or update on actions
     for each row execute function eval_drafts_stay_put();
+
+-- Friday. A signature proves itself (given/signin.py), so it may lie in a table everybody can write.
+create table if not exists signatures (
+    id bigserial primary key, at timestamptz default now(), action_id text not null, purpose text not null, token text not null);
+-- One row for each real Slack message, written before it is sent: the daily cap counts these.
+create table if not exists slack_posts (id bigserial primary key, at timestamptz default now(), action_id text not null);
 """
 
 
@@ -91,6 +97,9 @@ def init() -> None:
         hard_cases = ROOT / "data" / "hard_cases"  # Thursday: eight harder folders, with labels of their own
         if hard_cases.is_dir():
             folders += [(p, "hard_cases") for p in sorted(hard_cases.iterdir()) if p.is_dir()]
+        sealed = ROOT / "runs" / "sealed" / "folders"  # Friday: there only after evals.sealed open
+        if sealed.is_dir():
+            folders += [(p, "sealed") for p in sorted(sealed.iterdir()) if p.is_dir()]
         # One transaction, one loader at a time: a second command started while this one
         # reloads never sees the tables empty, and two reloads cannot collide.
         with conn.transaction():

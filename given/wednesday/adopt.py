@@ -57,4 +57,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except OSError as err:
+        if err.errno != 30:  # 30: the folder is read-only in this container (since Friday)
+            raise
+        raise SystemExit("This container may not write into your folder. Run it in the one that may:\n"
+                         "  docker compose run --rm tools python -m given.wednesday.adopt " + " ".join(sys.argv[1:]))

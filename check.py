@@ -133,6 +133,32 @@ def check_fakes_port(env: dict) -> None:
     line("FAIL", "Fakes port", f"{port} is used by another program. Set FAKES_PORT=8098 in .env, or stop that program.")
 
 
+def check_signin_port(env: dict) -> None:
+    port = int(env.get("SIGNIN_PORT") or 8098)
+    with socket.socket() as sock:
+        sock.settimeout(1)
+        busy = sock.connect_ex(("127.0.0.1", port)) == 0
+    if not busy:
+        return line("PASS", "Sign-in port", f"{port} is free")
+    try:
+        with urllib.request.urlopen(f"http://localhost:{port}/keys", timeout=3) as response:
+            if "credit-desk-signin" in response.read().decode():
+                return line("PASS", "Sign-in port", f"{port} is the sign-in service, already running")
+    except (OSError, urllib.error.URLError):
+        pass
+    line("FAIL", "Sign-in port", f"{port} is used by another program. Set SIGNIN_PORT=8096 in .env, or stop that program.")
+
+
+def check_slack(env: dict) -> None:
+    """Says whether the settings are there. It never prints them, and it does not call Slack."""
+    token, channel = env.get("SLACK_BOT_TOKEN", ""), env.get("SLACK_CHANNEL_ID", "")
+    if not token and not channel:
+        return line("WARN", "Slack", "no token and no channel in .env yet: you need both for the step with the real Slack")
+    good = token.startswith("xoxb-") and channel.startswith(("C", "G"))
+    line("PASS" if good else "FAIL", "Slack", "a token and a channel are set" if good else
+         "the token should start with xoxb- and the channel id with C. A channel's name is not its id")
+
+
 def check_spend(env: dict) -> None:
     """Thursday: what this laptop has spent today, from the desk's own table of model calls."""
     code, out = run("docker", "compose", "--project-directory", str(HERE), "exec", "-T", "db", "psql", "-U", "desk", "-d", "desk", "-tAc",
@@ -161,6 +187,8 @@ if __name__ == "__main__":
     check_agent()
     check_port(env)
     check_fakes_port(env)
+    check_signin_port(env)
+    check_slack(env)
     check_machine()
     check_spend(env)
     print("\nSomething needs fixing: read the FAIL lines above." if failed else "\nReady. Next: docker compose up --build")

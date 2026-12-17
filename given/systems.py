@@ -18,8 +18,12 @@ class SystemDown(RuntimeError):
 
 
 def _load(name: str):
+    """The records in data/, and from Friday also those that came with the sealed folders, once they are open."""
     try:
-        return json.loads((db.ROOT / "data" / name).read_text())
+        records = json.loads((db.ROOT / "data" / name).read_text())
+        more = db.ROOT / "runs" / "sealed" / name
+        return records | json.loads(more.read_text()) if more.exists() and isinstance(records, dict) else \
+            records + json.loads(more.read_text()) if more.exists() else records
     except OSError as err:
         raise SystemDown(f"{name} could not be read: {err}") from err
 

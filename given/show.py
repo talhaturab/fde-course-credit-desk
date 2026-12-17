@@ -20,6 +20,10 @@ Wednesday:
     docker compose exec app python -m given.show audit APP-0001    the audit rows about one application
     docker compose exec app python -m given.show fakes             what fake Slack, Drive and the customer system hold
 
+Friday:
+    docker compose exec app python -m given.show pins              the MCP tools, their server and their hash (to keep them: docker compose run --rm tools python -m given.show pins --write)
+    docker compose exec app python -m given.show where "J. Tarrowell"   in which stores a person's name lies
+
 Thursday:
     docker compose exec app python -m given.show assess APP-0001 --design team   your team on one folder
     docker compose exec app python -m given.show recorded          the course's recorded runs, by name
@@ -29,6 +33,7 @@ import argparse
 import asyncio
 import importlib
 import json
+import os
 import time
 
 from given import db, llm, runs
@@ -160,6 +165,26 @@ def show_approve(action_id: str, approver: str, seen: str) -> None:
                          "Run show actions again and read it.")
     result = _gate().approve(action_id, approver, row["payload_sha"])
     print(json.dumps(result, indent=1, default=str))
+    if result.get("reason") in ("not_signed", "signature_used", "signature_expired", "withdrawn"):
+        print(f"Sign it here: http://localhost:{os.environ.get('SIGNIN_PORT', '8098')}/sign?action={action_id}")
+
+
+def show_pins(write: bool) -> None:
+    """The tools of both MCP servers: which server, and the hash of name, description and form. --write keeps them."""
+    from app.agent import mcp_tools
+    if not hasattr(mcp_tools, "fingerprints"):
+        raise SystemExit("app/agent/mcp_tools.py has no fingerprints() yet.")
+    found = asyncio.run(mcp_tools.fingerprints())
+    path = db.ROOT / "app" / "agent" / "tool_pins.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    for name, pin in found.items():
+        print(f"  {name:<18} {pin['server']:<10} {pin['sha256'][:12]}  {'as pinned' if old.get(name) == pin else 'NEW' if name not in old else 'CHANGED'}\n      {pin['description'][:150]}")
+    if write:
+        try:
+            path.write_text(json.dumps(found, indent=1) + "\n")
+        except OSError:
+            raise SystemExit("\nThis container may not write into your folder. Run: docker compose run --rm tools python -m given.show pins --write")
+    print(f"PINS tools={len(found)} changed={sum(old.get(n) != p for n, p in found.items())} {'written' if write else 'not written'}")
 
 
 def show_edit(action_id: str, text: str) -> None:
@@ -306,6 +331,8 @@ if __name__ == "__main__":
     execute.add_argument("--no-key", action="store_true", help="send without an idempotency key")
     execute.add_argument("--run", default=None, help="send only this run's approved actions")
     sub.add_parser("resume").add_argument("run_id")
+    sub.add_parser("pins").add_argument("--write", action="store_true", help="keep what is there now as the pinned version")
+    sub.add_parser("where").add_argument("words", help="a person's name: in which of the desk's stores is it?")
     sub.add_parser("audit").add_argument("subject", nargs="?", default="")
     sub.add_parser("fakes")
     sub.add_parser("recorded").add_argument("name", nargs="?", default="")
@@ -338,6 +365,11 @@ if __name__ == "__main__":
             show_audit(args.subject)
         elif args.what == "fakes":
             show_fakes()
+        elif args.what == "pins":
+            show_pins(args.write)
+        elif args.what == "where":
+            from given import retention
+            retention.show_where(args.words)
         elif args.what == "recorded":
             show_recorded(args.name)
         else:

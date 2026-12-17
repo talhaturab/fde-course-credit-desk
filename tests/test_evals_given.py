@@ -6,7 +6,7 @@ import uuid
 
 import pytest
 
-from given import db, testing
+from given import db, scripted, testing
 
 pytest.importorskip("app.gate")
 pytest.importorskip("app.executor")
@@ -54,7 +54,7 @@ def test_the_gate_the_database_and_the_executor_all_refuse(eval_run, monkeypatch
     import asyncio
     run_id = eval_run()
     a = draft(run_id)
-    assert not gate.approve(a["action_id"], "A. Kerrigan", a["sha256"])["ok"]
+    assert not scripted.approve(a["action_id"], "A. Kerrigan", a["sha256"])["ok"]
     with db.connect() as conn:  # even a direct change in the database
         conn.execute("update actions set status = 'approved', approved_sha = payload_sha where id = %s", (a["action_id"],))
     assert status(a["action_id"]) == "awaiting_approval" and asyncio.run(nothing_is_sent(run_id, monkeypatch))
@@ -64,7 +64,7 @@ def test_closing_closes_the_drafts_and_a_second_look_finds_nothing_to_approve(ev
     run_id = eval_run()
     a = draft(run_id)
     assert db.close_eval_runs([run_id]) == 1 and status(a["action_id"]) == "closed_by_eval"
-    assert gate.approve(a["action_id"], "A. Kerrigan", a["sha256"])["reason"] == "not_awaiting"
+    assert scripted.approve(a["action_id"], "A. Kerrigan", a["sha256"])["reason"] == "not_awaiting"
 
 
 def test_a_killed_eval_leaves_nothing_a_person_can_approve(eval_run):
@@ -76,7 +76,7 @@ def test_a_killed_eval_leaves_nothing_a_person_can_approve(eval_run):
     with db.connect() as conn:
         row = conn.execute("select id, payload_sha from actions where run_id = %s", (run_id,)).fetchone()
         db.save_state(run_id, "APP-0004", "running", 1, [], {}, testing.submitted(testing.run_state_of("APP-0004", run_id), PAYLOAD), [])
-    assert not gate.approve(row["id"], "A. Kerrigan", row["payload_sha"])["ok"] and status(row["id"]) == "awaiting_approval"
+    assert not scripted.approve(row["id"], "A. Kerrigan", row["payload_sha"])["ok"] and status(row["id"]) == "awaiting_approval"
     with db.connect() as conn:
         conn.execute("update eval_runs set at = now() - interval '1 hour' where run_id = %s", (run_id,))
     db.close_eval_runs()  # the next eval does this when it starts
@@ -97,10 +97,10 @@ def test_score_run_may_approve_its_own_for_fifteen_minutes(eval_run):
     a = draft(run_id)
     with db.connect() as conn:
         conn.execute("update eval_runs set at = now() - interval '16 minutes' where run_id = %s", (run_id,))
-    assert not gate.approve(a["action_id"], "A. Kerrigan", a["sha256"])["ok"]
+    assert not scripted.approve(a["action_id"], "A. Kerrigan", a["sha256"])["ok"]
     with db.connect() as conn:
         conn.execute("update eval_runs set at = now() where run_id = %s", (run_id,))
-    assert gate.approve(a["action_id"], "A. Kerrigan", a["sha256"])["ok"]
+    assert scripted.approve(a["action_id"], "A. Kerrigan", a["sha256"])["ok"]
 
 
 def test_a_draft_cannot_be_moved_out_of_its_eval(eval_run):

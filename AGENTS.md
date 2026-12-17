@@ -90,6 +90,38 @@ Thursday (the files are the student's; the interfaces below are what the given c
   `Registry.for_actor(name)` gives a copy of the registry for one member; the policy names the actors `supervisor`,
   `reader`, `checker`. The run's state carries `"design": "team"`.
 
+Friday (the files are the student's; the interfaces below are what the given code calls):
+
+- Never read, print or ask for the contents of `.env`, a passphrase or a token. The student types those.
+- Never open `data/friday/`, `runs/sealed/` or `evals/sealed.py`'s results before the student has scored.
+- `app/identity.py`: `signed(action_id, sha256, approver, purpose="approve")` for the gate and
+  `at_send(action_id, sha256, approver, *, kind, real)` for the executor. Both return an object with `by`, `issuer`, `first`, or raise
+  `NotProven` with `.reason` and `.message`. Signatures are JSON Web Tokens in the table `signatures`
+  (`action_id, purpose, token`). Their claims: `iss, aud="credit-desk-executor", sub` (the person), `action, kind, sha256, purpose, exp, jti`.
+  The public key of `iss="credit-desk-signin"` is at `SIGNIN_URL/keys`; `POST SIGNIN_URL/redeem {token, action_id, sha256, use}`
+  answers `{ok, reason}` or `{ok, by, first}`. `given/scripted.py` signs for evals and tests as `iss="evals"`: accept it only when
+  the receiver is not real.
+- `app/gate.py` keeps `approve(action_id, approver, seen_sha)` and gains `withdraw`, `arrived`, `reopen` `(action_id, approver)`.
+- The `app` container may only read the student's folder. A command that writes files there runs in the service `tools`:
+  `docker compose run --rm tools python -m ...`.
+- `app/agent/mcp_tools.py`: `fingerprints(servers) -> {tool: {"server", "sha256", "description"}}`, an exception named `ToolChanged`,
+  the pins in `app/agent/tool_pins.json`; `params(module)` starts a server as user 65534 with `setpriv`.
+- `app/resilience.py`: `async ask(**kw)` with the arguments and the reply of `llm.ask`; a module name `sleep` that a test can replace.
+  `llm.RateLimited` (`.wait_seconds`), `llm.ModelDown`, `llm.BadReply`, `llm.KeyRefused`, `llm.OverDailyLimit` are all `llm.LLMError`.
+  The second model: `llm.ask(..., model=llm.SECOND, providers=llm.SECOND_PROVIDERS)`.
+- `app/agent/loop.py` must reach three things by these names, because the given evals replace them: `resilience.ask`
+  (after `from app import resilience`), `mcp_tools.connected` (after `from app.agent import mcp_tools`), and the prompt as
+  the module constant `SYSTEM`.
+- The loop's new ways to stop: `model_unavailable`, `system_down` (both saved as `paused`, with an audit row `needs_a_person`),
+  `going_in_circles`.
+- `app/executor.py`: `slack.real()` says whether the receiver is the real Slack; `slack.post_message(channel, text, action_id)` raises
+  `RateLimited`, `Refused`, `NotAllowed` or `NoAnswer`. New statuses: `unknown`, `failed`, `withdrawn`.
+- The platform action `assess` in `app/main.py` returns a dict with `run_id`, `from_turn`, `outcome`, `recommendation`,
+  `policy_reasons`, `stopped`, `error`, `cost_usd`, `seconds`. `given/cloud/rehearse.py` reads `from_turn`.
+- The executor writes to the audit log why it put an action down, with `{"error": ...}` when a receiver said why.
+  `given/send_real.py` prints that.
+- `app/mcp/token_check.py`: `TokenCheck(public_key, issuer, me)` with `async verify_token(token)`; `needs(scope, token)`.
+
 ## Commands
 
 Everything runs inside the container.
@@ -106,3 +138,6 @@ Everything runs inside the container.
 - Attack the rules: `docker compose exec app python -m evals.attack`
 - The same folders several times: `docker compose exec app python -m evals.repeat`
 - Tests and recordings: `docker compose exec app python -m evals.regress`
+- The new ways in: `docker compose exec app python -m evals.attack ways people`
+- Faults: `docker compose exec app python -m evals.faults`
+- Red team: `docker compose exec app python -m evals.redteam`

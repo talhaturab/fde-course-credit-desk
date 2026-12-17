@@ -28,7 +28,7 @@ def lookup_registry(registration_number: Annotated[str, Field(pattern=r"^\d{8}$"
     try:
         record = systems.registry_lookup(registration_number)
     except systems.SystemDown as err:
-        raise ToolError(str(err)) from err
+        raise ToolError(f"SYSTEM_DOWN: {err}") from err
     return {"found": False} if record is None else {"found": True, **record}
 
 
@@ -40,7 +40,7 @@ def check_sanctions(name: Annotated[str, Field(min_length=2, description=(
     try:
         entry = systems.sanctions_check(name)
     except systems.SystemDown as err:
-        raise ToolError(str(err)) from err
+        raise ToolError(f"SYSTEM_DOWN: {err}") from err
     return {"listed": entry is not None, "entry": entry}
 
 
